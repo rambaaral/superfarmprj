@@ -1,80 +1,95 @@
-# 슈퍼컴퓨팅센터 이용자 포털 — 최종 발표 제출물
+# hpc-portal 소스 패키지
 
-대상 사이트: https://su-pa-fa-mu.com/ (시험 운영 사이트입니다. 실제 접수는 진행하지 않습니다.)
-기준일: 2026년 11월 29일
+> 이 문서는 [`최종제출파일/hpc-portal-source-20261129-30ec526/README.md`](최종제출파일/hpc-portal-source-20261129-30ec526/README.md)와 같은 내용입니다. 아래의 명령과 파일 경로는 그 폴더를 기준으로 합니다. 중간 발표 제출물은 [`중간발표제출파일/`](중간발표제출파일/)에 있습니다.
 
-슈퍼컴퓨팅센터의 이용 안내, 사용 교육, 이용신청과 심사, Q&A, 이용자 포럼, AI 챗봇을 한곳에서 제공하는 웹 포털입니다.
-중간 발표 때는 WordPress 기반이었고, 최종 제출물은 같은 기능을 **Python 3.13 · Django 6.1.3 · MariaDB**로 새로 만든 판입니다.
+슈퍼컴퓨팅센터의 이용자 포털(안내·사용 교육·이용신청·심사·Q&A·포럼·AI 챗봇) 웹 사이트의 소스다. Python 3.13과 Django 6.1.3으로 만들었고 DB는 MariaDB를 쓴다.
+원래 사이트에서 돌던 코드(`BUILD-INFO.txt`의 원본 커밋)를 그대로 담고, 받는 기관이 자기 서버에 설치할 수 있게 Docker 구성·설명서·환경 파일 본보기·초기 자료·실행 묶음을 더했다. 패키지는 zip 약 240MB(풀면 약 400MB)이고, 그 가운데 실행 묶음(`runtime/`)이 약 265MB다.
 
-## 이 저장소의 구성
+- **회원 정보, Q&A·포럼 글, 이용신청 자료, 메일, 비밀값은 들어 있지 않다.** Q&A·포럼은 기능만 있고 빈 게시판으로 시작한다.
+- 원래 사이트의 **공지 2·FAQ 15(분류 5)·일정 3·알림판 2**와 그 첨부 파일은 초기 자료로 들어 있다(`initial-data/`). 안내 페이지 본문과 사용 교육·사용 모의 내용은 코드 안에 있다.
+- 문서 변환 도구(RHWP 실행 묶음과 PDF 글꼴, `runtime/rhwp/`)와 사용 모의의 실제 실행 묶음(Pyodide·webR, `runtime/hpc-runtime/v1/`)이 **들어 있다.** 빼고 설치하는 법(지울 폴더와 끌 설정)은 [`docs/포함-제외-목록.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/포함-제외-목록.md) 4절.
+- 화면의 기관 이름·문의처·도메인은 원래 센터의 것이다. 바꿔야 할 곳: [`docs/바꿔야-할-곳.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/바꿔야-할-곳.md).
+- 이 프로젝트 자체에는 라이선스가 없다(아래 「받는 분께」 1). 남의 것은 [`docs/오픈소스-구성요소.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/오픈소스-구성요소.md).
 
-| 폴더 | 내용 |
+## 받는 분께: 확인이 필요한 것
+
+설치하기 전에 아래를 확인해 주십시오. 제공하는 쪽이 아직 정하지 않았거나, 받는 기관이 판단해야 하는 것입니다.
+
+1. **이 프로젝트에는 라이선스가 없다.** 이 프로젝트 자체의 코드(가져온 오픈소스 등을 뺀 나머지)에 정해진 라이선스가 없고, 패키지에 라이선스 파일도 없다. 그래서 이 패키지는 **제출·검토·설치를 위해 넘기는 것**이며, 그 밖의 이용 조건(다른 곳에 다시 배포, 고친 것의 공개 등)은 제출처와 따로 정해야 한다. 가져와 쓴 오픈소스와 그 라이선스는 [`docs/오픈소스-구성요소.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/오픈소스-구성요소.md)(GPL·LGPL·MPL 계열 설명 포함).
+2. **출처나 라이선스 기록이 없는 자산**(`docs/오픈소스-구성요소.md` 8절):
+   - 사이트 틀의 참고 자산 `app/core/static/theme/naas/`(원래 기관 누리집에서 가져온 배경 사진·아이콘 등, 라이선스 표기 없음)
+   - 사이트 아이콘·대표 그림 `app/core/static/theme/assets/`(favicon, `apple-touch-icon.png`, `icon-512.png`, `og-default.jpg` — 출처 기록 없음)
+   - 문서 변환 실행 파일 `runtime/rhwp/bin/rhwp.bin`: 묶음의 `licenses/rhwp-LICENSE.txt`에 rhwp 프로젝트(github.com/edwardkim/rhwp)의 MIT 라이선스가 있으나, 이 실행 파일이 그 소스의 어느 판에서 빌드됐는지는 바이트 단위로 확인되지 않았다(**출처·라이선스 확인 필요**)
+3. **초기 자료의 공문 PDF에 실명과 연락처가 있다.** `initial-data/media/uploads/2026/10/공문_…수요조사.pdf`(공지 첨부, 원래 사이트에 「대국민 공개」로 올라가 있던 문서)의 2쪽에 결재자 이름 4명과 담당자 업무 이메일·기관 전화·팩스가 있다. 쓰지 않으려면 초기 자료를 넣은 뒤 그 공지의 첨부 링크와 파일을 지운다.
+4. **도메인·문의처·기관 이름이 원래 센터의 것이다.** 화면 문구, 안내 페이지, 초기 자료 본문, 설정 기본값(`HPC_CHAT_EMAIL` 등)에 `su-pa-fa-mu.com`·`superfarm@su-pa-fa-mu.com`·국립농업과학원·농촌진흥청이 들어 있다. 바꿀 곳: [`docs/바꿔야-할-곳.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/바꿔야-할-곳.md).
+5. **「시험 운영」 표시와 검색엔진 제외(noindex)가 켜져 있다.** 원래 사이트가 시험 운영이었기 때문이다(화면 제목, 메일 제목의 「모의」, 모든 화면의 `noindex`). 바꿀 곳은 같은 문서.
+
+## 구성
+
+| 폴더 | 하는 일 |
 |---|---|
-| [`최종제출파일/`](최종제출파일/) | **최종 제출물.** Django 판의 소스 패키지(`hpc-portal-source-20261129-30ec526/`)와 안내 |
-| [`중간발표제출파일/`](중간발표제출파일/) | 중간 발표 제출물(WordPress 판)과 그때의 조사 보고서([`README.md`](중간발표제출파일/README.md)) |
+| `app/config/` | 설정(`settings.py` — 모든 값은 환경 변수 `HPC_*`로 받는다), 주소, WSGI 시작 파일(`config/wsgi.py`), 환경 파일 읽기(`envfile.py`) |
+| `app/core/` | 공통: 사이트 틀·홈 화면·안내 페이지(`data/pages.json`, `templates/pages/` — 센터 소개 `/center/`, 이용 안내 `/guide/`, 연구 및 활용 `/research-use/`, 이용 수칙 `/usage-rules/` 등. 옛 한글 주소는 새 주소로 301 이동)·화면 문구(`data/texts.json`)·보안 머리글·내용 보안 정책·상태 확인 `/healthz`·감사 기록과 보안 경보·파일 무결성 점검(`hpc_fim`) |
+| `app/accounts/` | 회원: 가입(이메일 확인)·로그인(이메일로)·마이페이지·비밀번호 찾기·탈퇴, 담당자 역할(그룹 「사이트 관리자」「심사 담당」「내용 담당」), 로그인 횟수 제한·IP 차단 |
+| `app/applications/` | 이용신청: 작성·제출·수정·철회, 첨부(검사 뒤 내려받기), 신청서 문서(HWPX·HWP·PDF), 전자서명, 담당자 심사 화면(`/manage/hpc/`), 메일 대기열·알림, 신청서 보관, 예약 작업 `hpc_tick`·`hpc_hourly` |
+| `app/content/` | 글: 공지(`/notices/`)·FAQ(`/faq/`)·일정(홈 달력)·알림판(홈), 관리 화면, 공개 미디어(`/media/`) |
+| `app/qna/` | Q&A 게시판(`/qna/`): 공개·비밀 질문, 담당자 답변과 답변 알림 메일 |
+| `app/forum/` | 이용자 포럼(`/forum/`): 선정된 회원·담당자만 쓴다. `HPC_FORUM_ENABLED=1`일 때만 열린다 |
+| `app/staffmail/` | 담당자 메일함(`/manage/hpc/mail/`): 센터 문의 메일함을 IMAP으로 읽고 답한다. 메일함 계정을 넣었을 때만 켜진다 |
+| `app/training/` | 사용 교육(`/usage-training/`, 4장)과 사용 모의(`/usage-simulation/`, 브라우저 안 가상 슈퍼컴퓨터 터미널). 이메일 확인 회원 전용 |
+| `app/chat/` | AI 챗봇(`/ai-chatbot/`): 사이트 글에서 근거를 찾아 Google Gemini로 답한다. API 키가 없으면 찾은 자료 링크만 보인다 |
+| `tools/` | 설치·운영 도구: 초기 자료 넣기(`load_initial_content.py`), 배치 묶음 만들기(`make_bundle.py`)와 대조(`verify_bundle.py`), 교육 자산 해시(`training_manifest.py`), 번역 파일(`compile_mo.py`), 신청서 양식 판 2 만들기(`build_template_v2.py`) |
+| `runtime/rhwp/` | 문서 변환 실행 묶음: RHWP(리눅스 x86-64 실행 파일과 자체 glibc 등 라이브러리), PDF 글꼴 Noto Sans·Serif CJK 4개, 라이선스 고지(약 131MB) |
+| `runtime/hpc-runtime/v1/` | 사용 모의 실제 실행 묶음: Pyodide(Python 3.14)·webR(R 4.6)·tree-sitter와 꾸러미, `NOTICE.txt`·`LICENSES/`(약 134MB) |
+| `initial-data/` | 초기 자료: `content-live.json`(공지·FAQ·일정·알림판, Django 고정 자료)과 `media/`(첨부 PDF·알림판 그림) |
+| `Dockerfile`, `compose.yaml`, `docker/` | 로컬 시험·평가용 Docker 구성(웹 + MariaDB) |
+| `hpc-portal.env.example` | 서버용 환경 파일 본보기(모든 `HPC_*` 설정의 이름·뜻·기본값) |
 
-최종 제출물을 볼 때는 [`최종제출파일/hpc-portal-source-20261129-30ec526/README.md`](최종제출파일/hpc-portal-source-20261129-30ec526/README.md)부터 읽으면 됩니다. 맨 앞의 「받는 분께: 확인이 필요한 것」에 라이선스 상태와 확인이 필요한 항목을 적어 두었습니다.
+## 필요한 것
 
-## 중간 발표 뒤 달라진 것
+- Python 3.13, `requirements.txt`의 꾸러미(Django 6.1.3, PyMySQL, lxml, whitenoise, gunicorn 등). DB 드라이버는 PyMySQL이다(`mysqlclient` 빌드가 필요 없다).
+- MariaDB(원래 사이트는 11.4, 원본 개발은 10.11에서도 시험). **DB의 기본 글자 집합이 `utf8mb4`, 대조 규칙이 `utf8mb4_unicode_ci`여야 한다.** 아니면 `migrate`가 점검 `hpc.E001`로 멈춘다(표를 만들지 않는다).
+- 메일 발송용 SMTP 계정(가입 인증·비밀번호 찾기·심사 알림). 없으면 메일이 나가지 않는다.
+- 웹 서버: WSGI(gunicorn + nginx 등, 또는 cPanel의 Passenger). HTTPS.
+- 예약 작업(cron) 두 줄.
+- 문서 변환 실행 묶음은 **리눅스 x86-64** 서버에서만 돈다(패키지에 든 것).
+- 선택: `clamscan`(첨부 검사 — 없으면 올린 첨부가 「검사 대기」에 머물러 내려받을 수 없다), Gemini API 키, 담당자 메일함 IMAP 계정.
 
-- **기반을 바꿨습니다.** WordPress와 여러 플러그인으로 나뉘어 있던 기능을 Django 앱 9개로 옮겼습니다. 운영 사이트는 2026-11-25부터 Django 판으로 돌고 있습니다.
-- **이용신청 절차를 다듬었습니다.** 신청서 양식 판 관리, 브라우저 안에서 그리는 신청서 미리보기, 그림 전자서명(서명 그림은 서버로 보내지 않음), 신청서 보관이 들어갔습니다.
-- **담당자 기능을 넓혔습니다.** 역할을 사이트 관리자·심사 담당·내용 담당으로 나눴고, 담당자 메일함, 일괄 메일, 운영 점검 화면이 생겼습니다.
-- **이용자 포럼**(최종 선정 회원 전용)과 **권한별 AI 챗봇**(방문자·회원·선정 회원이 볼 수 있는 근거가 다름)을 넣었습니다.
-- **보안을 강화했습니다.** 내용 보안 정책(CSP) 적용, 로그인 횟수 제한과 IP 차단, 요청 크기 제한, 파일 무결성 점검, 보안 감사 기록과 메일 경보가 들어갔습니다.
-- **페이지 주소를 영문으로 통일했습니다.** 옛 한글 주소로 들어오면 새 주소로 넘어갑니다.
+## 빠른 시작(Docker, 로컬에서 둘러보기)
 
-## 주요 기능
-
-| 영역 | 기능 |
-|---|---|
-| 안내 | 센터 소개, 이용 안내, 연구 및 활용, 이용 수칙, 공지사항, 일정, 알림판, 자주 묻는 질문 |
-| 회원 | 이메일 인증 가입, 로그인, 마이페이지, 비밀번호 찾기, 탈퇴 |
-| 이용신청 | 신청서 작성·저장·제출·수정·철회, 첨부 검사, 신청서 문서(HWPX·HWP·PDF) 내려받기, 전자서명, 신청현황 |
-| 심사 | 접수 확인·보완 요청·선정 등 상태 처리, 담당자 확정 값, 결과 정정, 알림 메일, 신청서 보관 |
-| 게시판 | Q&A(비밀 글, 담당자 답변과 답변 알림), 이용자 포럼(글·댓글, 이용 정지) |
-| 교육 | 사용 교육 4장(슈퍼컴퓨터, 리눅스 CLI, PBS·ALPS, Python·R), 사용 모의(브라우저 안에서 도는 터미널 모의와 Python·R 실제 실행) |
-| AI 챗봇 | 사이트의 글을 근거로 답하고 출처를 보여 줌. 하루 사용량 한도 |
-| 관리 | 글·회원·신청 관리, 담당자 메일함, 일괄 메일, 운영 점검, 보안 감사 기록 |
-
-## 기술 구성
-
-- 언어·틀: Python 3.13, Django 6.1.3
-- DB: MariaDB(`utf8mb4`)
-- 웹 서버: WSGI(gunicorn + nginx 또는 cPanel Passenger), 정적 파일은 웹 서버가 직접 제공
-- 예약 작업: 5분 작업(메일 대기열, 첨부 검사, 보관, 챗봇 색인, 메일함)과 1시간 작업(정리, 파일 무결성, 보안 점검)
-- 브라우저 쪽: 외부 CDN 없이 모든 자산을 자체 제공. 신청서 미리보기와 사용 모의는 WebAssembly로 브라우저 안에서 실행
-- 앱 9개: `core`(공통·보안), `accounts`(회원), `applications`(이용신청·심사), `content`(공지·FAQ·일정), `qna`, `forum`, `staffmail`(담당자 메일함), `training`(사용 교육·사용 모의), `chat`(AI 챗봇)
-
-## 바로 돌려 보기(Docker)
+Docker와 Docker Compose가 있으면 된다. 이 폴더 밖의 파일에 기대지 않는다.
 
 ```sh
-cd 최종제출파일/hpc-portal-source-20261129-30ec526
-cp .env.example .env            # 값을 바꿉니다(특히 HPC_SECRET_KEY, DB 비밀번호)
-docker compose up -d --build
+cp .env.example .env                       # 값을 바꾼다(특히 HPC_SECRET_KEY, DB 비밀번호). 웹 포트는 HPC_WEB_PORT(기본 8000)
+docker compose up -d --build               # 처음 빌드는 ClamAV 서명 DB를 받느라 몇 분 걸린다(HPC_FRESHCLAM=0이면 건너뜀)
 docker compose exec web python manage.py migrate
-docker compose exec web python ../tools/load_initial_content.py   # 공지·FAQ·일정·알림판
-docker compose exec web python manage.py createsuperuser          # 첫 관리자(로그인은 이메일로)
+docker compose exec web python ../tools/load_initial_content.py      # 공지·FAQ·일정·알림판과 첨부
+docker compose exec web python manage.py createsuperuser             # 첫 관리자(로그인은 이메일로 한다)
 docker compose exec web python manage.py collectstatic --noinput
 docker compose restart web
+docker compose exec web sh -c 'cd /srv/hpc-portal && sha256sum -c --quiet SHA256SUMS.txt'   # 아무것도 나오지 않으면 이미지 안 파일이 패키지와 같다(무엇이 나오면 docs/포함-제외-목록.md 5절의 Docker 주의)
 ```
 
-사이트는 `http://127.0.0.1:8000/`, 관리 화면은 `http://127.0.0.1:8000/manage/`입니다.
-서버에 직접 설치하는 순서는 패키지의 `docs/설치.md`, 운영 방법은 `docs/운영.md`에 있습니다.
+- 사이트: `http://127.0.0.1:8000/`, 관리 화면: `http://127.0.0.1:8000/manage/`(담당자만), 상태 확인: `/healthz`.
+- 로컬 본보기는 `HPC_DEBUG=1`이다(HTTP에서 로그인되게). 메일은 보내지 않는다.
+- 실행 묶음은 이미지에 들어가 따로 손댈 것 없이 켜져 있다: 신청서 HWP·PDF 내려받기, 사용 모의의 실제 Python·R 실행(`/hpc-runtime/v1/`을 앱이 내 준다 — `HPC_DEBUG=1`일 때만).
+- 시험 전체: `docker compose exec web python manage.py test`(1,000개, 11분쯤. 결과 — `docs/포함-제외-목록.md` 5절).
+- 지우기: `docker compose down -v`(DB와 자료 볼륨까지 지운다).
+- 같은 PC에 다른 Docker 구성이 있으면 `docker compose -p <이름>`으로 프로젝트 이름을 따로 준다.
 
-## 확인한 것과 확인하지 못한 것
+## 설명서
 
-- 패키지를 빈 환경에 풀어 위 순서대로 설치했고, 홈·공지·FAQ·Q&A·이용신청·관리 화면이 열리는 것과 신청서 HWPX·HWP·PDF 내려받기를 확인했습니다.
-- 그 환경에서 패키지 안의 시험 1,005개를 돌려 1,003개가 통과했고 2개는 건너뛰었습니다(첨부 검사기 전용 시험).
-- 확인하지 못한 것: Docker가 아닌 서버 설치(nginx·Passenger 연결), 메일·AI 챗봇의 외부 연동, 브라우저에서의 Python·R 실제 실행. 설명서에 직접 돌려 본 명령(✔)과 그렇지 않은 명령(△)을 구분해 표시했습니다.
+| 문서 | 내용 |
+|---|---|
+| [`docs/설치.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/설치.md) | 서버 설치 순서(가상 환경, DB, 환경 파일, `migrate`, 초기 자료, 관리자·담당자 그룹, 정적 파일, WSGI, 예약 작업, HTTPS) |
+| [`docs/운영.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/운영.md) | 기능 켜고 끄기, 선택 기능(메일·메일함·챗봇·첨부 검사·포럼·사용 모의), 보안 설정, 백업·복원, 판 올리기 |
+| [`docs/포함-제외-목록.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/포함-제외-목록.md) | 패키지에 넣은 것과 뺀 것, 초기 자료의 출처, 실행 묶음이 없을 때의 동작, 시험 결과 |
+| [`docs/바꿔야-할-곳.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/바꿔야-할-곳.md) | 도메인·문의처·기관 이름·「시험 운영」 표시·그림을 자기 것으로 바꾸는 절차 |
+| [`docs/오픈소스-구성요소.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/오픈소스-구성요소.md) | 가져와 쓴 오픈소스와 남의 것 전체 표(판·자리·라이선스·출처), GPL 등 카피레프트 구성 요소와 지킬 것, GPL 없이 설치하기 |
+| [`THIRD-PARTY.md`](최종제출파일/hpc-portal-source-20261129-30ec526/THIRD-PARTY.md) | 이 프로젝트의 라이선스 상태와 라이선스 원문의 자리 |
+| `hpc-portal.env.example` | 환경 변수 전체 목록 |
+| `SHA256SUMS.txt` | 패키지 안 파일의 sha256 |
 
-## 들어 있지 않은 것
+설명서의 각 명령에는 **이 패키지로 직접 돌려 본 것(✔)과 돌려 보지 않은 것(△)**을 표시했다.
 
-회원 정보, Q&A·포럼 글, 이용신청 자료, 메일, API 키와 비밀번호는 넣지 않았습니다. Q&A와 포럼은 기능만 있고 빈 게시판으로 시작합니다.
-초기 자료로는 공지 2건, 자주 묻는 질문 15건, 일정 3건, 알림판 2건과 그 첨부를 넣었습니다.
-
-## 라이선스와 가져와 쓴 것
-
-- 이 프로젝트 자체의 코드에는 정해진 라이선스가 없습니다. 제출·검토·설치를 위해 공개한 것이며, 그 밖의 이용 조건은 따로 정해야 합니다.
-- 가져와 쓴 오픈소스와 각 라이선스는 패키지의 [`docs/오픈소스-구성요소.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/오픈소스-구성요소.md)에 정리했습니다. 사용 모의의 R 실행 묶음 등 GPL 계열 구성 요소가 들어 있고, 그 설명과 빼고 설치하는 방법도 같은 문서에 있습니다.
-- 화면의 기관 이름, 문의처, 도메인은 원래 센터의 것입니다. 바꾸는 절차는 [`docs/바꿔야-할-곳.md`](최종제출파일/hpc-portal-source-20261129-30ec526/docs/바꿔야-할-곳.md)에 있습니다.
+코드 주석에 나오는 `docs/m5/기록.md`, `P031` 같은 표기는 원래 개발 기록의 위치·결정 번호다. 그 기록은 이 패키지에 넣지 않았다(내부 작업 기록).
