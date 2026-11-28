@@ -1,0 +1,7 @@
+{% extends "accounts/auth_base.html" %}{% load portal %}
+{# CSRF 검사 실패: 화면을 오래 열어 두었거나 쿠키가 없을 때 #}
+{% block auth_title %}화면 만료{% endblock %}{% block crumb %}화면 만료{% endblock %}
+{% block heading %}화면 만료{% endblock %}
+{% block lead %}{{ message }}{% endblock %}
+{% block body %}<p><a class="button button-primary" href="{{ back }}">{{ copy.NEW_CSRF_BACK }}</a></p>{% endblock %}
+{% block nav %}{% endblock %}

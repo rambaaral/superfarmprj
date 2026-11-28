@@ -1,0 +1,411 @@
+<div class="hpc-edu" data-edu-page="ch4">
+<div class="hpc-edu-progress" aria-hidden="true"><div id="reading-progress" class="hpc-edu-progress__bar" style="width: 0%"></div></div>
+<div role="status" class="hpc-edu-sr" data-edu-live></div>
+<!--hpc-edu-side-->
+<div class="hpc-edu-side">
+<nav aria-label="챕터 목차" class="hpc-edu-side__toc"><p class="hpc-edu-side__title">4장 세부 목차</p><ul>
+<li><a href="#sec-4-1" data-section="sec-4-1" class="toc-link toc-ch4">4.1 환경 및 데이터 저장소 확인</a></li>
+<li><a href="#sec-4-2" data-section="sec-4-2" class="toc-link toc-ch4">4.2 Python Iris 분석·분류</a></li>
+<li><a href="#sec-4-3" data-section="sec-4-3" class="toc-link toc-ch4">4.3 R Iris 분석·시각화</a></li>
+<li><a href="#sec-4-4" data-section="sec-4-4" class="toc-link toc-ch4">4.4 PBS·ALPS 배치 제출</a></li>
+<li><a href="#sec-4-5" data-section="sec-4-5" class="toc-link toc-ch4">4.5 명령어·함수 모음집</a></li>
+</ul></nav>
+<div class="hpc-edu-side__box"><p class="hpc-edu-side__title">학습 목표</p><ul class="hpc-edu-side__goals"><li>개인화 모듈(<code>superfarm</code>) 로드 및 공용 CSV 확인</li><li>Python으로 외부 CSV 로드·요약·시각화·분류</li><li>R 스크립트로 외부 CSV 집계·그래프·LDA 분류</li><li>PBS·ALPS로 입력·출력 경로 분리 배치 실행</li></ul></div>
+<div class="hpc-edu-side__box hpc-edu-side__box--dark"><p class="hpc-edu-side__title">데이터 저장소 경로 기준</p><p>Python·R 통합 개인화 모듈 <code>superfarm</code>을 로드해 사용하며, 원본은 50GB급 분할 공용 저장소 <code>/data/shared/datasets/iris_large/</code>(10GB × 5개 파티션)에서 읽고, 요약 결과와 그래프만 <code>/scratch/user01/iris_out</code>에 저장합니다.</p></div>
+</div>
+<!--/hpc-edu-side-->
+<div id="view-ch4" class="chapter-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+    <div>
+      <div class="space-y-16">
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <p class="text-xs font-mono font-semibold text-teal-700 mb-2">CHAPTER 4 · PYTHON &amp; R WITH IRIS DATASET</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            공용 저장소의 데이터를 Python과 R 스크립트로 불러와 분석합니다
+          </h2>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            실제 슈퍼컴퓨터 환경에서는 코드에 내장된 샘플 데이터가 아니라, <strong>별도의 공용 데이터 저장소(<code class="font-mono text-teal-700">/data/shared/datasets/iris_large/</code>)</strong>에 수십 GB 규모로 분할 보관된 대형 파일을 복사하지 않고 직접 읽어 분석한 뒤, 요약 결과만 <strong>개인 스크래치 공간(<code class="font-mono text-teal-700">/scratch/user01/</code>)</strong>에 저장합니다. 이 장에서는 10GB × 5개 파티션(총 50GB급)으로 구성된 <strong>대형 분할 Iris 데이터셋</strong>을 Python과 R로 각각 불러와 탐색·시각화·분류하고, PBS·ALPS 배치 작업으로 실행하는 실전 흐름을 익힙니다.
+          </p>
+        </section>
+        <section id="sec-4-1" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">4.1 실행 환경 준비와 외부 데이터 저장소 확인</h2>
+            <span class="text-xs font-mono text-slate-500">약 15분</span>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            슈퍼컴퓨터에서는 필요한 Python·R 버전과 패키지를 묶어 둔 <strong>개인화 모듈 환경(<code class="font-mono text-teal-700">superfarm</code>)</strong>을 로드하면 복잡한 가상환경 설정 없이 한 번에 분석 환경을 갖출 수 있습니다. 먼저 <code class="font-mono text-teal-700">superfarm</code> 모듈을 불러온 뒤, 읽기 전용 공용 저장소(<code class="font-mono text-teal-700">/data/shared/datasets/iris_large/</code>)의 파티션 용량과 첫 번째 파일의 헤더만 안전하게 확인합니다.
+          </p>
+
+          <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+            <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+              <span>예시 · superfarm 개인화 모듈 로드, 공용 저장소 CSV 확인 및 출력 폴더 준비</span>
+              <button type="button" data-copy="module use ~/modulefiles&#10;module load superfarm&#10;which python3 Rscript&#10;ls -lh /data/shared/datasets/iris_large/&#10;head -n 4 /data/shared/datasets/iris_large/iris_part_01.csv&#10;mkdir -p /scratch/user01/iris_out" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+            </div>
+            <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-comment"># 1. 개인화 모듈 경로 등록 및 superfarm 환경 로드 (Python·R·패키지 통합)</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">module use ~/modulefiles</span>     <span class="term-comment"># 개인 모듈 디렉터리 추가</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">module load superfarm</span>        <span class="term-comment"># Python·R·pandas·sklearn·MASS 통합 로드</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">which python3 Rscript</span>
+<span class="term-out">/opt/envs/superfarm/bin/python3
+/opt/envs/superfarm/bin/Rscript</span>
+
+<span class="term-comment"># 2. 공용 저장소의 대형 분할 데이터셋 용량·권한 및 헤더 확인 (cat·홈 복사 금지)</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">ls -lh /data/shared/datasets/iris_large/</span>
+<span class="term-out">-r--r--r-- 1 dataadmin shared  10G Nov 10 09:00 iris_part_01.csv</span>  <span class="term-comment"># 읽기 전용 10GB × 5개 (총 50GB)</span>
+<span class="term-out">-r--r--r-- 1 dataadmin shared  10G Nov 10 09:00 iris_part_02.csv
+...
+-r--r--r-- 1 dataadmin shared  10G Nov 10 09:00 iris_part_05.csv</span>
+
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">head -n 4 /data/shared/datasets/iris_large/iris_part_01.csv</span>
+<span class="term-hl">sepal_length,sepal_width,petal_length,petal_width,species</span>
+<span class="term-out">5.1,3.5,1.4,0.2,setosa
+4.9,3.0,1.4,0.2,setosa
+4.7,3.2,1.3,0.2,setosa</span>
+
+<span class="term-comment"># 3. 분석 결과와 그래프를 저장할 개인 스크래치 폴더 생성</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">mkdir -p /scratch/user01/iris_out</span></code></pre>
+          </div>
+          <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+            <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+              <span class="text-xs font-mono font-semibold text-teal-700">명령어 및 저장소 구조 해설 보기</span>
+              <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+              <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">module use ~/modulefiles</code> / <code class="font-mono font-semibold text-slate-900">module load superfarm</code> : 개인화된 모듈 경로를 등록한 뒤 Python과 R, 주요 분석 패키지가 미리 통합된 <code class="font-mono">superfarm</code> 환경을 한 번에 불러옵니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">which python3 Rscript</code> : 실제로 <code class="font-mono">superfarm</code> 환경 안의 Python과 R 실행 파일이 연결되었는지 경로를 확인합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">-r--r--r--</code> : 공용 데이터 저장소는 원본 훼손을 막기 위해 읽기 전용으로 마운트되는 경우가 많습니다. 따라서 결과를 같은 폴더에 저장하려 하면 권한 오류(<code class="font-mono">Permission denied</code>)가 발생합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">head -n 4 /data/shared/datasets/iris_large/iris_part_01.csv</code> : 10GB짜리 파일에 <code class="font-mono">cat</code>을 쓰면 터미널이 멈추므로 반드시 <code class="font-mono">head</code>로 앞부분 4줄만 확인해 열 이름과 구분자를 파악합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">mkdir -p /scratch/user01/iris_out</code> : 출력 텍스트와 PNG 이미지는 반드시 쓰기 권한이 있는 개인 스크래치 공간에 분리 저장합니다.</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-950 leading-relaxed">
+            <p class="font-bold text-teal-900 mb-1">GUI 없는 계산 노드(Headless)에서 그래프 저장 시 주의점</p>
+            <p>계산 노드에는 모니터 화면(X11 디스플레이)이 없으므로 <code class="font-mono">plt.show()</code>를 호출하면 오류가 나거나 작업이 멈춥니다. Python에서는 <code class="font-mono">matplotlib.use("Agg")</code>와 <code class="font-mono">plt.savefig()</code>를, R에서는 <code class="font-mono">png("파일경로.png")</code> ~ <code class="font-mono">dev.off()</code>를 사용해 반드시 스크래치 폴더에 이미지 파일로 저장합니다.</p>
+          </div>
+        </section>
+        <section id="sec-4-2" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">4.2 Python으로 외부 저장소 Iris 데이터 분석 및 분류</h2>
+            <span class="text-xs font-mono text-slate-500">약 25분</span>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            공용 저장소 분할 파일(<code class="font-mono text-teal-700">/data/shared/datasets/iris_large/iris_part_01.csv</code>)을 <code class="font-mono text-teal-700">pandas.read_csv()</code>로 읽어 품종별 평균을 요약하고, 개인 스크래치 폴더에 산점도 PNG를 저장한 뒤 랜덤 포레스트(Random Forest)로 품종을 분류하는 스크립트 예시입니다.
+          </p>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">1) Python 분석 스크립트 (<code class="font-mono text-teal-700">iris_analysis.py</code>)</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · iris_analysis.py</span>
+                <button type="button" data-copy="import os&#10;import matplotlib&#10;matplotlib.use(&quot;Agg&quot;)&#10;import matplotlib.pyplot as plt&#10;import pandas as pd&#10;from sklearn.model_selection import train_test_split&#10;from sklearn.ensemble import RandomForestClassifier&#10;from sklearn.metrics import accuracy_score&#10;&#10;DATA_PATH = os.environ.get(&quot;IRIS_DATA&quot;, &quot;/data/shared/datasets/iris_large/iris_part_01.csv&quot;)&#10;OUT_DIR   = os.environ.get(&quot;OUT_DIR&quot;, &quot;/scratch/user01/iris_out&quot;)&#10;os.makedirs(OUT_DIR, exist_ok=True)&#10;&#10;df = pd.read_csv(DATA_PATH)&#10;print(f&quot;Loaded: {DATA_PATH} (shape={df.shape})&quot;)&#10;print(&quot;\n=== 품종별 평균 ===&quot;)&#10;print(df.groupby(&quot;species&quot;).mean(numeric_only=True).round(2))&#10;&#10;fig, ax = plt.subplots(figsize=(6, 4))&#10;for name, grp in df.groupby(&quot;species&quot;):&#10;    ax.scatter(grp[&quot;petal_length&quot;], grp[&quot;petal_width&quot;], label=name)&#10;ax.set_xlabel(&quot;Petal Length (cm)&quot;)&#10;ax.set_ylabel(&quot;Petal Width (cm)&quot;)&#10;ax.legend()&#10;out_png = os.path.join(OUT_DIR, &quot;iris_py_scatter.png&quot;)&#10;plt.savefig(out_png, dpi=150, bbox_inches=&quot;tight&quot;)&#10;&#10;X = df[[&quot;sepal_length&quot;, &quot;sepal_width&quot;, &quot;petal_length&quot;, &quot;petal_width&quot;]]&#10;y = df[&quot;species&quot;]&#10;X_train, X_test, y_train, y_test = train_test_split(&#10;    X, y, test_size=0.2, random_state=42, stratify=y&#10;)&#10;clf = RandomForestClassifier(n_estimators=100, n_jobs=-1, random_state=42)&#10;clf.fit(X_train, y_train)&#10;pred = clf.predict(X_test)&#10;print(f&quot;\nTest Accuracy: {accuracy_score(y_test, pred):.4f}&quot;)&#10;print(f&quot;Saved plot: {out_png}&quot;)" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-dir">import os</span>
+<span class="term-dir">import matplotlib</span>
+<span class="term-hl">matplotlib.use("Agg")</span>                       <span class="term-comment"># GUI 없는 계산 노드용 파일 저장 백엔드</span>
+<span class="term-dir">import matplotlib.pyplot as plt</span>
+<span class="term-dir">import pandas as pd</span>
+<span class="term-dir">from sklearn.model_selection import train_test_split</span>
+<span class="term-dir">from sklearn.ensemble import RandomForestClassifier</span>
+<span class="term-dir">from sklearn.metrics import accuracy_score</span>
+
+<span class="term-comment"># 1. 공용 저장소 입력 경로와 개인 스크래치 출력 경로 지정</span>
+<span class="term-hl">DATA_PATH = os.environ.get("IRIS_DATA", "/data/shared/datasets/iris_large/iris_part_01.csv")</span>
+OUT_DIR   = os.environ.get("OUT_DIR", "/scratch/user01/iris_out")
+os.makedirs(OUT_DIR, exist_ok=True)
+
+<span class="term-comment"># 2. 외부 CSV 파일 로드 및 품종별 평균 요약</span>
+<span class="term-hl">df = pd.read_csv(DATA_PATH)</span>
+print(f"Loaded: {DATA_PATH} (shape={df.shape})")
+print("\n=== 품종별 평균 ===")
+print(df.groupby("species").mean(numeric_only=True).round(2))
+
+<span class="term-comment"># 3. 산점도를 개인 스크래치 폴더에 PNG로 저장</span>
+fig, ax = plt.subplots(figsize=(6, 4))
+for name, grp in df.groupby("species"):
+    ax.scatter(grp["petal_length"], grp["petal_width"], label=name)
+ax.set_xlabel("Petal Length (cm)")
+ax.set_ylabel("Petal Width (cm)")
+ax.legend()
+out_png = os.path.join(OUT_DIR, "iris_py_scatter.png")
+<span class="term-hl">plt.savefig(out_png, dpi=150, bbox_inches="tight")</span>
+
+<span class="term-comment"># 4. 특성(X)·라벨(y) 분리 후 멀티코어(n_jobs=-1) 랜덤 포레스트 분류</span>
+X = df[["sepal_length", "sepal_width", "petal_length", "petal_width"]]
+y = df["species"]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+clf = RandomForestClassifier(n_estimators=100, <span class="term-hl">n_jobs=-1</span>, random_state=42)
+clf.fit(X_train, y_train)
+pred = clf.predict(X_test)
+print(f"\nTest Accuracy: {accuracy_score(y_test, pred):.4f}")
+print(f"Saved plot: {out_png}")</code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">Python 스크립트 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                  <li><code class="font-mono font-semibold text-slate-900">os.environ.get("IRIS_DATA", ...)</code> : 환경 변수로 입력 파일 경로를 넘겨받거나, 지정하지 않으면 기본 공용 저장소 파티션 경로(<code class="font-mono">/data/shared/datasets/iris_large/iris_part_01.csv</code>)를 사용합니다. 경로를 코드에 고정하지 않으면 PBS 스크립트에서 다른 데이터셋으로 쉽게 교체할 수 있습니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">pd.read_csv(DATA_PATH)</code> : 외부 저장소의 CSV 파일을 <code class="font-mono">pandas</code> DataFrame으로 읽어 들입니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">os.makedirs(OUT_DIR, exist_ok=True)</code> : 출력 폴더가 아직 없어도 오류 없이 자동 생성합니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">matplotlib.use("Agg")</code> / <code class="font-mono font-semibold text-slate-900">plt.savefig()</code> : 화면이 없는 계산 노드에서 PNG 이미지 파일로 결과를 저장합니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">RandomForestClassifier(..., n_jobs=-1)</code> : 할당된 CPU 코어를 병렬 활용해 100개의 결정 트리를 학습하고 평가 정확도를 계산합니다.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-lg font-bold text-slate-900">2) 실행 결과 출력 예시</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 text-xs font-mono text-slate-300">예시 · python3 iris_analysis.py 실행 출력</div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@mom01 iris_lab]$</span> <span class="term-cmd">python3 iris_analysis.py</span>
+<span class="term-out">Loaded: /data/shared/datasets/iris_large/iris_part_01.csv (partition processed)
+
+=== 품종별 평균 ===
+            sepal_length  sepal_width  petal_length  petal_width
+species
+setosa              5.01         3.43          1.46         0.25
+versicolor          5.94         2.77          4.26         1.33
+virginica           6.59         2.97          5.55         2.03</span>
+
+<span class="term-hl">Test Accuracy: 0.9667</span>
+<span class="term-out">Saved plot: /scratch/user01/iris_out/iris_py_scatter.png</span></code></pre>
+            </div>
+          </div>
+        </section>
+        <section id="sec-4-3" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">4.3 R로 외부 저장소 Iris 데이터 분석 및 시각화</h2>
+            <span class="text-xs font-mono text-slate-500">약 25분</span>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            R 역시 공용 저장소의 분할 파일(<code class="font-mono text-teal-700">iris_part_01.csv</code>)을 <code class="font-mono text-teal-700">read.csv()</code>로 불러오고, 실행 시 명령줄 인자(<code class="font-mono text-teal-700">commandArgs</code>)나 기본 경로를 통해 입력·출력 위치를 유연하게 받도록 작성합니다.
+          </p>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">1) R 분석 스크립트 (<code class="font-mono text-teal-700">iris_analysis.R</code>)</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · iris_analysis.R</span>
+                <button type="button" data-copy="library(MASS)&#10;&#10;args &lt;- commandArgs(trailingOnly = TRUE)&#10;data_path &lt;- ifelse(length(args) &gt;= 1, args[1], &quot;/data/shared/datasets/iris_large/iris_part_01.csv&quot;)&#10;out_dir   &lt;- ifelse(length(args) &gt;= 2, args[2], &quot;/scratch/user01/iris_out&quot;)&#10;dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)&#10;&#10;iris_df &lt;- read.csv(data_path, stringsAsFactors = TRUE)&#10;cat(sprintf(&quot;Loaded: %s (%d rows x %d cols)\n\n&quot;, data_path, nrow(iris_df), ncol(iris_df)))&#10;str(iris_df)&#10;&#10;cat(&quot;\n=== 품종별 평균 ===\n&quot;)&#10;print(aggregate(. ~ species, data = iris_df, FUN = mean))&#10;&#10;out_png &lt;- file.path(out_dir, &quot;iris_r_scatter.png&quot;)&#10;png(out_png, width = 800, height = 600, res = 120)&#10;plot(iris_df$petal_length, iris_df$petal_width,&#10;     col = as.numeric(iris_df$species), pch = 19,&#10;     xlab = &quot;Petal Length (cm)&quot;, ylab = &quot;Petal Width (cm)&quot;,&#10;     main = &quot;Iris Petal Dimensions (R)&quot;)&#10;legend(&quot;topleft&quot;, legend = levels(iris_df$species), col = 1:3, pch = 19)&#10;dev.off()&#10;&#10;set.seed(42)&#10;idx &lt;- sample(seq_len(nrow(iris_df)), size = 0.8 * nrow(iris_df))&#10;train_df &lt;- iris_df[idx, ]&#10;test_df  &lt;- iris_df[-idx, ]&#10;&#10;model &lt;- lda(species ~ ., data = train_df)&#10;pred  &lt;- predict(model, newdata = test_df)$class&#10;cat(&quot;\n=== 혼동 행렬 (Confusion Matrix) ===\n&quot;)&#10;print(table(Actual = test_df$species, Predicted = pred))&#10;cat(sprintf(&quot;\nTest Accuracy: %.4f\nSaved plot: %s\n&quot;, mean(pred == test_df$species), out_png))" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-dir">library(MASS)</span>                               <span class="term-comment"># 선형판별분석(lda) 기본 포함 패키지 로드</span>
+
+<span class="term-comment"># 1. 명령줄 인자 또는 기본 공용 저장소·스크래치 경로 설정</span>
+args &lt;- commandArgs(trailingOnly = TRUE)
+<span class="term-hl">data_path &lt;- ifelse(length(args) &gt;= 1, args[1], "/data/shared/datasets/iris_large/iris_part_01.csv")</span>
+out_dir   &lt;- ifelse(length(args) &gt;= 2, args[2], "/scratch/user01/iris_out")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+<span class="term-comment"># 2. 공용 저장소 CSV 로드 및 품종별 평균 집계</span>
+<span class="term-hl">iris_df &lt;- read.csv(data_path, stringsAsFactors = TRUE)</span>
+cat(sprintf("Loaded: %s (%d rows x %d cols)\n\n", data_path, nrow(iris_df), ncol(iris_df)))
+str(iris_df)
+
+cat("\n=== 품종별 평균 ===\n")
+print(aggregate(. ~ species, data = iris_df, FUN = mean))
+
+<span class="term-comment"># 3. 비대화형 PNG 장치로 개인 스크래치에 산점도 저장</span>
+out_png &lt;- file.path(out_dir, "iris_r_scatter.png")
+<span class="term-hl">png(out_png, width = 800, height = 600, res = 120)</span>
+plot(iris_df$petal_length, iris_df$petal_width,
+     col = as.numeric(iris_df$species), pch = 19,
+     xlab = "Petal Length (cm)", ylab = "Petal Width (cm)",
+     main = "Iris Petal Dimensions (R)")
+legend("topleft", legend = levels(iris_df$species), col = 1:3, pch = 19)
+<span class="term-hl">dev.off()</span>                                   <span class="term-comment"># 반드시 호출해야 PNG 파일이 완성됨</span>
+
+<span class="term-comment"># 4. 학습(80%)·평가(20%) 분할 및 선형판별분석(LDA) 분류</span>
+set.seed(42)
+idx &lt;- sample(seq_len(nrow(iris_df)), size = 0.8 * nrow(iris_df))
+train_df &lt;- iris_df[idx, ]
+test_df  &lt;- iris_df[-idx, ]
+
+model &lt;- lda(species ~ ., data = train_df)
+pred  &lt;- predict(model, newdata = test_df)$class
+cat("\n=== 혼동 행렬 (Confusion Matrix) ===\n")
+print(table(Actual = test_df$species, Predicted = pred))
+cat(sprintf("\nTest Accuracy: %.4f\nSaved plot: %s\n", mean(pred == test_df$species), out_png))</code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">R 스크립트 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                  <li><code class="font-mono font-semibold text-slate-900">commandArgs(trailingOnly = TRUE)</code> : <code class="font-mono">Rscript iris_analysis.R [입력CSV] [출력폴더]</code>처럼 외부에서 경로 인자를 받아 처리할 수 있게 합니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">read.csv(data_path, stringsAsFactors = TRUE)</code> : 공용 저장소의 CSV 파일을 읽어 들이면서 문자열 품종 열(<code class="font-mono">species</code>)을 R의 범주형(<code class="font-mono">factor</code>)으로 자동 변환합니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">aggregate(. ~ species, data = iris_df, FUN = mean)</code> : 품종(<code class="font-mono">species</code>)별로 모든 수치 열의 평균을 계산합니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">png(out_png, ...) ... dev.off()</code> : 개인 스크래치 경로(<code class="font-mono">file.path</code>로 조합)에 산점도 이미지를 저장하고 그래픽 장치를 닫습니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">lda(species ~ ., data = train_df)</code> : <code class="font-mono">MASS</code> 패키지의 선형판별분석 모델로 4개 수치 변수에서 품종을 예측하고, <code class="font-mono">table()</code>로 혼동 행렬을 출력합니다.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-lg font-bold text-slate-900">2) <code class="font-mono text-teal-700">Rscript</code> 실행 결과 예시</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 text-xs font-mono text-slate-300">예시 · Rscript iris_analysis.R 실행 출력</div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@mom01 iris_lab]$</span> <span class="term-cmd">Rscript iris_analysis.R /data/shared/datasets/iris_large/iris_part_01.csv /scratch/user01/iris_out</span>
+<span class="term-out">Loaded: /data/shared/datasets/iris_large/iris_part_01.csv (partition processed)
+
+=== 품종별 평균 ===
+     species sepal_length sepal_width petal_length petal_width
+1     setosa        5.006       3.428        1.462       0.246
+2 versicolor        5.936       2.770        4.260       1.326
+3  virginica        6.588       2.974        5.552       2.026
+
+=== 혼동 행렬 (Confusion Matrix) ===
+            Predicted
+Actual       setosa versicolor virginica
+  setosa         10          0         0
+  versicolor      0          9         1
+  virginica       0          0        10</span>
+
+<span class="term-hl">Test Accuracy: 0.9667</span>
+<span class="term-out">Saved plot: /scratch/user01/iris_out/iris_r_scatter.png</span></code></pre>
+            </div>
+          </div>
+        </section>
+        <section id="sec-4-4" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">4.4 PBS·ALPS로 Python·R 분석 작업 제출하기</h2>
+            <span class="text-xs font-mono text-slate-500">약 25분</span>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            50GB급 5개 파티션 파일을 로그인 노드에서 순차 처리하는 대신, 3.5절에서 배운 <strong>작업 배열(<code class="font-mono text-teal-700">#PBS -J 1-5</code>)</strong>과 <code class="font-mono text-teal-700">aprun</code>을 결합해 각 파티션을 계산 노드에서 병렬 처리하고 결과만 스크래치에 모읍니다.
+          </p>
+
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">1) Python·R 통합 배치 스크립트 (<code class="font-mono text-teal-700">job_iris.pbs</code>)</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · job_iris.pbs</span>
+                <button type="button" data-copy="#!/bin/bash&#10;#PBS -N iris_py_r&#10;#PBS -q normal&#10;#PBS -J 1-5&#10;#PBS -l select=1:ncpus=8:mpiprocs=1:ompthreads=8&#10;#PBS -l walltime=00:30:00&#10;#PBS -o iris_job.out&#10;#PBS -e iris_job.err&#10;&#10;cd $PBS_O_WORKDIR&#10;module use ~/modulefiles&#10;module load superfarm&#10;&#10;PART_ID=$(printf &quot;%02d&quot; ${PBS_ARRAY_INDEX})&#10;export IRIS_DATA=&quot;/data/shared/datasets/iris_large/iris_part_${PART_ID}.csv&quot;&#10;export OUT_DIR=&quot;/scratch/user01/iris_out/part_${PART_ID}&quot;&#10;mkdir -p &quot;$OUT_DIR&quot;&#10;&#10;export OMP_NUM_THREADS=8&#10;aprun -n 1 -d 8 python3 iris_analysis.py &gt; &quot;${OUT_DIR}/py_result.txt&quot;&#10;aprun -n 1 -d 8 Rscript iris_analysis.R &quot;$IRIS_DATA&quot; &quot;$OUT_DIR&quot; &gt; &quot;${OUT_DIR}/r_result.txt&quot;" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-hl">#!/bin/bash</span>
+<span class="term-dir">#PBS -N iris_py_r</span>
+<span class="term-dir">#PBS -q normal</span>
+<span class="term-dir">#PBS -J 1-5</span>                                        <span class="term-comment"># 5개 파티션(50GB) 동시 병렬 처리</span>
+<span class="term-dir">#PBS -l select=1:ncpus=8:mpiprocs=1:ompthreads=8</span> <span class="term-comment"># 파티션당 8코어 할당</span>
+<span class="term-dir">#PBS -l walltime=00:30:00</span>
+<span class="term-dir">#PBS -o iris_job.out</span>
+<span class="term-dir">#PBS -e iris_job.err</span>
+
+<span class="term-cmd">cd $PBS_O_WORKDIR</span>
+<span class="term-cmd">module use ~/modulefiles</span>                           <span class="term-comment"># 개인 모듈 경로 등록</span>
+<span class="term-hl">module load superfarm</span>                              <span class="term-comment"># Python·R 통합 개인화 환경 로드</span>
+
+<span class="term-cmd">PART_ID=$(printf "%02d" ${PBS_ARRAY_INDEX})</span>        <span class="term-comment"># 1~5를 01~05 두 자리 문자열로 변환</span>
+<span class="term-hl">export IRIS_DATA="/data/shared/datasets/iris_large/iris_part_${PART_ID}.csv"</span>
+<span class="term-hl">export OUT_DIR="/scratch/user01/iris_out/part_${PART_ID}"</span>
+<span class="term-cmd">mkdir -p "$OUT_DIR"</span>
+
+<span class="term-cmd">export OMP_NUM_THREADS=8</span>                           <span class="term-comment"># BLAS·scikit-learn 스레드 수 제어</span>
+<span class="term-cmd">aprun -n 1 -d 8 python3 iris_analysis.py &gt; "${OUT_DIR}/py_result.txt"</span>
+<span class="term-cmd">aprun -n 1 -d 8 Rscript iris_analysis.R "$IRIS_DATA" "$OUT_DIR" &gt; "${OUT_DIR}/r_result.txt"</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">배치 스크립트 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                  <li><code class="font-mono font-semibold text-slate-900">export IRIS_DATA=... / export OUT_DIR=...</code> : 공용 저장소 입력 파일과 스크래치 출력 폴더를 환경 변수로 분리하면, Python·R 소스코드를 수정하지 않고도 배치 스크립트만 바꿔 다른 데이터셋에 재사용할 수 있습니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">module use ~/modulefiles</code> / <code class="font-mono font-semibold text-slate-900">module load superfarm</code> : 비대화형 배치 셸에서도 별도의 Conda 초기화 없이 <code class="font-mono">superfarm</code> 모듈 한 줄로 Python과 R 실행 환경을 동일하게 재현합니다.</li>
+                  <li><code class="font-mono font-semibold text-slate-900">aprun -n 1 -d 8 ...</code> : 계산 노드의 8개 코어를 배정해 Python·R 스크립트를 실행하고, 각 텍스트 결과를 <code class="font-mono">${OUT_DIR}</code> 아래에 저장합니다.</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-lg font-bold text-slate-900">2) 작업 제출 및 스크래치 출력 확인</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 제출 후 스크래치 출력 폴더의 결과 파일 확인</span>
+                <button type="button" data-copy="qsub job_iris.pbs&#10;ls -lh /scratch/user01/iris_out/part_01/" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@login01 iris_lab]$</span> <span class="term-cmd">qsub job_iris.pbs</span>
+<span class="term-hl">128510.pbs01</span>
+
+<span class="term-comment"># 작업 종료(E) 후 스크래치 출력 폴더 확인 → 로컬로 scp/rsync 다운로드해 이미지 열람</span>
+<span class="term-prompt">[user01@login01 iris_lab]$</span> <span class="term-cmd">ls -lh /scratch/user01/iris_out/</span>
+<span class="term-out">-rw-r--r-- 1 user01 research  48K Nov 24 09:52 iris_py_scatter.png
+-rw-r--r-- 1 user01 research  54K Nov 24 09:52 iris_r_scatter.png
+-rw-r--r-- 1 user01 research  512 Nov 24 09:52 py_result.txt
+-rw-r--r-- 1 user01 research 1.1K Nov 24 09:52 r_result.txt</span></code></pre>
+            </div>
+          </div>
+        </section>
+        <section id="sec-4-5" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">4.5 명령어·함수 모음집</h2>
+            <span class="text-xs font-mono text-slate-500">전체 참조표</span>
+          </div>
+
+          <p class="text-sm text-slate-600 leading-relaxed">
+            4장 본문과 Python·R·PBS 스크립트 예시에 등장한 모든 실행 명령어와 핵심 함수를 빠짐없이 정리했습니다.
+          </p>
+
+          <div tabindex="0" class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-mono text-slate-600">
+                  <th class="py-3 px-4 whitespace-nowrap">분류</th>
+                  <th class="py-3 px-4 whitespace-nowrap">명령어 / 함수</th>
+                  <th class="py-3 px-4 whitespace-nowrap">대표 사용 예시</th>
+                  <th class="py-3 px-4">역할 및 설명</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">module use</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">module use ~/modulefiles</td><td class="py-2.5 px-4">개인화된 모듈파일 디렉터리를 모듈 검색 경로에 추가</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">module load superfarm</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">module load superfarm</td><td class="py-2.5 px-4">Python·R과 분석 패키지가 통합된 개인화 모듈 환경 로드</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">which</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">which python3 Rscript</td><td class="py-2.5 px-4">로드된 <code class="font-mono">superfarm</code> 환경의 실제 실행 파일 경로 확인</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">ls / head / mkdir</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">head -n 4 /data/shared/datasets/iris_large/iris_part_01.csv</td><td class="py-2.5 px-4">공용 저장소 CSV 권한·헤더 확인 및 스크래치 출력 폴더 생성</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">python3 / Rscript</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">Rscript iris_analysis.R [입력] [출력]</td><td class="py-2.5 px-4">Python·R 분석 스크립트 비대화형 실행</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">os.environ.get()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">os.environ.get("IRIS_DATA", "/data/...")</td><td class="py-2.5 px-4">배치 스크립트에서 넘긴 외부 데이터·출력 경로 환경 변수 읽기</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">os.makedirs() / os.path.join()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">os.makedirs(OUT_DIR, exist_ok=True)</td><td class="py-2.5 px-4">출력 디렉터리 안전 생성 및 파일 경로 조합</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">pd.read_csv()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">df = pd.read_csv(DATA_PATH)</td><td class="py-2.5 px-4">외부 공용 저장소의 CSV 파일을 DataFrame으로 로드</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">matplotlib.use("Agg")</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">matplotlib.use("Agg")</td><td class="py-2.5 px-4">GUI 없는 계산 노드에서 이미지 파일 저장 전용 백엔드 설정</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">df.groupby().mean()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">df.groupby("species").mean()</td><td class="py-2.5 px-4">품종별 그룹을 나누어 각 수치 특성의 평균 집계</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">ax.scatter() / plt.savefig()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">plt.savefig(out_png, dpi=150)</td><td class="py-2.5 px-4">산점도를 그려 개인 스크래치 폴더에 PNG 파일로 저장</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">train_test_split()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">train_test_split(X, y, test_size=0.2, stratify=y)</td><td class="py-2.5 px-4">품종 비율을 유지하며 학습·평가 데이터셋 분할</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">RandomForestClassifier</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">RandomForestClassifier(n_estimators=100, n_jobs=-1)</td><td class="py-2.5 px-4">멀티코어(<code class="font-mono">n_jobs=-1</code>) 기반 랜덤 포레스트 분류기 학습(<code class="font-mono">fit</code>)·예측(<code class="font-mono">predict</code>)</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">Python</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">accuracy_score()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">accuracy_score(y_test, pred)</td><td class="py-2.5 px-4">실제 라벨 대비 예측 정확도(0~1) 계산</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">R</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">commandArgs()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">commandArgs(trailingOnly = TRUE)</td><td class="py-2.5 px-4">외부 <code class="font-mono">Rscript</code> 실행 시 전달된 입력·출력 경로 인자 읽기</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">R</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">dir.create() / file.path()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">file.path(out_dir, "iris_r_scatter.png")</td><td class="py-2.5 px-4">스크래치 출력 폴더 생성 및 안전한 파일 경로 조합</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">R</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">read.csv()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">read.csv(data_path, stringsAsFactors = TRUE)</td><td class="py-2.5 px-4">공용 저장소의 CSV 파일을 읽어 범주형 열 자동 변환</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">R</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">library(MASS) / str()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">library(MASS); str(iris_df)</td><td class="py-2.5 px-4">LDA 패키지 로드 및 불러온 데이터 프레임 구조 확인</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">R</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">aggregate()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">aggregate(. ~ species, data = iris_df, FUN = mean)</td><td class="py-2.5 px-4">품종(<code class="font-mono">species</code>)별로 모든 수치 열의 평균 집계</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">R</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">png() / plot() / dev.off()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">png(out_png); plot(...); dev.off()</td><td class="py-2.5 px-4">비대화형 PNG 장치로 산점도를 그려 파일 저장 완료</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">R</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">set.seed() / sample()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">set.seed(42); sample(seq_len(nrow(iris_df)), ...)</td><td class="py-2.5 px-4">재현 가능한 난수 시드 고정 및 학습·평가 인덱스 분할</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">R</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">lda() / predict() / table()</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">lda(species ~ ., data = train_df)</td><td class="py-2.5 px-4">선형판별분석(LDA) 분류 모델 학습, 예측 및 혼동 행렬 생성</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-emerald-700 whitespace-nowrap">배치 실행</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">aprun -n 1 -d 8</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">aprun -n 1 -d 8 python3 iris_analysis.py</td><td class="py-2.5 px-4">계산 노드의 8코어를 배정해 Python·R 스크립트 실행</td></tr>
+                <tr><td class="py-2.5 px-4 text-xs font-semibold text-emerald-700 whitespace-nowrap">배치 실행</td><td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">qsub</td><td class="py-2.5 px-4 font-mono text-xs text-slate-600">qsub job_iris.pbs</td><td class="py-2.5 px-4">입력·출력 경로가 분리된 Python·R 통합 PBS 배치 작업 제출</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-2xl bg-slate-900 text-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p class="text-xs font-mono text-teal-300">COURSE COMPLETE · CHAPTER 1–4</p>
+              <h3 class="text-lg font-bold mt-1">슈퍼컴퓨터 · 리눅스 CLI · PBS/ALPS · Python·R 교육과정 완료</h3>
+              <p class="text-sm text-slate-300 mt-1">이제 하드웨어 구조 이해부터 리눅스 작업 준비, PBS·ALPS 제출, 외부 저장소 기반 Python·R 데이터 분석까지 전체 HPC 워크플로를 완주했습니다.</p>
+            </div>
+            <a href="/usage-training/" class="go-ch-btn shrink-0 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-sm font-semibold text-white transition-colors">
+              과정 홈으로 돌아가기
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+<nav class="hpc-edu-pager" aria-label="이전·다음 장"><a class="hpc-edu-pager__prev" rel="prev" href="/usage-training/pbs-alps/"><span class="hpc-edu-pager__dir">← 이전</span><span class="hpc-edu-pager__title">3장. PBS 및 ALPS 작업 실행</span></a><a class="hpc-edu-pager__next" rel="next" href="/usage-training/"><span class="hpc-edu-pager__dir">다음 →</span><span class="hpc-edu-pager__title">홈 (과정 안내)</span></a></nav>
+</div>

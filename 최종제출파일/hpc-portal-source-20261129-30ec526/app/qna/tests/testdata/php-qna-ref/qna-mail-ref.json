@@ -1,0 +1,78 @@
+{
+    "_설명": "운영 PHP(hpc-kboard-bridge.php)의 hkb_mail_queue()를 그대로 돌려 얻은 Q&A 답변 메일. 사례는 mail-cases.json. 사이트 주소는 https://portal.example.org",
+    "site": "https://portal.example.org",
+    "cases": [
+        {
+            "name": "첫 답변",
+            "uid": 23,
+            "mails_per_step": [
+                1
+            ],
+            "mails": [
+                {
+                    "to": "asker@example.org",
+                    "subject": "[슈퍼컴퓨팅센터] 문의에 답변이 등록되었습니다.",
+                    "body": "작성하신 Q&A 문의에 관리자 답변이 등록되었습니다.\n아래 링크에서 확인해 주세요. 비공개 문의는 로그인 후 확인할 수 있습니다.\n\nhttps://portal.example.org/qna/?mod=document&uid=23\n\n슈퍼컴퓨팅센터"
+                }
+            ]
+        },
+        {
+            "name": "비밀 질문의 첫 답변",
+            "uid": 104,
+            "mails_per_step": [
+                1
+            ],
+            "mails": [
+                {
+                    "to": "asker@example.org",
+                    "subject": "[슈퍼컴퓨팅센터] 문의에 답변이 등록되었습니다.",
+                    "body": "작성하신 Q&A 문의에 관리자 답변이 등록되었습니다.\n아래 링크에서 확인해 주세요. 비공개 문의는 로그인 후 확인할 수 있습니다.\n\nhttps://portal.example.org/qna/?mod=document&uid=104\n\n슈퍼컴퓨팅센터"
+                }
+            ]
+        },
+        {
+            "name": "같은 답변을 다시 저장",
+            "uid": 7,
+            "mails_per_step": [
+                1,
+                0
+            ],
+            "mails": [
+                {
+                    "to": "asker@example.org",
+                    "subject": "[슈퍼컴퓨팅센터] 문의에 답변이 등록되었습니다.",
+                    "body": "작성하신 Q&A 문의에 관리자 답변이 등록되었습니다.\n아래 링크에서 확인해 주세요. 비공개 문의는 로그인 후 확인할 수 있습니다.\n\nhttps://portal.example.org/qna/?mod=document&uid=7\n\n슈퍼컴퓨팅센터"
+                }
+            ]
+        },
+        {
+            "name": "A → B → A",
+            "uid": 15,
+            "mails_per_step": [
+                1,
+                1,
+                0
+            ],
+            "mails": [
+                {
+                    "to": "asker@example.org",
+                    "subject": "[슈퍼컴퓨팅센터] 문의에 답변이 등록되었습니다.",
+                    "body": "작성하신 Q&A 문의에 관리자 답변이 등록되었습니다.\n아래 링크에서 확인해 주세요. 비공개 문의는 로그인 후 확인할 수 있습니다.\n\nhttps://portal.example.org/qna/?mod=document&uid=15\n\n슈퍼컴퓨팅센터"
+                },
+                {
+                    "to": "asker@example.org",
+                    "subject": "[슈퍼컴퓨팅센터] 문의에 답변이 등록되었습니다.",
+                    "body": "작성하신 Q&A 문의에 관리자 답변이 등록되었습니다.\n아래 링크에서 확인해 주세요. 비공개 문의는 로그인 후 확인할 수 있습니다.\n\nhttps://portal.example.org/qna/?mod=document&uid=15\n\n슈퍼컴퓨팅센터"
+                }
+            ]
+        },
+        {
+            "name": "빈 답변",
+            "uid": 16,
+            "mails_per_step": [
+                0
+            ],
+            "mails": []
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{% extends "page.html" %}{% load static portal applications_tags qna_tags %}
+{# 마이페이지: 비로그인은 로그인 패널(member-login.php), 로그인은 계정 요약(portal.php hpc_portal_account) #}
+{% block title %}{% t "t92926204706ba7315a5c" %} - {% t "t26bd551efdba9b898efe" %}{% endblock %}
+{% block meta %}<meta name="description" content="슈퍼컴퓨팅센터 포털 마이페이지입니다. 로그인한 뒤 내 신청 내역과 문의, 계정 정보를 확인합니다.">
+{% endblock %}{% block body_class %}page-template-default page page-id-15 {% endblock %}
+{% block plugin_css %}{% if not member %}<link rel="stylesheet" id="hpc-member-login-css" href="{% static 'accounts/member-login.css' %}" media="all">
+{% endif %}{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'accounts/portal-inline.css' %}" media="all">
+{% endblock %}
+{% block page_title %}{% t "t92926204706ba7315a5c" %}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{% t "t92926204706ba7315a5c" %}</h1></div><div class="conBody page-body"><p class="hpc-block-paragraph">{{ intro }}</p>
+{% if not member %}
+    <section class="hpc-member-login" aria-labelledby="member-login-title">
+      <div class="hpc-member-welcome"><span class="eyebrow">MY PAGE</span><h2 id="member-login-title">{% t "t9d97c7df471d37c6f7db" %}<br>{% t "te2cf12da3be45f840b4f" %}</h2><p>{% t "t84d1fb9abe7c1b9ee326" %}<br>{% t "t66c54b156abc4c52eb43" %}</p><ul><li>{% t "t24ad8b05ca7f809f8c22" %}</li><li>{% t "t92c1793ef24202bcde17" %}</li><li>{% t "t6825d0118c020c5a8f47" %}</li></ul></div>
+      <div class="hpc-member-fields"><h3>{% t "t46867a3aa4bc75865fa6" %}</h3><p>{% t "tb142ca23d0118aa5ed81" %}</p>
+      {% if login_error %}<p class="error" role="alert">{{ login_error }}</p>{% endif %}
+      {% if login_reason %}<p class="notice-box hpc-login-reason" role="status">{{ login_reason }}</p>{% endif %}<form name="hpc-member-login-form" id="hpc-member-login-form" action="/login/" method="post"><p class="login-username">
+				<label for="user_login">{% t "t6987f469b69bd7d3c85e" %}</label>
+				<input type="text" name="log" id="user_login" autocomplete="username" class="input" value="" size="20" />
+			</p><p class="login-password">
+				<label for="user_pass">{% t "t4fa210a06f9faa90aadc" %}</label>
+				<input type="password" name="pwd" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" />
+			</p><p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever" /> {% t "t0aa553ce491354f59e70" %}</label></p><p class="login-submit">
+				<input type="submit" name="hpc-submit" id="hpc-submit" class="button button-primary" value="{% t "t6d253673db906e71d346" %}" />
+				<input type="hidden" name="redirect_to" value="{{ redirect_to }}" />
+			</p>{% csrf_token %}</form>      <div class="hpc-member-links"><a href="/join/">{% t "te71b5804966df3065763" %}</a><a href="/password-reset/">{% t "t97e57997eea649a1f4eb" %}</a></div>
+      </div>
+    </section>
+{% else %}<div class="portal-service">{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}<div class="account-summary"><span class="account-avatar" aria-hidden="true">{{ initial }}</span><div><h2>{{ member.display_name }}{% t "t7583dfcbfa8d11382ec3" %}</h2><p>{{ member.email }}</p><span class="status-badge">{% if member.is_staff %}{% t "t78496a61deb74f2d0ad4" %}{% else %}{% t "tf21fd733ef0c8238ffdf" %}{% endif %}</span></div></div><h2>{% t "taf96a3fb80ff7fe6388a" %}</h2>{# 내 신청 목록(안내 상자·검색·건수·표·쪽 나눔). 이용신청 앱이 그린다. #}{% my_applications %}{# 내가 쓴 Q&A 질문 목록(새 기능, D037 Q4). Q&A 앱이 그린다(M6). #}{% my_questions %}{% if forum_enabled %}<h2>{% t "t4b6108492bc78eb3b3a1" %}</h2><p>{% t "t1644363a4626d59a932c" %}</p><a class="button secondary" href="/forum/">{% t "t2ffa5f78fccabdbaa516" %}</a>{% endif %}<h2>{% t "t95e732b40589ab38d9e9" %}</h2><p class="notice-box">{% t "tcd18d45e2d8a58a34e56" %}</p>{% if member.is_staff %}<p><a class="button" href="/manage/">{% t "t420562e1ac248b70cd4e" %}</a></p>{% else %}<hr><h2>{% t "t4406c379c287135fb450" %}</h2><p>{% t "t944ec046e69f08412c30" %}</p><a class="button secondary" href="/withdrawal/">{% t "t263270d89f213cc70a23" %}</a>{% endif %}</div>{% endif %}
+</div>{% endblock %}
+{% block scripts %}{% if member %}<script src="{% static 'accounts/portal-inline.js' %}"></script>
+{% endif %}{% endblock %}

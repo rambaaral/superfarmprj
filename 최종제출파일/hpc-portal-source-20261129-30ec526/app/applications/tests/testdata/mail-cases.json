@@ -1,0 +1,544 @@
+{
+ "site": "https://portal.example.org",
+ "status": [
+  {
+   "name": "to-submitted",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "submitted"
+  },
+  {
+   "name": "to-received",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "received"
+  },
+  {
+   "name": "to-review",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "review"
+  },
+  {
+   "name": "to-committee",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "committee"
+  },
+  {
+   "name": "to-selected",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "selected"
+  },
+  {
+   "name": "to-rejected",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "rejected"
+  },
+  {
+   "name": "to-needs_revision",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "needs_revision"
+  },
+  {
+   "name": "to-withdrawn",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "withdrawn"
+  },
+  {
+   "name": "no-receipt",
+   "id": 31,
+   "receipt": "",
+   "state": "received"
+  },
+  {
+   "name": "correction-selected-rejected",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "rejected",
+   "correction": {
+    "from": "selected",
+    "to": "rejected",
+    "reason": "심의 결과를 잘못 옮겨 적어 바로잡습니다.\n둘째 줄 <b>&amp; \"따옴표\""
+   }
+  },
+  {
+   "name": "correction-selected-review",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "review",
+   "correction": {
+    "from": "selected",
+    "to": "review",
+    "reason": "심의 결과를 잘못 옮겨 적어 바로잡습니다.\n둘째 줄 <b>&amp; \"따옴표\""
+   }
+  },
+  {
+   "name": "correction-rejected-selected",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "selected",
+   "correction": {
+    "from": "rejected",
+    "to": "selected",
+    "reason": "심의 결과를 잘못 옮겨 적어 바로잡습니다.\n둘째 줄 <b>&amp; \"따옴표\""
+   }
+  },
+  {
+   "name": "correction-rejected-review",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "review",
+   "correction": {
+    "from": "rejected",
+    "to": "review",
+    "reason": "심의 결과를 잘못 옮겨 적어 바로잡습니다.\n둘째 줄 <b>&amp; \"따옴표\""
+   }
+  }
+ ],
+ "receipt": [
+  {
+   "name": "submit",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "submitted",
+   "history": [
+    {
+     "type": "save",
+     "at": "2026-11-24 09:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "submitted",
+     "at": "2026-11-24 09:05:07",
+     "by": 7,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "name": "resubmit",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "submitted",
+   "history": [
+    {
+     "type": "submitted",
+     "at": "2026-11-20 15:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "save",
+     "at": "2026-11-21 10:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "submitted",
+     "at": "2026-11-21 23:59:59",
+     "by": 7,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "name": "no-receipt",
+   "id": 31,
+   "receipt": "",
+   "state": "submitted",
+   "history": [
+    {
+     "type": "submitted",
+     "at": "2026-01-02 03:04:05",
+     "by": 7,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "name": "resubmit-back-to-received",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "received",
+   "history": [
+    {
+     "type": "submitted",
+     "at": "2026-11-20 15:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "received",
+     "at": "2026-11-21 09:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "needs_revision",
+     "at": "2026-11-22 09:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "submitted",
+     "at": "2026-12-05 00:00:01",
+     "by": 7,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "name": "resubmit-back-to-review",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "review",
+   "history": [
+    {
+     "type": "submitted",
+     "at": "2026-11-20 15:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "received",
+     "at": "2026-11-21 09:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "needs_revision",
+     "at": "2026-11-22 09:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "submitted",
+     "at": "2026-12-05 00:00:01",
+     "by": 7,
+     "text": ""
+    }
+   ]
+  },
+  {
+   "name": "resubmit-back-to-committee",
+   "id": 12,
+   "receipt": "HPC-DEMO-000012",
+   "state": "committee",
+   "history": [
+    {
+     "type": "submitted",
+     "at": "2026-11-20 15:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "received",
+     "at": "2026-11-21 09:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "needs_revision",
+     "at": "2026-11-22 09:00:00",
+     "by": 7,
+     "text": ""
+    },
+    {
+     "type": "submitted",
+     "at": "2026-12-05 00:00:01",
+     "by": 7,
+     "text": ""
+    }
+   ]
+  }
+ ],
+ "digest": [
+  {
+   "name": "mixed",
+   "now": 1795480200,
+   "cursor": 1795392000,
+   "to": [
+    "team-a@example.org",
+    "team-b@example.org"
+   ],
+   "apps": [
+    {
+     "id": 12,
+     "receipt": "HPC-DEMO-000012",
+     "state": "submitted",
+     "data": {
+      "project": "가상 과제 가",
+      "name": "홍길동"
+     },
+     "updated": "2026-11-23 10:00:00",
+     "history": [
+      {
+       "type": "save",
+       "at": "2026-11-23 09:50:00",
+       "by": 7,
+       "text": ""
+      },
+      {
+       "type": "submitted",
+       "at": "2026-11-23 10:00:00",
+       "by": 7,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "receipt": "HPC-DEMO-000013",
+     "state": "received",
+     "data": {
+      "project": "가상 과제 나"
+     },
+     "updated": "2026-11-23 11:00:00",
+     "history": [
+      {
+       "type": "submitted",
+       "at": "2026-11-20 10:00:00",
+       "by": 7,
+       "text": ""
+      },
+      {
+       "type": "received",
+       "at": "2026-11-21 10:00:00",
+       "by": 7,
+       "text": ""
+      },
+      {
+       "type": "needs_revision",
+       "at": "2026-11-22 10:00:00",
+       "by": 7,
+       "text": ""
+      },
+      {
+       "type": "submitted",
+       "at": "2026-11-23 11:00:00",
+       "by": 7,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "receipt": "HPC-DEMO-000014",
+     "state": "withdraw_requested",
+     "data": {
+      "project": "가상 과제 다"
+     },
+     "updated": "2026-11-23 12:00:00",
+     "history": [
+      {
+       "type": "submitted",
+       "at": "2026-11-20 10:00:00",
+       "by": 7,
+       "text": ""
+      },
+      {
+       "type": "received",
+       "at": "2026-11-21 10:00:00",
+       "by": 7,
+       "text": ""
+      },
+      {
+       "type": "withdraw_requested",
+       "at": "2026-11-23 12:00:00",
+       "by": 7,
+       "text": "",
+       "previous_state": "received"
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "receipt": "HPC-DEMO-000015",
+     "state": "selected",
+     "data": {
+      "project": "가상 과제 라"
+     },
+     "updated": "2026-11-24 08:00:00",
+     "history": [
+      {
+       "type": "submitted",
+       "at": "2026-11-10 10:00:00",
+       "by": 7,
+       "text": ""
+      },
+      {
+       "type": "selected",
+       "at": "2026-11-18 10:00:00",
+       "by": 7,
+       "text": ""
+      },
+      {
+       "type": "correction_requested",
+       "at": "2026-11-24 08:00:00",
+       "by": 7,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "receipt": "",
+     "state": "submitted",
+     "data": {
+      "project": ""
+     },
+     "updated": "2026-11-23 13:00:00",
+     "history": [
+      {
+       "type": "submitted",
+       "at": "2026-11-23 13:00:00",
+       "by": 7,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "receipt": "HPC-DEMO-000017",
+     "state": "submitted",
+     "data": {
+      "project": "기준 시각과 같은 때(빠짐)"
+     },
+     "updated": "2026-11-23 09:00:00",
+     "history": [
+      {
+       "type": "submitted",
+       "at": "2026-11-23 09:00:00",
+       "by": 7,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "receipt": "HPC-DEMO-000018",
+     "state": "submitted",
+     "data": {
+      "project": "지금과 같은 때(들어감)"
+     },
+     "updated": "2026-11-24 09:30:00",
+     "history": [
+      {
+       "type": "submitted",
+       "at": "2026-11-24 09:30:00",
+       "by": 7,
+       "text": ""
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "receipt": "HPC-DEMO-000019",
+     "state": "review",
+     "data": {
+      "project": "오래된 신청(빠짐)"
+     },
+     "updated": "2026-11-01 09:30:00",
+     "history": [
+      {
+       "type": "submitted",
+       "at": "2026-11-01 09:30:00",
+       "by": 7,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "single",
+   "now": 1796083200,
+   "cursor": 1795996800,
+   "to": [
+    "team-a@example.org"
+   ],
+   "apps": [
+    {
+     "id": 12,
+     "receipt": "HPC-DEMO-000012",
+     "state": "submitted",
+     "data": {
+      "project": "가상 과제 가"
+     },
+     "updated": "2026-11-30 18:00:00",
+     "history": [
+      {
+       "type": "submitted",
+       "at": "2026-11-30 18:00:00",
+       "by": 7,
+       "text": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "bulk": [
+  {
+   "name": "simple",
+   "subject": "선정 뒤 안내",
+   "body": "{이름} 님,\n\n접수번호 {접수번호} ({과제명}) 안내입니다.",
+   "person": {
+    "name": "홍길동",
+    "receipts": [
+     "HPC-DEMO-000012"
+    ],
+    "titles": [
+     "가상 과제 가"
+    ]
+   }
+  },
+  {
+   "name": "several-applications",
+   "subject": "{이름} 님께: {접수번호}",
+   "body": "과제: {과제명}\n접수번호: {접수번호}\n끝.",
+   "person": {
+    "name": "김가상",
+    "receipts": [
+     "HPC-DEMO-000012",
+     "HPC-DEMO-000013",
+     "#31"
+    ],
+    "titles": [
+     "가상 과제 가",
+     "가상 과제 나"
+    ]
+   }
+  },
+  {
+   "name": "value-contains-placeholder",
+   "subject": "안내 {과제명}",
+   "body": "{이름} / {과제명} / {접수번호} / {모르는것} / {이름}",
+   "person": {
+    "name": "{접수번호} 님",
+    "receipts": [
+     "HPC-DEMO-000014"
+    ],
+    "titles": [
+     "{이름}의 과제 {과제명}"
+    ]
+   }
+  },
+  {
+   "name": "subject-whitespace-and-empty-values",
+   "subject": "  줄\t바꿈 {이름}\r\n제목  ",
+   "body": "  앞뒤 공백은 그대로 {이름}{과제명}  ",
+   "person": {
+    "name": "",
+    "receipts": [],
+    "titles": []
+   }
+  }
+ ]
+}

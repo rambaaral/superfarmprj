@@ -1,0 +1,826 @@
+<div class="hpc-edu" data-edu-page="ch2">
+<div class="hpc-edu-progress" aria-hidden="true"><div id="reading-progress" class="hpc-edu-progress__bar" style="width: 0%"></div></div>
+<div role="status" class="hpc-edu-sr" data-edu-live></div>
+<!--hpc-edu-side-->
+<div class="hpc-edu-side">
+<nav aria-label="챕터 목차" class="hpc-edu-side__toc"><p class="hpc-edu-side__title">2장 세부 목차</p><ul>
+<li><a href="#sec-2-1" data-section="sec-2-1" class="toc-link toc-ch2">2.1 리눅스 환경과 원격 접속</a></li>
+<li><a href="#sec-2-2" data-section="sec-2-2" class="toc-link toc-ch2">2.2 파일시스템과 파일·권한 관리</a></li>
+<li><a href="#sec-2-3" data-section="sec-2-3" class="toc-link toc-ch2">2.3 텍스트 편집과 셸 활용</a></li>
+<li><a href="#sec-2-4" data-section="sec-2-4" class="toc-link toc-ch2">2.4 프로세스 관리와 모니터링</a></li>
+<li><a href="#sec-2-5" data-section="sec-2-5" class="toc-link toc-ch2">2.5 환경 모듈과 기초 스크립트</a></li>
+<li><a href="#sec-2-6" data-section="sec-2-6" class="toc-link toc-ch2">2.6 명령어 모음집</a></li>
+</ul></nav>
+<div class="hpc-edu-side__box"><p class="hpc-edu-side__title">학습 목표</p><ul class="hpc-edu-side__goals"><li>SSH 원격 접속과 데이터 전송 수행</li><li>디렉터리 탐색·권한·검색 명령어 활용</li><li>리다이렉션·파이프·환경 변수 이해</li><li>프로세스 조회·백그라운드·시그널 제어</li><li>환경 모듈 로드 및 기초 셸 스크립트 작성</li></ul></div>
+<div class="hpc-edu-side__box hpc-edu-side__box--dark"><p class="hpc-edu-side__title">예시 환경 표기 기준</p><p>본 장의 터미널 예시는 계정 <code>user01</code>, 로그인 노드 <code>login01</code>, 작업 공간 <code>/scratch/user01</code>을 기준으로 표기합니다.</p></div>
+</div>
+<!--/hpc-edu-side-->
+<div id="view-ch2" class="chapter-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+    <div>
+      <div class="space-y-16">
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <p class="text-xs font-mono font-semibold text-teal-700 mb-2">CHAPTER 2 · LINUX CLI FOR HPC</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            슈퍼컴퓨터 작업 준비의 모든 시작은 리눅스 터미널입니다
+          </h2>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            대부분의 슈퍼컴퓨터는 그래픽 화면(GUI) 없이 <strong>리눅스 명령줄 인터페이스(CLI)</strong>로 제어합니다. 이 장에서는 로그인 노드 접속부터 파일 관리, 프로세스 제어, 환경 모듈 설정, 기초 셸 스크립트 작성까지 실제 명령어와 출력 예시, 그리고 각 명령어의 역할 해설을 순서대로 익힙니다.
+          </p>
+        </section>
+        <section id="sec-2-1" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2.1 리눅스 환경과 원격 접속</h2>
+            <span class="text-xs font-mono text-slate-500">약 20분</span>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            슈퍼컴퓨터는 수백 명의 연구자가 원격으로 동시에 접속하고, 수십~수백 개의 계산 작업을 스크립트로 자동화해야 합니다. 마우스 클릭 기반의 GUI는 네트워크 대역폭을 많이 쓰고 반복 작업을 자동화하기 어렵기 때문에, 가볍고 재현 가능한 <strong>리눅스 CLI</strong>가 표준 환경으로 쓰입니다.
+          </p>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">1) SSH로 로그인 노드 접속 및 종료</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              macOS·리눅스 기본 터미널이나 Windows PowerShell, SSH 접속 프로그램에서 <code class="font-mono text-teal-700">ssh 계정명@서버주소</code> 형식으로 접속합니다. 접속에 성공하면 프롬프트가 로그인 노드 이름으로 바뀝니다.
+            </p>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · SSH 원격 접속 및 종료</span>
+                <button type="button" data-copy="ssh user01@hpc.example.ac.kr" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">local$</span> <span class="term-cmd">ssh user01@hpc.example.ac.kr</span>
+<span class="term-out">user01@hpc.example.ac.kr's password:</span> <span class="term-comment"># 입력 시 화면에 표시되지 않음</span>
+<span class="term-out">Welcome to HPC Cluster (Login Node 01)</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">hostname</span>
+<span class="term-hl">login01</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">exit</span>
+<span class="term-out">Connection to hpc.example.ac.kr closed.</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">ssh user01@hpc.example.ac.kr</code> : 암호화된 보안 셸(SSH) 프로토콜로 원격 서버에 <code class="font-mono">user01</code> 계정으로 접속합니다. 비밀번호 입력 시 보안상 화면에 아무 글자도 표시되지 않습니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">hostname</code> : 현재 접속해 있는 서버(노드)의 이름을 출력합니다. 로그인 노드(<code class="font-mono">login01</code>)인지 계산 노드인지 확인할 때 씁니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">exit</code> : 현재 원격 셸 세션을 안전하게 종료하고 로컬 터미널로 돌아갑니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">2) 로컬과 슈퍼컴퓨터 간 파일 전송 (<code class="font-mono text-teal-700">scp</code>, <code class="font-mono text-teal-700">rsync</code>)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              내 PC에 있는 입력 데이터나 소스코드를 슈퍼컴퓨터로 올리거나, 계산이 끝난 결과를 내려받을 때는 <strong>로컬 터미널</strong>에서 <code class="font-mono text-teal-700">scp</code>나 <code class="font-mono text-teal-700">rsync</code>를 실행합니다.
+            </p>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 파일 업로드 및 결과 다운로드</span>
+                <button type="button" data-copy="scp ./input.dat user01@hpc.example.ac.kr:/scratch/user01/&#10;rsync -avz user01@hpc.example.ac.kr:/scratch/user01/results/ ./results/" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-comment"># 1. 로컬 단일 파일을 슈퍼컴퓨터 스크래치 폴더로 업로드</span>
+<span class="term-prompt">local$</span> <span class="term-cmd">scp ./input.dat user01@hpc.example.ac.kr:/scratch/user01/</span>
+<span class="term-out">input.dat                                     100%  128MB  85.4MB/s   00:01</span>
+
+<span class="term-comment"># 2. 디렉터리 전체를 압축·동기화하여 로컬로 다운로드 (-a: 속성유지, -v: 진행표시, -z: 압축)</span>
+<span class="term-prompt">local$</span> <span class="term-cmd">rsync -avz user01@hpc.example.ac.kr:/scratch/user01/results/ ./results/</span>
+<span class="term-out">receiving incremental file list
+output_001.nc
+output_002.nc
+sent 62 bytes  received 45,210,884 bytes  30,140,630.67 bytes/sec</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">scp [원본] [대상]</code> : SSH 기반으로 파일 하나를 간단히 복사합니다. 폴더 통째로 보낼 때는 <code class="font-mono">scp -r</code> 옵션을 붙입니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">rsync -avz [원본] [대상]</code> : 대용량 폴더 동기화에 쓰입니다. <code class="font-mono">-a</code>는 권한·시간 속성을 유지하고, <code class="font-mono">-v</code>는 전송 목록을 표시하며, <code class="font-mono">-z</code>는 전송 중 데이터를 압축합니다. 중간에 끊겨도 변경된 파일만 이어 받습니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="sec-2-2" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2.2 파일시스템 탐색과 파일·권한 관리</h2>
+            <span class="text-xs font-mono text-slate-500">약 30분</span>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            리눅스는 최상위 루트 디렉터리(<code class="font-mono text-teal-700">/</code>) 아래 모든 폴더와 파일이 트리 형태로 연결됩니다. 루트부터 전체 위치를 적는 방식을 <strong>절대 경로</strong>(예: <code class="font-mono text-teal-700">/scratch/user01/run01</code>), 현재 위치를 기준으로 적는 방식을 <strong>상대 경로</strong>(예: <code class="font-mono text-teal-700">./run01</code> 또는 상위 폴더 <code class="font-mono text-teal-700">../data</code>)라고 합니다.
+          </p>
+          <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <svg viewBox="0 0 680 155" class="w-full h-auto" role="img" aria-label="HPC 리눅스 파일시스템의 홈 디렉터리와 스크래치 디렉터리 구조">
+              <rect x="285" y="10" width="110" height="32" rx="6" fill="#0F172A"/>
+              <text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#9CC4F2">/ (Root)</text>
+
+              <line x1="340" y1="42" x2="340" y2="62" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="150" y1="62" x2="530" y2="62" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="150" y1="62" x2="150" y2="80" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="530" y1="62" x2="530" y2="80" stroke="#94A3B8" stroke-width="2"/>
+
+              <rect x="45" y="80" width="210" height="60" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+              <text x="150" y="104" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#0F172A">/home/user01 (~)</text>
+              <text x="150" y="126" text-anchor="middle" font-size="11.5" fill="#475569">소스코드 · PBS 스크립트</text>
+
+              <rect x="425" y="80" width="210" height="60" rx="8" fill="#EEF4FB" stroke="#003675" stroke-width="2"/>
+              <text x="530" y="104" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#003675">/scratch/user01</text>
+              <text x="530" y="126" text-anchor="middle" font-size="11.5" fill="#002A5C">대용량 입력 · 계산 결과</text>
+            </svg>
+            <figcaption class="text-xs text-slate-500 mt-3 text-center">그림 2-1. 슈퍼컴퓨터 사용자의 두 가지 핵심 작업 디렉터리 위치</figcaption>
+          </figure>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">1) 기본 탐색과 파일·디렉터리 조작</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 작업 디렉터리 생성 및 파일 복사·이동·삭제</span>
+                <button type="button" data-copy="pwd&#10;cd /scratch/user01&#10;mkdir -p sim_2026/case01&#10;cp ~/src/job.pbs sim_2026/case01/&#10;mv sim_2026/case01/job.pbs sim_2026/case01/run.pbs&#10;ls -lh sim_2026/case01/" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">pwd</span>
+<span class="term-out">/home/user01</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">cd /scratch/user01</span>
+<span class="term-prompt">[user01@login01 user01]$</span> <span class="term-cmd">mkdir -p sim_2026/case01</span>   <span class="term-comment"># 중간 폴더까지 한 번에 생성</span>
+<span class="term-prompt">[user01@login01 user01]$</span> <span class="term-cmd">cp ~/src/job.pbs sim_2026/case01/</span>
+<span class="term-prompt">[user01@login01 user01]$</span> <span class="term-cmd">mv sim_2026/case01/job.pbs sim_2026/case01/run.pbs</span>
+<span class="term-prompt">[user01@login01 user01]$</span> <span class="term-cmd">ls -lh sim_2026/case01/</span>    <span class="term-comment"># -l: 상세정보, -h: 읽기 쉬운 용량</span>
+<span class="term-out">total 4.0K
+-rw-r--r-- 1 user01 research 512 Nov 23 14:10 run.pbs</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">pwd</code> : 현재 작업 중인 디렉터리의 절대 경로(Print Working Directory)를 출력합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">cd [경로]</code> : 지정한 디렉터리로 이동합니다. 인자 없이 <code class="font-mono">cd</code>만 치면 홈 디렉터리(<code class="font-mono">~</code>)로 돌아옵니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">mkdir -p [경로]</code> : 새 디렉터리를 만듭니다. <code class="font-mono">-p</code> 옵션을 붙이면 중간 상위 폴더(<code class="font-mono">sim_2026</code>)가 없어도 함께 생성합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">cp</code> / <code class="font-mono font-semibold text-slate-900">mv</code> / <code class="font-mono font-semibold text-slate-900">rm</code> : 각각 복사, 이동(또는 이름 변경), 삭제 명령어입니다. 폴더를 복사할 때는 <code class="font-mono">cp -r</code>, 삭제할 때는 <code class="font-mono">rm -r</code>을 쓰며, <code class="font-mono">rm -rf</code>는 복구가 불가능하므로 주의해야 합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">ls -lh</code> : 파일 목록을 상세 정보(<code class="font-mono">-l</code>)와 읽기 쉬운 용량 단위(<code class="font-mono">-h</code>, KB/MB/GB)로 출력합니다. 숨김 파일까지 보려면 <code class="font-mono">-a</code>를 더합니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">2) 대용량 로그 확인과 패턴 검색 (<code class="font-mono text-teal-700">head</code>, <code class="font-mono text-teal-700">tail</code>, <code class="font-mono text-teal-700">grep</code>, <code class="font-mono text-teal-700">find</code>)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              계산 결과 로그 파일이 수십 MB 이상일 때 <code class="font-mono text-teal-700">cat</code>으로 전체를 출력하면 터미널이 멈출 수 있습니다. 필요한 부분만 잘라 보거나 검색 명령어를 조합해 확인합니다.
+            </p>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 로그 끝부분 확인 및 에러 검색</span>
+                <button type="button" data-copy="tail -n 3 sim.log&#10;grep -n &quot;ERROR&quot; sim.log&#10;find ./sim_2026 -name &quot;*.out&quot;" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">tail -n 3 sim.log</span>
+<span class="term-out">Step 998: residual = 1.42e-05
+Step 999: residual = 1.18e-05
+Step 1000: Converged successfully.</span>
+
+<span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">grep -n "ERROR" sim.log</span>  <span class="term-comment"># -n: 줄 번호 함께 출력</span>
+<span class="term-hl">412:ERROR: NaN detected at grid point (128, 64)</span>
+
+<span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">find ./sim_2026 -name "*.out"</span>
+<span class="term-out">./sim_2026/case01/result_01.out
+./sim_2026/case02/result_02.out</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">head -n N</code> / <code class="font-mono font-semibold text-slate-900">tail -n N</code> : 파일의 처음 또는 마지막 <code class="font-mono">N</code>줄만 출력합니다. 실행 중인 로그를 실시간으로 지켜보려면 <code class="font-mono">tail -f sim.log</code>를 사용합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">less [파일]</code> : 대용량 파일을 메모리에 전부 올리지 않고 페이지 단위로 위아래 스크롤하며 읽습니다(<code class="font-mono">q</code>로 종료).</li>
+                <li><code class="font-mono font-semibold text-slate-900">grep -n "문자열" [파일]</code> : 파일 안에서 특정 문자열이 포함된 줄을 찾아 줄 번호(<code class="font-mono">-n</code>)와 함께 출력합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">find [경로] -name "패턴"</code> : 지정한 폴더와 모든 하위 폴더에서 이름 패턴에 맞는 파일을 찾습니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">3) 파일 권한(<code class="font-mono text-teal-700">chmod</code>)과 압축(<code class="font-mono text-teal-700">tar</code>)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <code class="font-mono text-teal-700">ls -l</code> 맨 앞의 10글자는 파일 유형과 <strong>소유자(u)·그룹(g)·기타(o)</strong>의 읽기(r=4)·쓰기(w=2)·실행(x=1) 권한을 뜻합니다. 수천 개의 작은 결과 파일은 <code class="font-mono text-teal-700">tar</code>로 묶어 보관·전송해야 병렬 파일시스템의 부하를 줄일 수 있습니다.
+            </p>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 실행 권한 부여 및 결과 폴더 압축·해제</span>
+                <button type="button" data-copy="chmod +x run.sh&#10;tar -czvf results.tar.gz ./results/&#10;tar -xzvf results.tar.gz" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">chmod +x run.sh</span>
+<span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">ls -l run.sh</span>
+<span class="term-hl">-rwxr-xr-x</span> <span class="term-out">1 user01 research 240 Nov 23 14:15 run.sh</span>  <span class="term-comment"># 소유자 rwx(7), 그룹 r-x(5), 기타 r-x(5)</span>
+
+<span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">tar -czvf results.tar.gz ./results/</span>  <span class="term-comment"># c: 묶기, z: gzip압축, v: 상세, f: 파일명</span>
+<span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">tar -xzvf results.tar.gz</span>             <span class="term-comment"># x: 압축 해제</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">chmod +x run.sh</code> : 스크립트 파일에 실행 권한(<code class="font-mono">x</code>)을 추가합니다. 출력된 <code class="font-mono">-rwxr-xr-x</code>는 소유자 읽기·쓰기·실행(7), 그룹과 기타 사용자 읽기·실행(5)을 뜻합니다(<code class="font-mono">chmod 755</code>와 동일).</li>
+                <li><code class="font-mono font-semibold text-slate-900">tar -czvf [압축파일명] [대상폴더]</code> : 여러 파일을 하나로 묶어(<code class="font-mono">c</code>) gzip 압축(<code class="font-mono">z</code>)합니다. <code class="font-mono">v</code>는 진행 목록 출력, <code class="font-mono">f</code>는 파일명 지정 옵션입니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">tar -xzvf [압축파일명]</code> : 묶기(<code class="font-mono">c</code>) 대신 풀기(<code class="font-mono">x</code>) 옵션을 사용해 현재 위치에 압축을 해제합니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="sec-2-3" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2.3 텍스트 편집과 셸(Shell) 활용</h2>
+            <span class="text-xs font-mono text-slate-500">약 25분</span>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">1) CLI 텍스트 편집기 기초 (<code class="font-mono text-teal-700">vi</code> / <code class="font-mono text-teal-700">nano</code>)</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              서버에서 PBS 스크립트나 설정 파일을 바로 고칠 때는 <code class="font-mono text-teal-700">vi 파일명</code>(또는 <code class="font-mono text-teal-700">vim</code>)을 가장 많이 씁니다. 처음 열면 <strong>명령 모드</strong> 상태이며, <code class="font-mono text-teal-700">i</code>를 눌러 <strong>입력 모드</strong>로 전환한 뒤 수정하고 <code class="font-mono text-teal-700">Esc</code>로 빠져나와 저장합니다. <code class="font-mono text-teal-700">vi</code>가 낯설다면 하단에 단축키가 표시되는 <code class="font-mono text-teal-700">nano 파일명</code>을 대신 사용할 수 있습니다.
+            </p>
+            <div tabindex="0" class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-mono text-slate-600">
+                    <th class="py-2.5 px-4">키 / 명령</th>
+                    <th class="py-2.5 px-4">동작</th>
+                    <th class="py-2.5 px-4">사용 시점</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr><td class="py-2.5 px-4 font-mono font-semibold text-teal-700">i</td><td class="py-2.5 px-4">입력(Insert) 모드로 전환</td><td class="py-2.5 px-4 text-xs text-slate-500">글자를 새로 쓰거나 수정할 때</td></tr>
+                  <tr><td class="py-2.5 px-4 font-mono font-semibold text-teal-700">Esc</td><td class="py-2.5 px-4">명령 모드로 복귀</td><td class="py-2.5 px-4 text-xs text-slate-500">저장·종료·줄 삭제 전 반드시 누름</td></tr>
+                  <tr><td class="py-2.5 px-4 font-mono font-semibold text-teal-700">:wq</td><td class="py-2.5 px-4">저장 후 종료 (Write &amp; Quit)</td><td class="py-2.5 px-4 text-xs text-slate-500">명령 모드에서 입력 후 Enter</td></tr>
+                  <tr><td class="py-2.5 px-4 font-mono font-semibold text-rose-700">:q!</td><td class="py-2.5 px-4">저장하지 않고 강제 종료</td><td class="py-2.5 px-4 text-xs text-slate-500">실수로 고친 내용을 버리고 나갈 때</td></tr>
+                  <tr><td class="py-2.5 px-4 font-mono font-semibold text-teal-700">dd / u</td><td class="py-2.5 px-4">현재 줄 삭제 / 실행 취소(Undo)</td><td class="py-2.5 px-4 text-xs text-slate-500">명령 모드에서 빠른 줄 단위 편집</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">2) 리다이렉션(<code class="font-mono text-teal-700">&gt;</code>, <code class="font-mono text-teal-700">&gt;&gt;</code>)과 파이프(<code class="font-mono text-teal-700">|</code>)</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 출력 저장 및 파이프 필터링</span>
+                <button type="button" data-copy="ls -lh /scratch/user01 > file_list.txt&#10;cat sim.log | grep &quot;Step&quot; | tail -n 2" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-comment"># 목록 결과를 file_list.txt로 저장 (기존 내용 덮어쓰기)</span>
+<span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">ls -lh /scratch/user01 &gt; file_list.txt</span>
+
+<span class="term-comment"># 로그에서 "Step"이 포함된 줄만 걸러 마지막 2줄만 출력</span>
+<span class="term-prompt">[user01@login01 case01]$</span> <span class="term-cmd">cat sim.log | grep "Step" | tail -n 2</span>
+<span class="term-out">Step 999: residual = 1.18e-05
+Step 1000: Converged successfully.</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">&gt;</code> / <code class="font-mono font-semibold text-slate-900">&gt;&gt;</code> : 화면에 나올 표준 출력을 파일로 보냅니다. <code class="font-mono">&gt;</code>는 기존 파일 내용을 덮어쓰고, <code class="font-mono">&gt;&gt;</code>는 기존 내용 끝에 이어 씁니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">|</code> (파이프) : 왼쪽 명령어의 출력 결과를 오른쪽 명령어의 입력으로 곧바로 전달합니다. 위 예시에서는 <code class="font-mono">sim.log</code> 전체에서 <code class="font-mono">"Step"</code> 줄만 거른 뒤 마지막 2줄만 추려냅니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">3) 환경 변수와 초기화 파일 (<code class="font-mono text-teal-700">.bashrc</code>)</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 환경 변수 확인, 설정 및 초기화 파일 반영</span>
+                <button type="button" data-copy="echo $HOME&#10;export OMP_NUM_THREADS=4&#10;source ~/.bashrc" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">echo $HOME</span>
+<span class="term-out">/home/user01</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">export OMP_NUM_THREADS=4</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">echo $OMP_NUM_THREADS</span>
+<span class="term-hl">4</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">source ~/.bashrc</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">echo $변수명</code> : 변수에 저장된 값을 화면에 출력합니다. 변수 값을 읽을 때는 이름 앞에 반드시 <code class="font-mono">$</code>를 붙입니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">export 변수명=값</code> : 현재 셸뿐만 아니라 이후 실행되는 하위 프로그램(예: OpenMP 연산 바이너리)에도 전달되도록 환경 변수를 등록합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">source ~/.bashrc</code> : 로그인 시 자동 실행되는 초기화 파일(<code class="font-mono">.bashrc</code>)을 수정한 뒤, 재접속 없이 현재 터미널에 즉시 반영합니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="sec-2-4" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2.4 프로세스 관리와 리소스 모니터링</h2>
+            <span class="text-xs font-mono text-slate-500">약 30분</span>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            <strong>프로세스(Process)</strong>는 디스크에 저장된 프로그램이 메모리에 올라와 실제로 실행 중인 인스턴스입니다. 리눅스 커널은 모든 프로세스에 고유 번호인 <strong>PID(Process ID)</strong>를 부여하며, 어떤 프로세스가 다른 프로세스를 실행하면 부모(PPID)–자식 관계가 만들어집니다.
+          </p>
+          <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <svg viewBox="0 0 680 120" class="w-full h-auto" role="img" aria-label="SSH 접속 셸에서 자식 프로세스가 생성되는 부모-자식 프로세스 구조">
+              <rect x="24" y="24" width="160" height="70" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+              <text x="104" y="54" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#0F172A">sshd</text>
+              <text x="104" y="75" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#475569">PID: 1024</text>
+
+              <line x1="184" y1="59" x2="246" y2="59" stroke="#003675" stroke-width="2"/>
+              <polygon points="250,59 242,54 242,64" fill="#003675"/>
+
+              <rect x="252" y="24" width="176" height="70" rx="8" fill="#EEF4FB" stroke="#003675" stroke-width="2"/>
+              <text x="340" y="54" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#003675">bash (로그인 셸)</text>
+              <text x="340" y="75" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#002A5C">PID: 1580 · PPID: 1024</text>
+
+              <line x1="428" y1="59" x2="486" y2="59" stroke="#1D4ED8" stroke-width="2"/>
+              <polygon points="490,59 482,54 482,64" fill="#1D4ED8"/>
+
+              <rect x="492" y="24" width="166" height="70" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="575" y="54" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#1E40AF">python3 prep.py</text>
+              <text x="575" y="75" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#1E3A8A">PID: 2419 · PPID: 1580</text>
+            </svg>
+            <figcaption class="text-xs text-slate-500 mt-3 text-center">그림 2-2. 로그인 셸(bash)에서 실행한 명령어가 자식 프로세스(PID 2419)로 생성되는 구조</figcaption>
+          </figure>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">1) 실행 중인 프로세스와 CPU·메모리 상태 조회 (<code class="font-mono text-teal-700">ps</code>, <code class="font-mono text-teal-700">top</code>, <code class="font-mono text-teal-700">free</code>)</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 내 프로세스 조회 및 메모리 확인</span>
+                <button type="button" data-copy="ps -u user01 -f&#10;free -h" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">ps -u user01 -f</span>
+<span class="term-out">UID        PID  PPID  C STIME TTY          TIME CMD
+user01    1580  1024  0 14:02 pts/0    00:00:00 -bash</span>
+<span class="term-hl">user01    2419  1580 18 14:20 pts/0    00:00:12 python3 prep.py</span>
+
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">free -h</span>
+<span class="term-out">              total        used        free      shared  buff/cache   available
+Mem:          251Gi        18Gi       210Gi       1.2Gi        23Gi       230Gi</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">ps -u user01 -f</code> : <code class="font-mono">user01</code> 계정이 실행 중인 프로세스를 상세 형식(<code class="font-mono">-f</code>: PID, PPID, 시작 시각, 실행 명령어)으로 출력합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">top</code> (또는 <code class="font-mono font-semibold text-slate-900">htop</code>) : CPU(<code class="font-mono">%CPU</code>)와 메모리(<code class="font-mono">%MEM</code>) 점유율을 실시간 갱신 화면으로 모니터링합니다(<code class="font-mono">q</code>로 종료).</li>
+                <li><code class="font-mono font-semibold text-slate-900">free -h</code> : 현재 노드의 전체·사용·가용(<code class="font-mono">available</code>) 메모리를 GB 단위로 요약해 보여줍니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">2) 포그라운드·백그라운드 전환 (<code class="font-mono text-teal-700">&amp;</code>, <code class="font-mono text-teal-700">jobs</code>, <code class="font-mono text-teal-700">bg</code>, <code class="font-mono text-teal-700">fg</code>, <code class="font-mono text-teal-700">nohup</code>)</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 백그라운드 실행 및 작업 목록 제어</span>
+                <button type="button" data-copy="python3 prep.py > prep.log 2>&1 &amp;&#10;jobs&#10;fg %1" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-comment"># 출력을 prep.log로 저장하며 백그라운드(&amp;) 실행</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">python3 prep.py &gt; prep.log 2&gt;&amp;1 &amp;</span>
+<span class="term-hl">[1] 2419</span>   <span class="term-comment"># [작업번호 1], PID 2419</span>
+
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">jobs</span>
+<span class="term-out">[1]+  Running                 python3 prep.py &gt; prep.log 2&gt;&amp;1 &amp;</span>
+
+<span class="term-comment"># 필요 시 전면으로 가져오기 (반대는 Ctrl+Z 후 bg %1)</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">fg %1</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">&gt; prep.log 2&gt;&amp;1 &amp;</code> : 표준 출력(<code class="font-mono">1</code>)과 표준 에러(<code class="font-mono">2</code>)를 모두 <code class="font-mono">prep.log</code>에 합쳐 저장하면서, 맨 끝 <code class="font-mono">&amp;</code>로 터미널을 막지 않고 백그라운드 실행합니다. 출력된 <code class="font-mono">[1] 2419</code>는 작업 번호 1번, PID 2419를 뜻합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">jobs</code> : 현재 셸에서 백그라운드 실행 중이거나 일시 정지된 작업 번호 목록을 확인합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">fg %1</code> / <code class="font-mono font-semibold text-slate-900">bg %1</code> : 1번 작업을 전면(Foreground)으로 불러오거나, <code class="font-mono">Ctrl+Z</code>로 잠시 멈춘 작업을 백그라운드(Background)로 재개합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">nohup [명령] &amp;</code> : SSH 연결이 끊어져도 프로세스가 종료되지 않도록 Hangup 시그널을 무시하게 실행합니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">3) 시그널(Signal)을 이용한 프로세스 종료 (<code class="font-mono text-teal-700">kill</code>, <code class="font-mono text-teal-700">pkill</code>)</h3>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 정상 종료(SIGTERM)와 강제 종료(SIGKILL)</span>
+                <button type="button" data-copy="kill 2419&#10;kill -9 2419&#10;pkill -u user01 prep.py" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">kill 2419</span>        <span class="term-comment"># SIGTERM: 파일 정리 후 안전 종료 요청</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">kill -9 2419</span>     <span class="term-comment"># SIGKILL: 응답 없을 때 즉시 강제 종료</span>
+<span class="term-out">[1]+  Killed                  python3 prep.py &gt; prep.log 2&gt;&amp;1</span>
+
+<span class="term-comment"># 프로세스 이름으로 일괄 종료할 때</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">pkill -u user01 prep.py</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">kill 2419</code> : PID 2419에 기본 시그널인 <code class="font-mono">SIGTERM(15)</code>을 보내 열어둔 파일을 정리하고 안전하게 종료하도록 요청합니다(포그라운드 실행 중에는 <code class="font-mono">Ctrl+C</code>가 유사한 중단 시그널을 보냄).</li>
+                <li><code class="font-mono font-semibold text-rose-700">kill -9 2419</code> : <code class="font-mono">SIGKILL(9)</code> 시그널로 커널이 프로세스를 즉시 강제 종료합니다. 일반 <code class="font-mono">kill</code>에 반응하지 않을 때만 사용합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">pkill -u user01 prep.py</code> : PID를 일일이 찾지 않고 특정 사용자(<code class="font-mono">-u</code>)의 이름이 일치하는 프로세스를 한 번에 종료합니다.</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-950 leading-relaxed">
+            <p class="font-bold text-rose-800 mb-1">로그인 노드 백그라운드 실행(<code class="font-mono">nohup ... &amp;</code>)의 한계</p>
+            <p>소규모 파일 압축이나 짧은 전처리는 백그라운드로 돌려도 되지만, 몇 시간씩 CPU를 점유하는 수치 계산을 로그인 노드에서 <code class="font-mono">nohup ... &amp;</code>로 돌리는 것은 금지됩니다. 장시간·대규모 연산은 반드시 <strong>3장에서 다룰 PBS 및 ALPS 배치 작업</strong>으로 제출해야 합니다.</p>
+          </div>
+        </section>
+        <section id="sec-2-5" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2.5 HPC 소프트웨어 환경 관리와 기초 셸 스크립트</h2>
+            <span class="text-xs font-mono text-slate-500">약 30분</span>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">1) 환경 모듈(Environment Modules) 활용</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              슈퍼컴퓨터에는 여러 버전의 컴파일러와 MPI 라이브러리가 공존합니다. 사용자가 직접 <code class="font-mono text-teal-700">PATH</code>와 라이브러리 경로를 수정하는 대신 <code class="font-mono text-teal-700">module</code> 명령어로 필요한 소프트웨어 조합을 불러옵니다.
+            </p>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · 모듈 목록 확인, 로드, 교체</span>
+                <button type="button" data-copy="module avail&#10;module load gcc/12.2.0 openmpi/4.1.5&#10;module list&#10;module swap gcc/12.2.0 intel/2023.1" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">module avail</span>
+<span class="term-out">------------------- /opt/modulefiles -------------------
+gcc/11.3.0   gcc/12.2.0   intel/2023.1   openmpi/4.1.5</span>
+
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">module load gcc/12.2.0 openmpi/4.1.5</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">module list</span>
+<span class="term-hl">Currently Loaded Modulefiles:
+ 1) gcc/12.2.0   2) openmpi/4.1.5</span>
+
+<span class="term-comment"># 다른 컴파일러로 교체할 때</span>
+<span class="term-prompt">[user01@login01 ~]$</span> <span class="term-cmd">module swap gcc/12.2.0 intel/2023.1</span></code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">명령어 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">module avail</code> : 시스템에 설치되어 불러올 수 있는 모든 소프트웨어 모듈 목록을 조회합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">module load [모듈명]</code> : 지정한 컴파일러·라이브러리를 현재 셸 환경에 적용합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">module list</code> : 현재 세션에 로드되어 있는 모듈 목록을 확인합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">module swap [기존] [신규]</code> : 기존 모듈을 내리고 다른 버전이나 벤더의 모듈로 깔끔하게 교체합니다(전부 비울 때는 <code class="font-mono">module purge</code>).</li>
+              </ul>
+              </div>
+            </details>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">2) 컴파일과 기초 셸 스크립트 작성</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              반복되는 빌드·폴더 생성 명령을 텍스트 파일로 묶은 <strong>셸 스크립트(<code class="font-mono text-teal-700">.sh</code>)</strong>를 익혀 두면, 바로 3장의 PBS 배치 스크립트로 확장할 수 있습니다.
+            </p>
+            <div class="rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+              <div class="bg-slate-800 px-4 py-2 flex items-center justify-between text-xs font-mono text-slate-300">
+                <span>예시 · build_and_prep.sh (기초 셸 스크립트)</span>
+                <button type="button" data-copy="#!/bin/bash&#10;WORK_DIR=&quot;/scratch/user01/sim_2026&quot;&#10;module load gcc/12.2.0 openmpi/4.1.5&#10;mpicc -O3 -fopenmp main.c -o my_sim&#10;for i in 1 2 3; do&#10;  mkdir -p &quot;${WORK_DIR}/case0${i}&quot;&#10;  echo &quot;Prepared case0${i}&quot;&#10;done" class="copy-btn px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition-colors">복사</button>
+              </div>
+              <pre tabindex="0" class="term-box p-4 text-xs sm:text-sm overflow-x-auto leading-relaxed"><code><span class="term-hl">#!/bin/bash</span>                              <span class="term-comment"># 셔뱅(Shebang): bash 셸로 실행</span>
+WORK_DIR="/scratch/user01/sim_2026"      <span class="term-comment"># 변수 선언 (= 앞뒤 공백 금지)</span>
+
+module load gcc/12.2.0 openmpi/4.1.5     <span class="term-comment"># 컴파일 환경 로드</span>
+mpicc -O3 -fopenmp main.c -o my_sim      <span class="term-comment"># 최적화(-O3) + OpenMP 활성화 빌드</span>
+
+for i in 1 2 3; do                       <span class="term-comment"># 반복문으로 케이스 폴더 자동 생성</span>
+  mkdir -p "${WORK_DIR}/case0${i}"
+  echo "Prepared case0${i}"
+done</code></pre>
+            </div>
+            <details class="bg-white rounded-xl border border-slate-200 text-sm text-slate-700 overflow-hidden">
+              <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                <span class="text-xs font-mono font-semibold text-teal-700">스크립트 줄별 해설 보기</span>
+                <svg class="chevron w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100">
+                <ul class="space-y-1.5 leading-relaxed">
+                <li><code class="font-mono font-semibold text-slate-900">#!/bin/bash</code> : 셔뱅(Shebang) 선언으로, 이 스크립트를 <code class="font-mono">bash</code> 셸로 해석해 실행하라고 커널에 알립니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">WORK_DIR="/scratch/user01/sim_2026"</code> : 자주 쓰는 경로를 변수에 저장합니다. 셸 스크립트에서는 <code class="font-mono">=</code> 기호 앞뒤에 공백을 넣으면 오류가 납니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">mpicc -O3 -fopenmp main.c -o my_sim</code> : MPI C 컴파일러 래퍼(Cray 환경에서는 <code class="font-mono">cc</code>)로 최적화(<code class="font-mono">-O3</code>)와 OpenMP(<code class="font-mono">-fopenmp</code>)를 켜고 실행 파일 <code class="font-mono">my_sim</code>을 생성합니다.</li>
+                <li><code class="font-mono font-semibold text-slate-900">for i in 1 2 3; do ... done</code> : 변수 <code class="font-mono">i</code>에 1, 2, 3을 차례로 대입해 <code class="font-mono">case01</code>~<code class="font-mono">case03</code> 폴더를 자동 생성합니다.</li>
+              </ul>
+              </div>
+            </details>
+            <p class="text-xs text-slate-500">작성 후 <code class="font-mono text-teal-700">chmod +x build_and_prep.sh</code>로 실행 권한을 주고 <code class="font-mono text-teal-700">./build_and_prep.sh</code>로 실행합니다.</p>
+          </div>
+        </section>
+        <section id="sec-2-6" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">2.6 명령어 모음집</h2>
+            <span class="text-xs font-mono text-slate-500">빠른 참조표</span>
+          </div>
+
+          <p class="text-sm text-slate-600 leading-relaxed">
+            2장 본문과 예시에 등장한 모든 명령어·연산자·옵션을 빠짐없이 기능별로 정리했습니다. 실습이나 실제 슈퍼컴퓨터 작업 중 명령어가 헷갈릴 때 참고하세요.
+          </p>
+
+          <div tabindex="0" class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-mono text-slate-600">
+                  <th class="py-3 px-4 whitespace-nowrap">분류</th>
+                  <th class="py-3 px-4 whitespace-nowrap">명령어</th>
+                  <th class="py-3 px-4 whitespace-nowrap">대표 사용 예시</th>
+                  <th class="py-3 px-4">역할 및 설명</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">원격·전송</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">ssh</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">ssh user01@hpc.example.ac.kr</td>
+                  <td class="py-2.5 px-4">암호화된 보안 셸로 원격 로그인 노드에 접속</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">원격·전송</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">hostname</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">hostname</td>
+                  <td class="py-2.5 px-4">현재 접속 중인 서버(노드) 이름 출력</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">원격·전송</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">exit</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">exit</td>
+                  <td class="py-2.5 px-4">현재 원격 셸 세션 종료</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">원격·전송</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">scp</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">scp ./input.dat user01@host:/scratch/user01/</td>
+                  <td class="py-2.5 px-4">SSH 기반 단일 파일 또는 디렉터리(-r) 복사</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">원격·전송</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">rsync</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">rsync -avz user01@host:/scratch/user01/results/ ./results/</td>
+                  <td class="py-2.5 px-4">대용량 파일·폴더 압축(-z) 및 변경분 동기화 전송</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">파일·탐색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">pwd</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">pwd</td>
+                  <td class="py-2.5 px-4">현재 작업 디렉터리의 절대 경로 출력</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">파일·탐색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">cd</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">cd /scratch/user01</td>
+                  <td class="py-2.5 px-4">지정한 디렉터리로 이동 (인자 없으면 홈 디렉터리)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">파일·탐색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">ls</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">ls -lh / ls -la</td>
+                  <td class="py-2.5 px-4">디렉터리 내 파일 목록, 상세 권한(-l), 용량(-h), 숨김파일(-a) 확인</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">파일·탐색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">mkdir</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">mkdir -p sim_2026/case01</td>
+                  <td class="py-2.5 px-4">새 디렉터리 생성 (-p: 중간 상위 폴더까지 함께 생성)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">파일·탐색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">cp</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">cp ~/src/job.pbs sim_2026/case01/</td>
+                  <td class="py-2.5 px-4">파일 또는 디렉터리(-r) 복사</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">파일·탐색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">mv</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">mv job.pbs run.pbs</td>
+                  <td class="py-2.5 px-4">파일·디렉터리 이동 또는 이름 변경</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">파일·탐색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">rm</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">rm file.txt / rm -r dir/</td>
+                  <td class="py-2.5 px-4">파일 또는 디렉터리 삭제 (복구 불가하므로 -rf 사용 주의)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">내용·검색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">cat</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">cat file.txt</td>
+                  <td class="py-2.5 px-4">파일 전체 내용을 표준 출력으로 표시</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">내용·검색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">head</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">head -n 10 sim.log</td>
+                  <td class="py-2.5 px-4">파일의 처음 N줄만 출력</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">내용·검색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">tail</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">tail -n 3 sim.log / tail -f sim.log</td>
+                  <td class="py-2.5 px-4">파일의 마지막 N줄 출력 (-f: 실시간 추가 로그 추적)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">내용·검색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">less</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">less sim.log</td>
+                  <td class="py-2.5 px-4">대용량 파일을 페이지 단위로 스크롤 열람 (q로 종료)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">내용·검색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">grep</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">grep -n "ERROR" sim.log</td>
+                  <td class="py-2.5 px-4">파일 내부에서 특정 문자열이 포함된 줄과 줄 번호(-n) 검색</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-blue-700 whitespace-nowrap">내용·검색</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">find</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">find ./sim_2026 -name "*.out"</td>
+                  <td class="py-2.5 px-4">지정 경로와 하위 폴더에서 조건에 맞는 파일 검색</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">권한·압축</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">chmod</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">chmod +x run.sh / chmod 755 run.sh</td>
+                  <td class="py-2.5 px-4">파일·스크립트의 읽기(r)·쓰기(w)·실행(x) 권한 변경</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-indigo-700 whitespace-nowrap">권한·압축</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">tar</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">tar -czvf out.tar.gz ./dir/ / tar -xzvf out.tar.gz</td>
+                  <td class="py-2.5 px-4">여러 파일·폴더를 gzip 아카이브로 묶기(-c) 또는 해제(-x)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">편집·셸</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">vi / vim</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">vi run.pbs</td>
+                  <td class="py-2.5 px-4">터미널 텍스트 편집기 (i: 입력, Esc → :wq 저장종료, :q! 강제종료)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">편집·셸</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">nano</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">nano run.pbs</td>
+                  <td class="py-2.5 px-4">하단 단축키 안내가 제공되는 초보자용 터미널 텍스트 편집기</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">편집·셸</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">&gt; / &gt;&gt;</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">ls -lh &gt; list.txt / echo hi &gt;&gt; list.txt</td>
+                  <td class="py-2.5 px-4">표준 출력을 파일로 저장 (&gt;: 덮어쓰기, &gt;&gt;: 이어쓰기)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">편집·셸</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">2&gt;&amp;1</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">python3 prep.py &gt; prep.log 2&gt;&amp;1</td>
+                  <td class="py-2.5 px-4">표준 에러(2)를 표준 출력(1)과 같은 대상(파일 등)으로 합침</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">편집·셸</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">| (파이프)</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">cat sim.log | grep "Step" | tail -n 2</td>
+                  <td class="py-2.5 px-4">앞 명령어의 표준 출력을 뒤 명령어의 표준 입력으로 전달</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">편집·셸</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">echo</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">echo $HOME</td>
+                  <td class="py-2.5 px-4">문자열이나 환경 변수($변수명)의 값을 화면에 출력</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">편집·셸</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">export</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">export OMP_NUM_THREADS=4</td>
+                  <td class="py-2.5 px-4">하위 프로세스까지 전달되도록 환경 변수 설정</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">편집·셸</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">source</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">source ~/.bashrc</td>
+                  <td class="py-2.5 px-4">수정된 셸 초기화 파일(.bashrc)을 현재 세션에 즉시 적용</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">ps</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">ps -u user01 -f</td>
+                  <td class="py-2.5 px-4">현재 실행 중인 프로세스의 PID·PPID·명령어 스냅샷 조회</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">top / htop</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">top</td>
+                  <td class="py-2.5 px-4">실시간 CPU(%CPU)·메모리(%MEM) 점유율 및 프로세스 모니터링</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">free</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">free -h</td>
+                  <td class="py-2.5 px-4">노드의 전체·사용·가용(available) 메모리 용량 요약 확인</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">&amp;</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">python3 prep.py &gt; prep.log 2&gt;&amp;1 &amp;</td>
+                  <td class="py-2.5 px-4">명령어를 터미널 점유 없이 백그라운드로 실행</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">jobs</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">jobs</td>
+                  <td class="py-2.5 px-4">현재 셸에서 백그라운드 실행·일시 정지된 작업 번호 목록 조회</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">bg / fg</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">bg %1 / fg %1</td>
+                  <td class="py-2.5 px-4">일시 정지(Ctrl+Z)된 작업을 백그라운드 재개(bg) 또는 전면 복귀(fg)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">nohup</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">nohup ./prep.sh &gt; prep.log 2&gt;&amp;1 &amp;</td>
+                  <td class="py-2.5 px-4">SSH 연결이 끊겨도 프로세스가 종료되지 않도록 실행</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">kill</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">kill 2419 / kill -9 2419</td>
+                  <td class="py-2.5 px-4">PID로 정상 종료(SIGTERM) 또는 즉시 강제 종료(-9, SIGKILL) 요청</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-rose-700 whitespace-nowrap">프로세스</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">pkill</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">pkill -u user01 prep.py</td>
+                  <td class="py-2.5 px-4">사용자(-u)와 프로세스 이름 조건으로 일치하는 프로세스 일괄 종료</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">module avail</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">module avail</td>
+                  <td class="py-2.5 px-4">시스템에 설치된 사용 가능한 소프트웨어 모듈 목록 조회</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">module load</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">module load gcc/12.2.0 openmpi/4.1.5</td>
+                  <td class="py-2.5 px-4">지정한 컴파일러·라이브러리 모듈을 현재 셸 환경에 로드</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">module list</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">module list</td>
+                  <td class="py-2.5 px-4">현재 세션에 로드되어 있는 모듈 목록 확인</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">module swap</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">module swap gcc/12.2.0 intel/2023.1</td>
+                  <td class="py-2.5 px-4">로드된 모듈을 다른 버전이나 벤더의 모듈로 교체</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">module purge</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">module purge</td>
+                  <td class="py-2.5 px-4">현재 로드된 모든 모듈을 한 번에 언로드(초기화)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-4 text-xs font-semibold text-teal-700 whitespace-nowrap">HPC 환경</td>
+                  <td class="py-2.5 px-4 font-mono font-semibold text-slate-900 whitespace-nowrap">mpicc / cc</td>
+                  <td class="py-2.5 px-4 font-mono text-xs text-slate-600">mpicc -O3 -fopenmp main.c -o my_sim</td>
+                  <td class="py-2.5 px-4">MPI·OpenMP 병렬 소스코드 컴파일 및 실행 파일 빌드</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-2xl bg-slate-900 text-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p class="text-xs font-mono text-teal-300">NEXT CHAPTER</p>
+              <h3 class="text-lg font-bold mt-1">3장. PBS 및 ALPS를 활용한 작업 제출과 실행</h3>
+              <p class="text-sm text-slate-300 mt-1">방금 익힌 셸 스크립트와 환경 모듈 위에 <code class="font-mono text-teal-300">#PBS</code> 지시어와 <code class="font-mono text-teal-300">aprun</code>을 더해 계산 노드에 병렬 작업을 제출해 봅니다.</p>
+            </div>
+            <a href="/usage-training/pbs-alps/" class="go-ch-btn shrink-0 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-sm font-semibold text-white transition-colors">3장 PBS·ALPS로 이동 →</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+<nav class="hpc-edu-pager" aria-label="이전·다음 장"><a class="hpc-edu-pager__prev" rel="prev" href="/usage-training/supercomputer/"><span class="hpc-edu-pager__dir">← 이전</span><span class="hpc-edu-pager__title">1장. 슈퍼컴퓨터의 이해와 구조</span></a><a class="hpc-edu-pager__next" rel="next" href="/usage-training/pbs-alps/"><span class="hpc-edu-pager__dir">다음 →</span><span class="hpc-edu-pager__title">3장. PBS 및 ALPS 작업 실행</span></a></nav>
+</div>

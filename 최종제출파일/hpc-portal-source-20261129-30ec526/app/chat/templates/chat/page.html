@@ -1,0 +1,23 @@
+{% extends "page.html" %}{% load static portal %}
+{# AI 챗봇(운영 페이지 55, [hkc_chat]). 마크업은 플러그인 hpc-knowledge-chat.php의 hkc_render_chat() 그대로(빈칸·줄바꿈 포함).
+   글 내용 점검 25번(2026-11-26)에서 꼬리표·소개 문장·셋째 예시 질문·칸 이름 글자(화면 낭독용 aria-label로 남김)·연락처 줄을 지웠다. #}
+{% block title %}{{ page.title }} - {% t "t26bd551efdba9b898efe" %}{% endblock %}
+{% block meta %}<meta name="description" content="{{ page.excerpt }}">
+{% endblock %}
+{% block page_css %}<link rel="stylesheet" id="hkc-css" href="{% static 'chat/chat.css' %}?ver=1.1.1" media="all">
+{% endblock %}
+{% block body_class %}page-template-default page page-id-{{ page.id }} {% endblock %}
+{% block page_title %}{{ page.title }}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{{ page.title }}</h1></div><div class="conBody page-body"> <section class="hkc" data-api="{% url 'chat-api' %}" data-nonce="{{ nonce }}">
+ <h2>{% t "t9dcaff43b4c16d8cfc1a" %}</h2>
+ <p class="hkc-scope">{% t "tae0264a33e2b4f402863" %}</p>
+ <p class="hkc-note">{% t "t8d68c22168023cd76c8e" %}</p>
+ <div class="hkc-examples"><button type="button">{% t "t0f8dcde6debc328b7554" %}</button><button type="button">{% t "t4a1eee1ae018064c17cf" %}</button></div>
+ <div class="hkc-log" role="log" aria-live="polite"></div>
+ <form><label><input name="question" maxlength="500" required autocomplete="off" aria-label="{% t "t32729cc3f7b6d44a6210" %}" placeholder="{% t "t9854d8452d20f2d6035b" %}"></label><button type="submit">{% t "t6709f051130ef0048437" %}</button></form>
+ <p class="hkc-note">{% t "te72f50ebfee9dafc88fc" %}</p>
+ <div class="hkc-contact"><strong>{% t "t1b314ace44e6c6d485f6" %}</strong><a href="/qna/">{% t "td43f0e91c65e26ebb432" %}</a></div></section>
+ 
+</div>{% endblock %}
+{% block scripts %}<script id="hkc-js" src="{% static 'chat/chat.js' %}?ver=1.1.2"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+# T026 stage 4 (tools/precompress-runtime.cjs): serve pre-compressed copies (*.gz) of .wasm/.so/.ttf
+# when the browser accepts gzip. LiteSpeed here ignores AddOutputFilterByType for these types.
+# Without mod_headers nothing below applies and the original files are served.
+<IfModule mod_headers.c>
+RewriteEngine On
+RewriteCond %{HTTP:Accept-Encoding} gzip
+RewriteCond %{REQUEST_FILENAME}.gz -f
+RewriteRule ^(.+\.(wasm|so|ttf))$ $1.gz [L]
+<FilesMatch "\.wasm\.gz$">
+ForceType application/wasm
+</FilesMatch>
+<FilesMatch "\.so\.gz$">
+ForceType application/octet-stream
+</FilesMatch>
+<FilesMatch "\.ttf\.gz$">
+ForceType font/ttf
+</FilesMatch>
+<FilesMatch "\.(wasm|so|ttf)\.gz$">
+Header set Content-Encoding gzip
+# keep servers that compress on the fly (e.g. Apache mod_deflate for application/wasm) from compressing twice
+SetEnv no-gzip 1
+</FilesMatch>
+</IfModule>

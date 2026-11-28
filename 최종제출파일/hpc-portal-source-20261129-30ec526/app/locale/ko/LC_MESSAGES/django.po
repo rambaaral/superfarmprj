@@ -1,0 +1,10 @@
+# Django의 한국어 번역에 빠진 글자만 채운다(QA 2026-11-26). 고친 뒤 python tools/compile_mo.py 로 django.mo를 다시 만든다.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "- Select an option -"
+msgstr "선택하세요"

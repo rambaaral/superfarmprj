@@ -1,0 +1,10 @@
+{% extends "page.html" %}{% load portal %}
+{# 공지사항(운영 페이지 64, 본문 [hpc_notices]): 목록과 상세(?notice_id=N). 테마 center-content.php #}
+{% block title %}{{ title }}{% endblock %}
+{% block meta %}<meta name="description" content="{{ description }}">
+{% endblock %}
+{% block body_class %}page-template-default page page-id-64 {% endblock %}
+{% block page_title %}{{ heading }}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{{ heading }}</h1></div><div class="conBody page-body">{% if mode == "detail" %}{% if notice %}<article class="hpcc-notice"><h2>{{ notice.title }}</h2><p class="hpcc-date">{{ notice.date_label }}</p><div class="hpcc-content">{{ body }}
+</div></article>{% else %}<p>{% t "tea221db88c1b14cd9a88" %}</p>{% endif %}<a class="button secondary" href="/notices/">{% t "t4fb41a1c3b2e14b1a6af" %}</a>{% else %}{% if content_editor %}<p><a class="button" href="/manage/content/notice/add/">{% t "te55a1c2949385a748d96" %}</a></p>{% endif %}<ul class="hpcc-notice-list">{% for notice in notices %}<li><a href="{{ notice.url }}"><span>{{ notice.title }}</span><time>{{ notice.date_label }}</time></a></li>{% empty %}<li class="hpcc-empty">{% t "t101b938ba4be48f06d82" %}</li>{% endfor %}</ul>{% if pagination %}<nav class="pagination" aria-label="{% t "t2fb959fa55000da49742" %}">{{ pagination }}</nav>{% endif %}{% endif %}
+</div>{% endblock %}

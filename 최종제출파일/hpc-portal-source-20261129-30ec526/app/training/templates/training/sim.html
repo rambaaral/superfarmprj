@@ -1,0 +1,11 @@
+{% extends "page.html" %}{% load portal %}
+{# 사용 모의. 이메일 확인 회원 전용. 앞뒤 글은 training/pages/sim.html(운영 글 12), 가운데는 [hpc_terminal_sim]이 내던 것(render.php hpc_training_sim).
+   스타일·스크립트의 목록과 순서는 data/manifest.json(tools/sync_training.py가 hpc-training.php에서 뽑음). #}
+{% block title %}{{ page.title }} - {% t "t26bd551efdba9b898efe" %}{% endblock %}
+{% block core_css %}{% for href in styles %}<link rel="stylesheet" href="{{ href }}" media="all">
+{% endfor %}{% endblock %}
+{% block body_class %}{{ body_class }}{% endblock %}
+{% block page_title %}{{ page.title }}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{{ page.title }}</h1></div><div class="conBody page-body">{{ before }}<div id="hpc-sim-root" class="hpc-sim-root"{% if test_hooks %} data-test-hooks="true"{% endif %}>{{ sim_inner }}</div><script type="application/json" id="hpc-training-config">{{ config }}</script>{{ after }}</div>{% endblock %}
+{% block scripts %}{% for src in scripts %}<script src="{{ src }}"></script>
+{% endfor %}{% endblock %}

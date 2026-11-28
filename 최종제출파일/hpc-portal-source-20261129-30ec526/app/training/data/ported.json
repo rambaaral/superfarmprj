@@ -1,0 +1,10 @@
+{
+ "_설명": "app/training/ 의 파이썬(뷰·템플릿)이 맞춰 옮긴 PHP 파일의 해시. tools/sync_training.py --mark-ported 가 쓴다.",
+ "version": "0.16.3",
+ "php": {
+  "includes/render.php": "f87df1b70eb4662880db04c56e330e5cdd380bc90d7a828219064e6fa113d169",
+  "includes/live.php": "59f586baf256c60998ef5601d180845c26e9aff0d44fc4e6e66350f3fa0df00b",
+  "includes/access.php": "7107dc9b07708281fe117ec157faf16149dfb28c545ca9be34929cdd14d5312b",
+  "includes/edu.php": "7914212c2d5a78dbe58e72887cea00eac0d6b2d4c41ae070977c7c0298d6583e"
+ }
+}

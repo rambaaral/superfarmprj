@@ -1,0 +1,279 @@
+/* 사용 교육 새 교육자료(D032) — hpc-training 0.13.1. tools/build-css.py로 만든 파일(손으로 고치지 말 것). 외부 글꼴·CDN 없음. */
+#container #contents .page-body .hpc-edu{container-type:inline-size;container-name:edu;color:#1d1d1d;font-size:16px;line-height:1.5;letter-spacing:-.02em;overflow-wrap:break-word}
+/* 바탕 초기화(테마 본문 규칙을 이 영역에서만 끔) */
+#container #contents .page-body .hpc-edu *,#container #contents .page-body .hpc-edu *::before,#container #contents .page-body .hpc-edu *::after{box-sizing:border-box;border:0 solid #d8dfe6}
+#container #contents .page-body .hpc-edu h2,#container #contents .page-body .hpc-edu h3,#container #contents .page-body .hpc-edu p,#container #contents .page-body .hpc-edu ul,#container #contents .page-body .hpc-edu ol,#container #contents .page-body .hpc-edu li,#container #contents .page-body .hpc-edu pre,#container #contents .page-body .hpc-edu figure,#container #contents .page-body .hpc-edu table,#container #contents .page-body .hpc-edu details,#container #contents .page-body .hpc-edu summary{margin:0;padding:0}
+#container #contents .page-body .hpc-edu h2,#container #contents .page-body .hpc-edu h3{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;letter-spacing:-.03em!important;color:inherit!important;background-image:none!important;text-indent:0!important}
+#container #contents .page-body .hpc-edu h2,#container #contents .page-body .hpc-edu h3,#container #contents .page-body .hpc-edu p,#container #contents .page-body .hpc-edu li{background:none;border-width:0;text-indent:0;float:none;width:auto;min-height:0;color:inherit}
+#container #contents .page-body .hpc-edu h2::before,#container #contents .page-body .hpc-edu h2::after,#container #contents .page-body .hpc-edu h3::before,#container #contents .page-body .hpc-edu h3::after,#container #contents .page-body .hpc-edu li::before,#container #contents .page-body .hpc-edu li::after,#container #contents .page-body .hpc-edu p::before,#container #contents .page-body .hpc-edu p::after{content:none;display:none}
+#container #contents .page-body .hpc-edu ul,#container #contents .page-body .hpc-edu ol{list-style:none}
+#container #contents .page-body .hpc-edu a{color:inherit;text-decoration:none}
+#container #contents .page-body .hpc-edu a:hover{text-decoration:none}
+#container #contents .page-body .hpc-edu button{background:transparent;border:0 solid #d8dfe6;padding:0;margin:0;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;text-transform:none}
+#container #contents .page-body .hpc-edu code,#container #contents .page-body .hpc-edu pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:1em}
+#container #contents .page-body .hpc-edu table{border-collapse:collapse;border-top:0;margin:0;width:auto;font-size:inherit}
+#container #contents .page-body .hpc-edu th,#container #contents .page-body .hpc-edu td{padding:0;border:0;text-align:inherit;vertical-align:top;white-space:normal;overflow-wrap:normal;background:transparent;font-size:inherit;color:inherit;font-weight:inherit}
+#container #contents .page-body .hpc-edu th{font-weight:700}
+#container #contents .page-body .hpc-edu svg{display:block;vertical-align:middle}
+#container #contents .page-body .hpc-edu strong{font-weight:700}
+#container #contents .page-body .hpc-edu .hidden{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}
+#container #contents .page-body .hpc-edu a:focus-visible,#container #contents .page-body .hpc-edu button:focus-visible,#container #contents .page-body .hpc-edu summary:focus-visible,#container #contents .page-body .hpc-edu input:focus-visible,#container #contents .page-body .hpc-edu [tabindex]:focus-visible{outline:3px solid #e58a00;outline-offset:2px}
+#container #contents .page-body .hpc-edu input[type=range]{accent-color:#0b4fb0;width:100%;margin:6px 0;padding:0;border:0;background:transparent;height:24px}
+#container #contents .page-body .hpc-edu details>summary{list-style:none}
+#container #contents .page-body .hpc-edu details>summary::-webkit-details-marker{display:none}
+#container #contents .page-body .hpc-edu details[open] .chevron{transform:rotate(180deg)}
+#container #contents .page-body .hpc-edu .hpc-edu-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#container #contents .page-body .hpc-edu .hpc-edu-progress{position:fixed;top:0;left:0;right:0;height:4px;background:#d8dfe6;z-index:1000}
+#container #contents .page-body .hpc-edu .hpc-edu-progress__bar{height:100%;background:#246beb;transition:width .15s}
+#container #contents .page-body .hpc-edu .hpc-edu-bar{border-radius:12px 12px 0 0}
+#container #contents .page-body .hpc-edu .chapter-view.chapter-view{padding-left:0;padding-right:0;padding-top:0}
+
+/* 원본 유틸리티 클래스(쓰인 것만) */
+#container #contents .page-body .hpc-edu .bg-blue-50{background-color:#eff6ff}
+#container #contents .page-body .hpc-edu .bg-emerald-50{background-color:#ecfdf5}
+#container #contents .page-body .hpc-edu .bg-indigo-50{background-color:#eef2ff}
+#container #contents .page-body .hpc-edu .bg-rose-50{background-color:#fff1f2}
+#container #contents .page-body .hpc-edu .bg-slate-100{background-color:#edf1f5}
+#container #contents .page-body .hpc-edu .bg-slate-50{background-color:#f6f8fa}
+#container #contents .page-body .hpc-edu .bg-slate-700{background-color:#38424d}
+#container #contents .page-body .hpc-edu .bg-slate-800{background-color:#1b2c47}
+#container #contents .page-body .hpc-edu .bg-slate-900{background-color:#10213d}
+#container #contents .page-body .hpc-edu .bg-teal-50{background-color:#eef4fb}
+#container #contents .page-body .hpc-edu .bg-teal-600{background-color:#1f63d8}
+#container #contents .page-body .hpc-edu .bg-teal-700{background-color:#0b4fb0}
+#container #contents .page-body .hpc-edu .bg-white{background-color:#fff}
+#container #contents .page-body .hpc-edu .border{border-top-width:1px;border-top-style:solid;border-right-width:1px;border-right-style:solid;border-bottom-width:1px;border-bottom-style:solid;border-left-width:1px;border-left-style:solid}
+#container #contents .page-body .hpc-edu .border-b{border-bottom-width:1px;border-bottom-style:solid}
+#container #contents .page-body .hpc-edu .border-blue-200{border-color:#bfdbfe}
+#container #contents .page-body .hpc-edu .border-collapse{border-collapse:collapse}
+#container #contents .page-body .hpc-edu .border-emerald-200{border-color:#a7f3d0}
+#container #contents .page-body .hpc-edu .border-indigo-200{border-color:#c7d2fe}
+#container #contents .page-body .hpc-edu .border-rose-200{border-color:#fecdd3}
+#container #contents .page-body .hpc-edu .border-slate-100{border-color:#edf1f5}
+#container #contents .page-body .hpc-edu .border-slate-200{border-color:#d8dfe6}
+#container #contents .page-body .hpc-edu .border-slate-300{border-color:#c3ccd6}
+#container #contents .page-body .hpc-edu .border-slate-800{border-color:#1b2c47}
+#container #contents .page-body .hpc-edu .border-t{border-top-width:1px;border-top-style:solid}
+#container #contents .page-body .hpc-edu .border-t-4{border-top-width:4px;border-top-style:solid}
+#container #contents .page-body .hpc-edu .border-t-blue-600{border-top-color:#2563eb}
+#container #contents .page-body .hpc-edu .border-t-rose-500{border-top-color:#f43f5e}
+#container #contents .page-body .hpc-edu .border-t-teal-600{border-top-color:#1f63d8}
+#container #contents .page-body .hpc-edu .border-teal-200{border-color:#b9d0ec}
+#container #contents .page-body .hpc-edu .border-x{border-left-width:1px;border-left-style:solid;border-right-width:1px;border-right-style:solid}
+#container #contents .page-body .hpc-edu .cursor-pointer{cursor:pointer}
+#container #contents .page-body .hpc-edu .divide-slate-100>*+*{border-color:#edf1f5}
+#container #contents .page-body .hpc-edu .divide-y>*+*{border-top-width:1px;border-top-style:solid}
+#container #contents .page-body .hpc-edu .duration-200{transition-duration:200ms}
+#container #contents .page-body .hpc-edu .duration-300{transition-duration:300ms}
+#container #contents .page-body .hpc-edu .flex{display:flex}
+#container #contents .page-body .hpc-edu .flex-col{flex-direction:column}
+#container #contents .page-body .hpc-edu .flex-wrap{flex-wrap:wrap}
+#container #contents .page-body .hpc-edu h2.font-bold,#container #contents .page-body .hpc-edu h3.font-bold{font-weight:700!important}
+#container #contents .page-body .hpc-edu .font-bold{font-weight:700}
+#container #contents .page-body .hpc-edu h2.font-extrabold,#container #contents .page-body .hpc-edu h3.font-extrabold{font-weight:800!important}
+#container #contents .page-body .hpc-edu .font-extrabold{font-weight:800}
+#container #contents .page-body .hpc-edu .font-medium{font-weight:500}
+#container #contents .page-body .hpc-edu .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+#container #contents .page-body .hpc-edu .font-semibold{font-weight:600}
+#container #contents .page-body .hpc-edu .gap-1\.5{gap:6px}
+#container #contents .page-body .hpc-edu .gap-2{gap:8px}
+#container #contents .page-body .hpc-edu .gap-3{gap:12px}
+#container #contents .page-body .hpc-edu .gap-4{gap:16px}
+#container #contents .page-body .hpc-edu .gap-5{gap:20px}
+#container #contents .page-body .hpc-edu .gap-6{gap:24px}
+#container #contents .page-body .hpc-edu .grid{display:grid}
+#container #contents .page-body .hpc-edu .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#container #contents .page-body .hpc-edu .h-4{height:16px}
+#container #contents .page-body .hpc-edu .h-9{height:36px}
+#container #contents .page-body .hpc-edu .h-auto{height:auto}
+#container #contents .page-body .hpc-edu .h-full{height:100%}
+#container #contents .page-body .hpc-edu .hidden{display:none}
+#container #contents .page-body .hpc-edu .inline-flex{display:inline-flex}
+#container #contents .page-body .hpc-edu .items-baseline{align-items:baseline}
+#container #contents .page-body .hpc-edu .items-center{align-items:center}
+#container #contents .page-body .hpc-edu .items-start{align-items:flex-start}
+#container #contents .page-body .hpc-edu .justify-between{justify-content:space-between}
+#container #contents .page-body .hpc-edu .justify-center{justify-content:center}
+#container #contents .page-body .hpc-edu .leading-relaxed{line-height:1.625}
+#container #contents .page-body .hpc-edu h2.leading-snug,#container #contents .page-body .hpc-edu h3.leading-snug{line-height:1.375!important}
+#container #contents .page-body .hpc-edu .leading-snug{line-height:1.375}
+#container #contents .page-body .hpc-edu h2.leading-tight,#container #contents .page-body .hpc-edu h3.leading-tight{line-height:1.25!important}
+#container #contents .page-body .hpc-edu .leading-tight{line-height:1.25}
+#container #contents .page-body .hpc-edu .list-decimal{list-style-type:decimal}
+#container #contents .page-body .hpc-edu .list-inside{list-style-position:inside}
+#container #contents .page-body .hpc-edu .max-w-3xl{max-width:768px}
+#container #contents .page-body .hpc-edu .max-w-6xl{max-width:1152px}
+#container #contents .page-body .hpc-edu .max-w-7xl{max-width:1280px}
+#container #contents .page-body .hpc-edu .mb-1{margin-bottom:4px}
+#container #contents .page-body .hpc-edu .mb-1\.5{margin-bottom:6px}
+#container #contents .page-body .hpc-edu .mb-2{margin-bottom:8px}
+#container #contents .page-body .hpc-edu .mb-4{margin-bottom:16px}
+#container #contents .page-body .hpc-edu .mt-0\.5{margin-top:2px}
+#container #contents .page-body .hpc-edu .mt-1{margin-top:4px}
+#container #contents .page-body .hpc-edu .mt-2{margin-top:8px}
+#container #contents .page-body .hpc-edu .mt-3{margin-top:12px}
+#container #contents .page-body .hpc-edu .mt-4{margin-top:16px}
+#container #contents .page-body .hpc-edu .mt-7{margin-top:28px}
+#container #contents .page-body .hpc-edu .mx-auto{margin-left:auto;margin-right:auto}
+#container #contents .page-body .hpc-edu .overflow-hidden{overflow:hidden}
+#container #contents .page-body .hpc-edu .overflow-x-auto{overflow-x:auto}
+#container #contents .page-body .hpc-edu .p-3{padding:12px}
+#container #contents .page-body .hpc-edu .p-3\.5{padding:14px}
+#container #contents .page-body .hpc-edu .p-4{padding:16px}
+#container #contents .page-body .hpc-edu .p-5{padding:20px}
+#container #contents .page-body .hpc-edu .p-6{padding:24px}
+#container #contents .page-body .hpc-edu .p-7{padding:28px}
+#container #contents .page-body .hpc-edu .pb-3{padding-bottom:12px}
+#container #contents .page-body .hpc-edu .pb-4{padding-bottom:16px}
+#container #contents .page-body .hpc-edu .pt-1{padding-top:4px}
+#container #contents .page-body .hpc-edu .pt-2{padding-top:8px}
+#container #contents .page-body .hpc-edu .px-2{padding-left:8px;padding-right:8px}
+#container #contents .page-body .hpc-edu .px-3{padding-left:12px;padding-right:12px}
+#container #contents .page-body .hpc-edu .px-4{padding-left:16px;padding-right:16px}
+#container #contents .page-body .hpc-edu .px-5{padding-left:20px;padding-right:20px}
+#container #contents .page-body .hpc-edu .py-0\.5{padding-top:2px;padding-bottom:2px}
+#container #contents .page-body .hpc-edu .py-1{padding-top:4px;padding-bottom:4px}
+#container #contents .page-body .hpc-edu .py-1\.5{padding-top:6px;padding-bottom:6px}
+#container #contents .page-body .hpc-edu .py-10{padding-top:40px;padding-bottom:40px}
+#container #contents .page-body .hpc-edu .py-2{padding-top:8px;padding-bottom:8px}
+#container #contents .page-body .hpc-edu .py-2\.5{padding-top:10px;padding-bottom:10px}
+#container #contents .page-body .hpc-edu .py-3{padding-top:12px;padding-bottom:12px}
+#container #contents .page-body .hpc-edu .py-8{padding-top:32px;padding-bottom:32px}
+#container #contents .page-body .hpc-edu .rounded{border-radius:4px}
+#container #contents .page-body .hpc-edu .rounded-2xl{border-radius:16px}
+#container #contents .page-body .hpc-edu .rounded-3xl{border-radius:24px}
+#container #contents .page-body .hpc-edu .rounded-full{border-radius:9999px}
+#container #contents .page-body .hpc-edu .rounded-lg{border-radius:8px}
+#container #contents .page-body .hpc-edu .rounded-xl{border-radius:12px}
+#container #contents .page-body .hpc-edu .scroll-mt-24{scroll-margin-top:96px}
+#container #contents .page-body .hpc-edu .select-none{user-select:none;-webkit-user-select:none}
+#container #contents .page-body .hpc-edu .shadow-sm{box-shadow:0 1px 2px 0 rgba(16,33,61,.06)}
+#container #contents .page-body .hpc-edu .shrink-0{flex-shrink:0}
+#container #contents .page-body .hpc-edu .space-y-1>*+*{margin-top:4px}
+#container #contents .page-body .hpc-edu .space-y-1\.5>*+*{margin-top:6px}
+#container #contents .page-body .hpc-edu .space-y-12>*+*{margin-top:48px}
+#container #contents .page-body .hpc-edu .space-y-16>*+*{margin-top:64px}
+#container #contents .page-body .hpc-edu .space-y-2\.5>*+*{margin-top:10px}
+#container #contents .page-body .hpc-edu .space-y-3>*+*{margin-top:12px}
+#container #contents .page-body .hpc-edu .space-y-4>*+*{margin-top:16px}
+#container #contents .page-body .hpc-edu .space-y-5>*+*{margin-top:20px}
+#container #contents .page-body .hpc-edu .space-y-6>*+*{margin-top:24px}
+#container #contents .page-body .hpc-edu .space-y-8>*+*{margin-top:32px}
+#container #contents .page-body .hpc-edu h2.text-2xl,#container #contents .page-body .hpc-edu h3.text-2xl{font-size:24px!important;line-height:32px!important}
+#container #contents .page-body .hpc-edu .text-2xl{font-size:24px;line-height:32px}
+#container #contents .page-body .hpc-edu h2.text-3xl,#container #contents .page-body .hpc-edu h3.text-3xl{font-size:30px!important;line-height:36px!important}
+#container #contents .page-body .hpc-edu .text-3xl{font-size:30px;line-height:36px}
+#container #contents .page-body .hpc-edu .text-\[11px\]{font-size:11px}
+#container #contents .page-body .hpc-edu h2.text-base,#container #contents .page-body .hpc-edu h3.text-base{font-size:16px!important;line-height:24px!important}
+#container #contents .page-body .hpc-edu .text-base{font-size:16px;line-height:24px}
+#container #contents .page-body .hpc-edu .text-blue-700{color:#1d4ed8}
+#container #contents .page-body .hpc-edu .text-blue-800{color:#1e40af}
+#container #contents .page-body .hpc-edu .text-blue-900{color:#1e3a8a}
+#container #contents .page-body .hpc-edu .text-center{text-align:center}
+#container #contents .page-body .hpc-edu .text-emerald-700{color:#047857}
+#container #contents .page-body .hpc-edu .text-emerald-800{color:#065f46}
+#container #contents .page-body .hpc-edu .text-indigo-700{color:#4338ca}
+#container #contents .page-body .hpc-edu .text-indigo-800{color:#3730a3}
+#container #contents .page-body .hpc-edu .text-left{text-align:left}
+#container #contents .page-body .hpc-edu h2.text-lg,#container #contents .page-body .hpc-edu h3.text-lg{font-size:18px!important;line-height:28px!important}
+#container #contents .page-body .hpc-edu .text-lg{font-size:18px;line-height:28px}
+#container #contents .page-body .hpc-edu .text-rose-700{color:#be123c}
+#container #contents .page-body .hpc-edu .text-rose-800{color:#9f1239}
+#container #contents .page-body .hpc-edu .text-rose-950{color:#4c0519}
+#container #contents .page-body .hpc-edu .text-slate-100{color:#edf1f5}
+#container #contents .page-body .hpc-edu .text-slate-200{color:#d8dfe6}
+#container #contents .page-body .hpc-edu .text-slate-300{color:#c3ccd6}
+#container #contents .page-body .hpc-edu .text-slate-400{color:#66717d}
+#container #contents .page-body .hpc-edu .text-slate-500{color:#596674}
+#container #contents .page-body .hpc-edu .text-slate-600{color:#4a5561}
+#container #contents .page-body .hpc-edu .text-slate-700{color:#38424d}
+#container #contents .page-body .hpc-edu .text-slate-800{color:#1b2c47}
+#container #contents .page-body .hpc-edu h2.text-slate-900,#container #contents .page-body .hpc-edu h3.text-slate-900{color:#10213d!important}
+#container #contents .page-body .hpc-edu .text-slate-900{color:#10213d}
+#container #contents .page-body .hpc-edu h2.text-sm,#container #contents .page-body .hpc-edu h3.text-sm{font-size:14px!important;line-height:20px!important}
+#container #contents .page-body .hpc-edu .text-sm{font-size:14px;line-height:20px}
+#container #contents .page-body .hpc-edu .text-teal-300{color:#a9cdf7}
+#container #contents .page-body .hpc-edu .text-teal-700{color:#0b4fb0}
+#container #contents .page-body .hpc-edu .text-teal-800{color:#003675}
+#container #contents .page-body .hpc-edu .text-teal-900{color:#002a5c}
+#container #contents .page-body .hpc-edu .text-teal-950{color:#001d40}
+#container #contents .page-body .hpc-edu .text-white{color:#fff}
+#container #contents .page-body .hpc-edu h2.text-xl,#container #contents .page-body .hpc-edu h3.text-xl{font-size:20px!important;line-height:28px!important}
+#container #contents .page-body .hpc-edu .text-xl{font-size:20px;line-height:28px}
+#container #contents .page-body .hpc-edu .text-xs{font-size:12px;line-height:16px}
+#container #contents .page-body .hpc-edu h2.tracking-tight,#container #contents .page-body .hpc-edu h3.tracking-tight{letter-spacing:-.025em!important}
+#container #contents .page-body .hpc-edu .tracking-tight{letter-spacing:-.025em}
+#container #contents .page-body .hpc-edu .transition-all{transition-property:all;transition-duration:150ms}
+#container #contents .page-body .hpc-edu .transition-colors{transition-property:color,background-color,border-color;transition-duration:150ms}
+#container #contents .page-body .hpc-edu .transition-transform{transition-property:transform;transition-duration:150ms}
+#container #contents .page-body .hpc-edu .w-4{width:16px}
+#container #contents .page-body .hpc-edu .w-9{width:36px}
+#container #contents .page-body .hpc-edu .w-full{width:100%}
+#container #contents .page-body .hpc-edu .whitespace-nowrap{white-space:nowrap}
+#container #contents .page-body .hpc-edu .hover\:bg-slate-50:hover{background-color:#f6f8fa}
+#container #contents .page-body .hpc-edu .hover\:bg-slate-600:hover{background-color:#4a5561}
+#container #contents .page-body .hpc-edu .hover\:bg-teal-500:hover{background-color:#3b7ae6}
+#container #contents .page-body .hpc-edu .hover\:bg-teal-600:hover{background-color:#1f63d8}
+#container #contents .page-body .hpc-edu .hover\:bg-teal-700:hover{background-color:#0b4fb0}
+@container edu (min-width:560px){#container #contents .page-body .hpc-edu .sm\:flex-row{flex-direction:row}#container #contents .page-body .hpc-edu .sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}#container #contents .page-body .hpc-edu .sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}#container #contents .page-body .hpc-edu .sm\:inline{display:inline}#container #contents .page-body .hpc-edu .sm\:items-center{align-items:center}#container #contents .page-body .hpc-edu .sm\:justify-between{justify-content:space-between}#container #contents .page-body .hpc-edu .sm\:p-10{padding:40px}#container #contents .page-body .hpc-edu .sm\:p-5{padding:20px}#container #contents .page-body .hpc-edu .sm\:p-6{padding:24px}#container #contents .page-body .hpc-edu .sm\:p-7{padding:28px}#container #contents .page-body .hpc-edu .sm\:p-8{padding:32px}#container #contents .page-body .hpc-edu .sm\:px-6{padding-left:24px;padding-right:24px}#container #contents .page-body .hpc-edu .sm\:py-14{padding-top:56px;padding-bottom:56px}#container #contents .page-body .hpc-edu h2.sm\:text-2xl,#container #contents .page-body .hpc-edu h3.sm\:text-2xl{font-size:24px!important;line-height:32px!important}#container #contents .page-body .hpc-edu .sm\:text-2xl{font-size:24px;line-height:32px}#container #contents .page-body .hpc-edu h2.sm\:text-3xl,#container #contents .page-body .hpc-edu h3.sm\:text-3xl{font-size:30px!important;line-height:36px!important}#container #contents .page-body .hpc-edu .sm\:text-3xl{font-size:30px;line-height:36px}#container #contents .page-body .hpc-edu h2.sm\:text-4xl,#container #contents .page-body .hpc-edu h3.sm\:text-4xl{font-size:36px!important;line-height:40px!important}#container #contents .page-body .hpc-edu .sm\:text-4xl{font-size:36px;line-height:40px}#container #contents .page-body .hpc-edu .sm\:text-base{font-size:16px;line-height:24px}#container #contents .page-body .hpc-edu .sm\:text-sm{font-size:14px;line-height:20px}}
+@container edu (min-width:720px){#container #contents .page-body .hpc-edu .md\:col-span-5{grid-column:span 5/span 5}#container #contents .page-body .hpc-edu .md\:col-span-7{grid-column:span 7/span 7}#container #contents .page-body .hpc-edu .md\:flex-row{flex-direction:row}#container #contents .page-body .hpc-edu .md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}#container #contents .page-body .hpc-edu .md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}#container #contents .page-body .hpc-edu .md\:items-center{align-items:center}#container #contents .page-body .hpc-edu .md\:justify-between{justify-content:space-between}}
+@container edu (min-width:900px){#container #contents .page-body .hpc-edu .lg\:px-8{padding-left:32px;padding-right:32px}#container #contents .page-body .hpc-edu .lg\:py-10{padding-top:40px;padding-bottom:40px}}
+/* 원본 상태 클래스(장 이동·목차·단추)와 터미널 */
+#container #contents .page-body .hpc-edu .nav-btn.active{background-color:#003675;color:#fff}
+#container #contents .page-body .hpc-edu .toc-link.active{color:#003675;border-left-color:#003675;font-weight:700;background-color:#eef4fb}
+#container #contents .page-body .hpc-edu .viz-tab.active{background-color:#003675;color:#fff;border-color:#003675}
+/* 원본 장 이동 단추(button)를 링크로 바꾼 것: 단추처럼 가운데 맞춤 */
+#container #contents .page-body .hpc-edu a.go-ch-btn:not(.flex){display:inline-block;text-align:center}
+#container #contents .page-body .hpc-edu a.go-ch-btn.w-full{display:block}
+#container #contents .page-body .hpc-edu .copy-btn.is-copied{background-color:#1f63d8;color:#fff}
+#container #contents .page-body .hpc-edu .term-box{background-color:#10213d;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;white-space:pre;tab-size:4}
+#container #contents .page-body .hpc-edu .term-box code{font-family:inherit;white-space:inherit;background:none;padding:0;color:inherit}
+#container #contents .page-body .hpc-edu .term-prompt{color:#a9cdf7;font-weight:600}
+#container #contents .page-body .hpc-edu .term-cmd{color:#fff;font-weight:600}
+#container #contents .page-body .hpc-edu .term-dir{color:#93c5fd;font-weight:600}
+#container #contents .page-body .hpc-edu .term-out{color:#cbd5e1}
+#container #contents .page-body .hpc-edu .term-hl{color:#fde047;font-weight:600}
+#container #contents .page-body .hpc-edu .term-err{color:#fda4af;font-weight:600}
+#container #contents .page-body .hpc-edu .term-comment{color:#a3b1c2}
+/* 어두운 바탕 안의 흐린 글자(대비 4.5:1 이상) */
+#container #contents .page-body .hpc-edu .bg-slate-900 .text-slate-400,#container #contents .page-body .hpc-edu .bg-slate-800 .text-slate-400,#container #contents .page-body .hpc-edu .bg-slate-900.text-slate-400{color:#b4c0cd}
+#container #contents .page-body .hpc-edu .bg-slate-900 .text-slate-300,#container #contents .page-body .hpc-edu .bg-slate-800 .text-slate-300,#container #contents .page-body .hpc-edu .bg-slate-800.text-slate-300{color:#d3dbe4}
+/* 이전·다음 장(새 이동 막대) */
+#container #contents .page-body .hpc-edu .hpc-edu-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid #d8dfe6}
+#container #contents .page-body .hpc-edu .hpc-edu-pager a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid #d8dfe6;border-radius:12px;background:#fff;color:#1d1d1d}
+#container #contents .page-body .hpc-edu .hpc-edu-pager a:hover{border-color:#003675;background:#eef4fb}
+#container #contents .page-body .hpc-edu .hpc-edu-pager__next{text-align:right;grid-column:2}
+#container #contents .page-body .hpc-edu .hpc-edu-pager__dir{font-size:13px;color:#4a5561;font-weight:600}
+#container #contents .page-body .hpc-edu .hpc-edu-pager__title{font-size:15px;font-weight:700;color:#003675}
+@container edu (max-width:559px){#container #contents .page-body .hpc-edu .hpc-edu-pager{grid-template-columns:1fr}#container #contents .page-body .hpc-edu .hpc-edu-pager__next{grid-column:1}}
+/* D034: 장 페이지 왼쪽 칸(세부 목차·학습 목표·기준 상자). 보통은 플러그인이 테마 왼쪽 메뉴(#lnb) 아래로 옮긴다.
+   테마에 그 자리가 없으면 본문 맨 위에 그대로 남는다. 색은 사이트 하위 페이지 색. */
+.page-layout:has(#lnb .hpc-edu-side) #lnb{align-self:stretch}
+#lnb .hpc-edu-side{position:sticky;top:24px;margin-top:28px;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain}
+#container #contents .page-body .hpc-edu .hpc-edu-side{margin:0 0 32px}
+#lnb .hpc-edu-side,#container #contents .page-body .hpc-edu .hpc-edu-side{display:flex;flex-direction:column;gap:16px;font-family:inherit;letter-spacing:-.01em}
+#lnb .hpc-edu-side p,#container #contents .page-body .hpc-edu .hpc-edu-side p,#lnb .hpc-edu-side ul,#container #contents .page-body .hpc-edu .hpc-edu-side ul,#lnb .hpc-edu-side li,#container #contents .page-body .hpc-edu .hpc-edu-side li{margin:0;padding:0;list-style:none;background:none;border:0;text-indent:0;float:none;width:auto;min-height:0}
+#lnb .hpc-edu-side li::after,#container #contents .page-body .hpc-edu .hpc-edu-side li::after{content:none}
+#lnb .hpc-edu-side__title,#container #contents .page-body .hpc-edu .hpc-edu-side__title{margin:0 0 8px;font-size:13px;font-weight:700;line-height:1.5;color:#5d7082;letter-spacing:.02em}
+#lnb .hpc-edu-side__toc ul,#container #contents .page-body .hpc-edu .hpc-edu-side__toc ul{border-left:1px solid #dce4ec}
+#lnb .hpc-edu-side__toc li::before,#container #contents .page-body .hpc-edu .hpc-edu-side__toc li::before{content:none}
+#lnb .hpc-edu-side .toc-link,#container #contents .page-body .hpc-edu .hpc-edu-side .toc-link{display:block;margin:0 0 0 -1px;padding:7px 10px 7px 13px;border:0;border-left:2px solid transparent;border-radius:0;background:transparent;font-size:14px;font-weight:400;line-height:1.5;color:#4b6074;text-decoration:none}
+#lnb .hpc-edu-side .toc-link:hover,#container #contents .page-body .hpc-edu .hpc-edu-side .toc-link:hover{color:#183550;background:#f3f7fa;text-decoration:none}
+#lnb .hpc-edu-side .toc-link.active,#container #contents .page-body .hpc-edu .hpc-edu-side .toc-link.active{color:#174e80;border-left-color:#174e80;font-weight:700;background:#edf3f9}
+#lnb .hpc-edu-side .toc-link:focus-visible,#container #contents .page-body .hpc-edu .hpc-edu-side .toc-link:focus-visible{outline:3px solid #297cb8;outline-offset:-3px}
+#lnb .hpc-edu-side__box,#container #contents .page-body .hpc-edu .hpc-edu-side__box{padding:14px 16px;border:1px solid #dce4ec;border-radius:8px;background:#fff;font-size:13px;line-height:1.6;color:#4b6074}
+#lnb .hpc-edu-side__goals,#container #contents .page-body .hpc-edu .hpc-edu-side__goals{display:flex;flex-direction:column;gap:6px}
+#lnb .hpc-edu-side__goals li,#container #contents .page-body .hpc-edu .hpc-edu-side__goals li{position:relative;padding-left:12px}
+#lnb .hpc-edu-side__goals li::before,#container #contents .page-body .hpc-edu .hpc-edu-side__goals li::before{content:"";display:block;position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:#174e80}
+#lnb .hpc-edu-side code,#container #contents .page-body .hpc-edu .hpc-edu-side code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:1em;background:none;padding:0}
+#lnb .hpc-edu-side__box--dark,#container #contents .page-body .hpc-edu .hpc-edu-side__box--dark{background:#132638;border-color:#29455d;color:#d9e7f1}
+#lnb .hpc-edu-side__box--dark .hpc-edu-side__title,#container #contents .page-body .hpc-edu .hpc-edu-side__box--dark .hpc-edu-side__title{color:#a9cdf7}
+#lnb .hpc-edu-side__box--dark strong,#container #contents .page-body .hpc-edu .hpc-edu-side__box--dark strong{color:#fff;font-weight:700}
+#lnb .hpc-edu-side__box--dark code,#container #contents .page-body .hpc-edu .hpc-edu-side__box--dark code{color:#a9cdf7}
+@media (max-width:1024px){#lnb .hpc-edu-side{display:none}} /* 테마가 1024px 이하에서 왼쪽 메뉴를 본문 위로 올림. 원본도 좁은 화면에서 목차를 숨김 */
+@media print{#lnb .hpc-edu-side{display:none}}
+/* 테마는 body에 overflow:hidden을 둬서 sticky(장 이동 막대·목차)가 붙지 않는다. 이 CSS는 교육 페이지에서만 불리므로 여기서만 clip으로 바꾼다(가로 넘침은 그대로 잘림, 스크롤 상자는 만들지 않음). */
+body.hpc-portal{overflow:visible;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){#container #contents .page-body .hpc-edu *{transition:none!important;scroll-behavior:auto!important}}
+@media print{#container #contents .page-body .hpc-edu .hpc-edu-progress,#container #contents .page-body .hpc-edu .hpc-edu-bar,#container #contents .page-body .hpc-edu .hpc-edu-pager{display:none}#container #contents .page-body .hpc-edu .term-box{white-space:pre-wrap}}
+

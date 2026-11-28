@@ -1,0 +1,5 @@
+{
+ "note": "자유 실습 진짜 실행(T026)에서 이 이미지(사실 대장 F36 경로)에 미리 준비된 것으로 보는 패키지. R 목록은 사실 대장 F38(r_packages) 값으로 바뀐다.",
+ "python": { "packages": ["pandas", "scikit-learn", "matplotlib"] },
+ "r": { "packages": ["dplyr", "ggplot2"] }
+}

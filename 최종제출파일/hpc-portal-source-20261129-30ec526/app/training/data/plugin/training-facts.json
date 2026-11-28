@@ -1,0 +1,878 @@
+{
+ "schema": "hpc-training-facts/1",
+ "updated": "2026-11-22",
+ "facts_revision": "cf3ce9e4f2bd383b",
+ "note": "교육 자료(사용 교육·사용 모의)가 읽는 값의 한 곳. status가 '임시'인 값은 화면에 '교육용 가상값' 표식이 붙는다. 실제 주소·계정·비밀값은 넣지 않는다.",
+ "display": {
+  "show_provisional_marker": true,
+  "marker_text": "교육용 가상값",
+  "sim_missions_job": "public-example",
+  "sim_missions_job_choices": [
+   "public-example",
+   "hidden",
+   "public"
+  ],
+  "example_banner": "이 미션의 작업 제출은 {{fact:scheduler}} 공개 문법 기준의 교육용 예시입니다(제품·버전별 옵션은 미확인). 실제 센터의 제출 방식은 계정 안내문을 따르세요.",
+  "example_missions_count_for_completion": false,
+  "sandbox_preview": false
+ },
+ "public_export": {
+  "fact_keys": [
+   "id",
+   "value",
+   "display",
+   "display_risk",
+   "status"
+  ],
+  "exclude_ids_when_unused": [
+   "F15",
+   "F16",
+   "F17",
+   "F18",
+   "F19",
+   "F20",
+   "F21",
+   "F22",
+   "F23"
+  ],
+  "note": "페이지로 나가는 데이터는 이 허용 목록만. question·source·used_in·priority·이력은 관리자 화면 전용(계획 §3.9)."
+ },
+ "facts": [
+  {
+   "no": "F01",
+   "id": "scheduler",
+   "priority": 1,
+   "question": "스케줄러 종류는 PBS 계열인가요, Slurm인가요?",
+   "value": "pbs",
+   "display": "PBS (센터 담당자 확인. PBS 제품·버전별 옵션은 미확인)",
+   "status": "확정",
+   "source": "센터 담당자 확인(학생질문 답변서 핵02, 2026-11-20). PBS 제품·버전별 옵션은 미확인(답변서 핵02 적용 범위). 결정 D1(2026-11-22)",
+   "used_in": ["단원 1 그림", "단원 7", "FAQ 6·7", "인쇄용 요약", "J1", "J2", "run_iris.sh", "public-example 안내 띠"],
+   "choices": [
+    "slurm",
+    "pbs"
+   ],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F02",
+   "id": "container_site",
+   "priority": 1,
+   "question": "컨테이너(Apptainer/Singularity)는 계산 노드의 작업 안에서 도나요, 아니면 별도 서버에서 돌고 계산 노드는 연산만 하나요?",
+   "value": "compute-job",
+   "display": "계산 노드의 작업 안에서 실행(교육용 예시)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). D3(2026-11-22): 공개 조건은 F01 확정만, F02·F03은 교육용 예시로 표시",
+   "used_in": ["단원 1·2 그림", "단원 6", "I1~I4", "실행 위치 프로필"],
+   "choices": [
+    "compute-job",
+    "analysis-server"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F03",
+   "id": "launcher_prefix",
+   "priority": 1,
+   "question": "작업 스크립트 자체는 계산 노드에서 도나요(스크립트 안 hostname이 계산 노드 이름인가요)? 프로그램 앞에 계산 노드로 보내는 실행기(예: ALPS 환경의 aprun, 옵션 포함)를 붙여야 하나요?",
+   "value": "",
+   "display": "(없음: 일반 PBS 교육 예시 — 실행기 없이 실행 줄을 그대로 씀)",
+   "status": "임시",
+   "source": "답변서 핵05(2026-11-22): PBS라는 사실만으로 실행기 필요 여부를 정할 수 없음 → 일반 PBS 교육 예시로 둠. ALPS 실행기 예시(aprun)는 교재 단원 7의 읽기용 견본으로만 보임",
+   "used_in": ["단원 7", "J1·J2 안내 띠 아래 F03 문장", "run_iris.sh"],
+   "depends_on": [
+    "F01"
+   ],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00",
+   "display_risk": "일반 PBS 교육 예시입니다. 센터에 따라 프로그램 앞에 실행기를 붙여야 할 수 있습니다(예: ALPS 환경의 aprun). 이 연습은 실행기를 붙이지 않는 경우를 보여 줍니다. 실제 방식은 계정 안내문의 작업 예제를 따르세요."
+  },
+  {
+   "no": "F04",
+   "id": "exclusive_line",
+   "priority": 2,
+   "question": "노드를 통째로 받으려면 작업 스크립트에 따로 적는 줄이 있나요? 대기열 기본값이 이미 노드 독점이라 생략해도 되나요?",
+   "value": {
+    "slurm": "#SBATCH --exclusive",
+    "pbs": ""
+   },
+   "display": "PBS: (없음 — 요청한 자원만 씀, 노드 독점을 가정하지 않음) / Slurm: #SBATCH --exclusive (F01 값으로 고름)",
+   "status": "임시",
+   "source": "D2(2026-11-22): 답변서 핵06·핵11 「노드 독점을 가정하지 않음」에 따라 PBS 줄을 비움. Slurm 줄은 예전 가정 그대로",
+   "used_in": ["단원 7 견본", "J1"],
+   "depends_on": [
+    "F01"
+   ],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F05",
+   "id": "account_line",
+   "priority": 3,
+   "question": "과제(프로젝트) 계정을 작업 스크립트에 적어야 하나요?",
+   "value": "",
+   "display": "(적지 않음)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": ["단원 7 견본", "J1"],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F06",
+   "id": "env_setup",
+   "priority": 2,
+   "question": "singularity를 쓰기 전에 모듈 불러오기 같은 준비 줄이 필요한가요?",
+   "value": "",
+   "display": "(필요 없음)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": ["단원 6", "단원 7 견본", "I1", "J1·J2"],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F07",
+   "id": "container_cmd",
+   "priority": 3,
+   "question": "교재에 쓸 명령 이름은 apptainer인가요, singularity인가요?",
+   "value": "singularity",
+   "display": "singularity(앱테이너)",
+   "status": "임시",
+   "source": "사용자 결정 D002(2026-11-15): 교재 명령은 singularity, 표기는 singularity(앱테이너). Apptainer 설치 시 singularity 명령이 함께 연결됨. 센터 확인 전 임시",
+   "used_in": [
+    "단원 6",
+    "I1~I4",
+    "J2",
+    "자유 실습"
+   ],
+   "choices": [
+    "apptainer",
+    "singularity"
+   ],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-15T20:10+09:00"
+  },
+  {
+   "no": "F08",
+   "id": "analysis_access",
+   "priority": 3,
+   "question": "(F02가 별도 서버일 때만) 그 서버에는 바로 접속하나요, 로그인 노드를 거쳐 들어가나요?",
+   "value": "n/a",
+   "display": "(해당 없음: F02 임시 답이 계산 노드)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": [
+    "접속 흐름",
+    "§3.5 상태"
+   ],
+   "choices": [
+    "direct",
+    "via-login",
+    "n/a"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F09",
+   "id": "login_quick_check",
+   "priority": 2,
+   "question": "로그인 노드에서 singularity exec … --version 같은 아주 짧은 확인과 150행 iris 예제 같은 아주 가벼운 실행은 해도 되나요?",
+   "value": "version-only",
+   "display": "버전 확인만(로그인 노드에서는 파일·편집·환경·버전 확인, 분석은 작업으로 제출)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). D4(2026-11-22, 답변서 핵04): 교육 설계로 분석은 크기와 관계없이 작업 제출. 실제 허용 범위는 센터 안내",
+   "used_in": [
+    "단원 6",
+    "단원 9 이용 수칙",
+    "I1~I4"
+   ],
+   "choices": [
+    "version-only",
+    "allowed-short",
+    "not-allowed"
+   ],
+   "depends_on": [],
+   "revision": 3,
+   "updated_at": "2026-11-22T03:00+09:00"
+  },
+  {
+   "no": "F10",
+   "id": "account_notice_items",
+   "priority": 2,
+   "question": "계정 발급 안내문에 무엇이 들어 있나요?",
+   "value": [
+    "login_host",
+    "user",
+    "first_password_change",
+    "otp_setup",
+    "host_fingerprint",
+    "storage",
+    "queues",
+    "container_images",
+    "contact",
+    "usage_scope_period",
+    "data_preparation",
+    "result_retention"
+   ],
+   "display": "접속 주소, 사용자 이름, 첫 비밀번호 바꾸는 법, OTP 쓰는 법, 서버 지문과 키 종류, 내 저장 공간, 대기열, 받은 이미지 위치, 문의처, 이용 범위·기간, 필요한 데이터 준비, 결과 보관 책임",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). 답변서 핵23(2026-11-22): 이용 범위·기간, 데이터 준비, 결과 보관 책임을 학습 항목으로 더함(교육용 가상 안내문 기준)",
+   "used_in": [
+    "단원 0·2·5·6·7",
+    "첫날 점검표",
+    "옮겨 적기 활동지"
+   ],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F11",
+   "id": "fingerprint_channel",
+   "priority": 2,
+   "question": "서버 지문(호스트 키)은 어떤 경로로 알려 주나요?",
+   "value": "account-notice",
+   "display": "교육용 가상 접속 안내문에 적어 줌(실제 센터의 전달 경로는 미확정)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). 답변서 핵22(2026-11-22): 교육용 가상 접속 안내문과 대조, 실제 경로는 확정하지 않음",
+   "used_in": [
+    "단원 2",
+    "M1a"
+   ],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F12",
+   "id": "sftp_allowed",
+   "priority": 2,
+   "question": "SSH 접속 프로그램의 파일 전송 창(SFTP)으로 파일을 옮겨도 되나요?",
+   "value": "yes",
+   "display": "허용",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": ["단원 1 그림", "단원 5", "단원 8 확인 문제", "M5", "I4"],
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F13",
+   "id": "contact_public",
+   "priority": 2,
+   "question": "교재에 공개해도 되는 문의 창구는 어디인가요? 보안·계정 문제(서버 지문이 다름, 계정 잠김)는 어디로 알리나요?",
+   "value": {
+    "general": "site-qna",
+    "security": "account-notice-private"
+   },
+   "display": "일반 질문: 이 학생 프로젝트 사이트의 Q&A(문의) 게시판(센터 공식 창구 아님, 올리기 전에 개인정보·계정 정보를 지움) / 보안·계정 문제(서버 지문이 다름, 계정 잠김 등): 계정 안내문의 비공개 창구(공개 게시판에 쓰지 않음)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). 답변서 핵25(2026-11-22): 학생 프로젝트 게시판이 센터 공식 창구로 보이지 않게 표시",
+   "used_in": ["단원 2 오류 표", "단원 9", "FAQ 3·4·9·12", "인쇄용 요약"],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F14",
+   "id": "nproc_visible",
+   "priority": 2,
+   "question": "작업 안에서 nproc를 치면 몇이 나오나요(노드 전체를 받았을 때)?",
+   "value": 24,
+   "display": "24",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값) — 사이트 표기 \"노드당 Intel Haswell 2.6GHz · 12코어 × 2개\"(page 8)에서 계산. 하이퍼스레딩이 켜져 있으면 달라짐",
+   "used_in": ["단원 7", "부록 스레드 예시", "J1", "J2"],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F15",
+   "id": "faq_apptainer_wording",
+   "priority": 2,
+   "question": "(사이트 운영자 결정) 사이트 FAQ의 \"Apptainer 지원 여부 확인 필요\"를 고칠까요?",
+   "value": "rewrite",
+   "display": "\"사전 요청하면 Apptainer로 환경을 준비해 드립니다\"로 고침(운영 변경은 따로 승인)",
+   "status": "임시",
+   "source": "교육팀 제안",
+   "used_in": [
+    "사이트 FAQ"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F16",
+   "id": "maintainers",
+   "priority": 2,
+   "question": "교재 감수자, 공개 중지 권한자, 라이브러리 점검 담당은 누구인가요?",
+   "value": "site-operator",
+   "display": "사이트 운영자가 맡음(센터 감수는 요청 시)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": [
+    "§4.4 배포",
+    "§3.7 라이선스"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F17",
+   "id": "accessibility_obligation",
+   "priority": 2,
+   "question": "웹 접근성 준수 의무나 품질 인증 대상인가요?",
+   "value": "self-target",
+   "display": "인증 대상 아님, KWCAG 2.2 수준을 자체 목표로 함",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": [
+    "§2.5 접근성",
+    "§4.4 시험"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F18",
+   "id": "browsers_screenreaders",
+   "priority": 3,
+   "question": "지원할 브라우저와 화면 읽기 프로그램 조합은?",
+   "value": "default",
+   "display": "최신 Chrome·Edge·Firefox·Safari, NVDA+Chrome, 센스리더+Edge, iOS VoiceOver",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": [
+    "§2.5",
+    "§4.4 시험"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F19",
+   "id": "certificate",
+   "priority": 3,
+   "question": "수료증이나 퀴즈 통과 기준이 필요한가요?",
+   "value": "none",
+   "display": "수료증 없음, 확인 문제는 연습용(브라우저 안 점수만)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": [
+    "§1.5"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F20",
+   "id": "course_format",
+   "priority": 3,
+   "question": "교육 형식과 대상은? 자주 막히는 곳·오류 10가지는?",
+   "value": "self-study",
+   "display": "온라인 자습 기본, 대면 초급 교육의 예습·복습 겸용. 대상은 Windows PC를 쓰는 농업·생명 분야 연구자",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": [
+    "§1.1",
+    "§1.3 시간",
+    "오류 표",
+    "FAQ"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F21",
+   "id": "training_account",
+   "priority": 3,
+   "question": "교육 후 연습용 제한 계정을 줄 수 있나요? 실제 계정까지 얼마나 걸리나요?",
+   "value": "none",
+   "display": "이 사이트는 가상 계정만 제공합니다. 실제 이용 자격·발급은 별도 절차입니다",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). 답변서 핵26(2026-11-22): 계정 발급을 약속하지도, 없다고 확정하지도 않음",
+   "used_in": [
+    "단원 9 다음 단계"
+   ],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F22",
+   "id": "sim_login_required",
+   "priority": 3,
+   "question": "(사이트 운영자 결정) 사용 모의를 로그인 없이 누구나 쓰게 할까요?",
+   "value": "public",
+   "display": "로그인 없이 공개, 진도는 브라우저에만",
+   "status": "임시",
+   "source": "교육팀 추천",
+   "used_in": [
+    "§3.4",
+    "§4.1"
+   ],
+   "choices": [
+    "public",
+    "members-only"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F23",
+   "id": "schedule_language",
+   "priority": 3,
+   "question": "공개 목표일과 영어 병기가 필요한가요?",
+   "value": "tbd-ko",
+   "display": "일정 미정, 한국어만",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": [
+    "§4.5"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F24",
+   "id": "otp_entry",
+   "priority": 3,
+   "question": "OTP는 비밀번호와 따로 묻나요, 비밀번호 뒤에 이어 붙여 넣나요? (공개 글에는 그 수준만 씀)",
+   "value": "separate",
+   "display": "센터 안내를 따름(따로 입력·이어 붙이기 중 형식 미확정, 글에는 '방법은 계정 안내문'으로만 씀)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). 답변서 핵20(2026-11-22): 형식을 확정하지 않음",
+   "used_in": [
+    "단원 2",
+    "FAQ 2",
+    "M1a 안내 문구"
+   ],
+   "choices": [
+    "separate",
+    "appended"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F25",
+   "id": "current_system",
+   "priority": 2,
+   "question": "사이트에 공개된 장비(주요 장비 페이지의 2호기)가 새로 계정을 받는 사람이 실제로 쓰는 장비인가요?",
+   "value": "yes",
+   "display": "예(사이트 공개 사양 = 교육 대상 장비)",
+   "status": "임시",
+   "source": "교육팀 임시 가정 — 사이트 page 143 표기",
+   "used_in": [
+    "단원 1",
+    "§0.2 인용",
+    "FAQ 10"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F26",
+   "id": "home_on_compute",
+   "priority": 3,
+   "question": "계산 노드(작업 안)에서 홈 폴더가 보이나요, 임시 공간만 보이나요?",
+   "value": "both",
+   "display": "홈·임시 공간 모두 보임",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값)",
+   "used_in": ["단원 5·6·7", "J1", "J2"],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F27",
+   "id": "tmp_dir",
+   "priority": 3,
+   "question": "계산 노드의 /tmp가 작아 임시 폴더를 임시 공간(/scratch) 쪽으로 지정해야 하나요?",
+   "value": "scratch-recommended",
+   "display": "큰 임시 파일은 작업별 임시 폴더를 따로 정해 쓰고, 결과·로그를 결과 폴더에 보존한 뒤 정리(실제 임시 경로·TMPDIR은 센터 안내)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). 답변서 핵17(2026-11-22): 특정 경로를 정답으로 고정하지 않음",
+   "used_in": ["0.4.0 본문 없음"],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F28",
+   "id": "compute_internet",
+   "priority": 3,
+   "question": "계산 노드(작업 안)에서 외부 인터넷에 접속할 수 있나요?",
+   "value": "no",
+   "display": "센터 안내를 따름(이 모의에서는 연결하지 않음)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(흔한 기본값). 답변서 핵13(2026-11-22): 인터넷 차단을 사실로 단정하지 않음",
+   "used_in": ["단원 9", "FAQ 8"],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F30",
+   "id": "auth_method",
+   "priority": 0,
+   "question": "접속 인증 방식은?",
+   "value": "password+otp",
+   "display": "비밀번호와 OTP를 모두 넣음(넣는 방법은 계정 안내문). 모의에서는 입력칸 없이 「연습 비밀번호 넣기」·「모의 코드 선택」 단추로 절차만 연습(실제 인증 아님)",
+   "status": "확정",
+   "source": "사용자 결정 2026-11-11 01:17·02:06 KST. D6(2026-11-22, 답변서 핵20): 모의 OTP 단계 추가(코드 입력칸 없음)",
+   "used_in": [
+    "단원 2",
+    "M1a",
+    "FAQ 2·3"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F31",
+   "id": "vpn",
+   "priority": 0,
+   "question": "VPN을 쓰나요?",
+   "value": "mention-only",
+   "display": "VPN을 먼저 연결한다는 사실만 안내",
+   "status": "확정",
+   "source": "사용자 결정 2026-11-11 01:17 KST",
+   "used_in": [
+    "단원 2",
+    "M1a"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F32",
+   "id": "node_allocation",
+   "priority": 0,
+   "question": "자원은 어떤 단위로 빌려주나요?",
+   "value": "requested-resources",
+   "display": "작업이 요청한 자원(CPU·메모리·시간)만큼 배정(노드 전체 독점을 가정하지 않음)",
+   "status": "임시",
+   "source": "D2(2026-11-22): 2026-11-11 사용자 결정(노드 단위, whole-node)을 철회. 답변서 핵06·핵11 「노드 독점을 가정하지 않음」. 교육용 가상값",
+   "used_in": [
+    "단원 1·6·7"
+   ],
+   "depends_on": [],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F33",
+   "id": "ssh_client_name",
+   "priority": 0,
+   "question": "공개 자료에 접속 프로그램 이름을 쓰나요?",
+   "value": "generic",
+   "display": "\"SSH 접속 프로그램\"으로만 씀",
+   "status": "확정",
+   "source": "사용자 결정 2026-11-11 02:06 KST",
+   "used_in": [
+    "전체 공개 자료"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F34",
+   "id": "site_specs",
+   "priority": 0,
+   "question": "노드 사양은?",
+   "value": "site-quote",
+   "display": "운영 사이트 공개 사양을 그대로 인용(주요 장비 page 143, 센터 소개 page 8)",
+   "status": "확정",
+   "source": "사용자 결정 2026-11-11 02:06 KST + 사이트 읽기",
+   "used_in": [
+    "단원 1",
+    "FAQ 10",
+    "§0.2"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:40+09:00"
+  },
+  {
+   "no": "F35",
+   "id": "example_login_host",
+   "priority": 0,
+   "question": "교재·모의에 쓰는 예시 접속 주소는?",
+   "value": "login.hpc.example",
+   "display": "login.hpc.example",
+   "status": "확정",
+   "source": "사용자 확인 2026-11-11 02:25 KST (RFC 2606·6761 예약 .example 도메인)",
+   "used_in": [
+    "§0.1 예시 값",
+    "단원 2",
+    "M1a 접속 창",
+    "그림"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-11T02:25+09:00"
+  },
+  {
+   "no": "F36",
+   "id": "container_image_path",
+   "priority": 2,
+   "question": "교육 예제(Python·R·C 분석)를 담은 컨테이너 이미지 경로는?",
+   "value": "/apps/containers/analysis.sif",
+   "display": "/apps/containers/analysis.sif",
+   "status": "임시",
+   "source": "교육팀 임시 가정(예시 경로). examples.values.sif와 같은 값을 쓴다(R3)",
+   "used_in": [
+    "단원 6",
+    "단원 8",
+    "I1~I4",
+    "J2",
+    "자유 실습"
+   ],
+   "depends_on": [
+    "container_cmd"
+   ],
+   "revision": 1,
+   "updated_at": "2026-11-15T20:10+09:00"
+  },
+  {
+   "no": "F37",
+   "id": "container_bind_default",
+   "priority": 2,
+   "question": "컨테이너 안에서 기본으로 보이는 폴더는? (홈·현재 폴더 외에 --bind가 필요한 곳)",
+   "value": "home+cwd",
+   "display": "이 연습에서는 홈과 현재 폴더가 자동 연결, /scratch는 --bind 필요(실제 자동 연결 범위는 설정에 따라 다름)",
+   "status": "임시",
+   "source": "교육팀 임시 가정(Apptainer 기본 동작). 답변서 교재 Q07(2026-11-22): 자동 연결을 무조건으로 쓰지 않음",
+   "used_in": [
+    "단원 6",
+    "J2"
+   ],
+   "choices": [
+    "home+cwd",
+    "none"
+   ],
+   "depends_on": [
+    "container_cmd"
+   ],
+   "revision": 2,
+   "updated_at": "2026-11-22T01:20+09:00"
+  },
+  {
+   "no": "F38",
+   "id": "r_packages",
+   "priority": 3,
+   "question": "분석 이미지의 R에 dplyr·ggplot2 패키지가 들어 있나요? (software-list.md에는 R 패키지 목록이 없음)",
+   "value": [
+    "dplyr",
+    "ggplot2"
+   ],
+   "display": "dplyr, ggplot2",
+   "status": "임시",
+   "source": "교육팀 임시 가정 — 확인 필요",
+   "used_in": [
+    "단원 8",
+    "R × dplyr",
+    "R × ggplot2"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-15T20:10+09:00"
+  },
+  {
+   "no": "F39",
+   "id": "c_openblas",
+   "priority": 3,
+   "question": "이미지 안에서 GCC로 OpenBLAS(-lopenblas, cblas.h)를 링크해 쓸 수 있나요?",
+   "value": "yes",
+   "display": "GCC + OpenBLAS 사용 가능",
+   "status": "임시",
+   "source": "교육팀 임시 가정(software-list.md: OpenBLAS 분석·통계) — 확인 필요",
+   "used_in": [
+    "단원 8",
+    "C × OpenBLAS"
+   ],
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-15T20:10+09:00"
+  },
+  {
+   "no": "F40",
+   "id": "sandbox_persistence",
+   "priority": 2,
+   "question": "자유 실습에서 만든 파일·명령 기록을 어디에 두나요?",
+   "value": "memory-only",
+   "display": "이 탭의 메모리에만 둠(새로고침하면 사라짐)",
+   "status": "확정",
+   "source": "사용자 결정(2026-11-15): 메모리에만. localStorage·sessionStorage에 쓰지 않음",
+   "used_in": [
+    "자유 실습",
+    "render.php 안내 문구"
+   ],
+   "choices": [
+    "memory-only"
+   ],
+   "depends_on": [],
+   "revision": 1,
+   "updated_at": "2026-11-15T20:10+09:00"
+  }
+ ],
+ "site_specs": {
+  "source": {
+   "page_id": 143,
+   "title": "주요 장비",
+   "url": "https://su-pa-fa-mu.com/%ec%a3%bc%ec%9a%94-%ec%9e%a5%eb%b9%84/",
+   "modified": "2026-11-01 10:34:32",
+   "also": {
+    "page_id": 8,
+    "title": "센터 소개",
+    "url": "https://su-pa-fa-mu.com/center/"
+   },
+   "read_at": "2026-11-11 KST"
+  },
+  "rows": [
+   [
+    "시스템 모델",
+    "Cray XC40"
+   ],
+   [
+    "계산 노드",
+    "2,904개"
+   ],
+   [
+    "프로세서",
+    "Intel Haswell 2.6GHz"
+   ],
+   [
+    "CPU 코어",
+    "69,696코어"
+   ],
+   [
+    "메모리",
+    "노드당 128GB"
+   ],
+   [
+    "GPU",
+    "미탑재(CPU 기반 시스템)"
+   ]
+  ],
+  "headline": [
+   [
+    "연산 성능",
+    "2.9 PFLOPS",
+    "초당 약 2,900조 회 연산"
+   ],
+   [
+    "센터 저장 인프라",
+    "5.8 PB",
+    "약 5,800 TB 규모"
+   ]
+  ],
+  "processor_detail_page8": "노드당 Intel Haswell 2.6GHz · 12코어 × 2개",
+  "note": "표시된 성능과 저장 용량은 시스템 전체 규모입니다. 개인 또는 과제에 배정되는 자원은 이용 승인 내용을 확인해 주세요."
+ },
+ "examples": {
+  "status": "확정",
+  "source": "v3 가림 기준(예시 값). login_host는 사용자 확인으로 확정(2026-11-11 02:25 KST, 대장 F35)",
+  "values": {
+   "login_host": "login.hpc.example",
+   "analysis_host": "analysis.hpc.example",
+   "user": "user01",
+   "port": "22",
+   "home": "/home/user01",
+   "scratch": "/scratch/user01",
+   "queues": [
+    "normal",
+    "long"
+   ],
+   "queue_limits_example": {
+    "normal": "최대 24시간 [예시]",
+    "long": "최대 7일 [예시]"
+   },
+   "sif": "/apps/containers/analysis.sif",
+   "nodes": "node001~",
+   "fingerprint": "ED25519 SHA256:EXAMPLEonlyNotARealHostKeyForTrainingUse000"
+  },
+  "show_example_label": true
+ },
+ "versions": {
+  "status": "확정(예시 버전)",
+  "checked": "2026-11-11 KST",
+  "see": "계획.md §1.6",
+  "values": {
+   "apptainer": "1.5.x",
+   "ubuntu": "26.04 LTS",
+   "glibc": "2.43",
+   "openssl": "3.5.x LTS",
+   "gcc": "15.2",
+   "go": "1.27.x",
+   "java": "17 LTS",
+   "python": "3.14.x",
+   "r": "4.5.x",
+   "cmake": "4.2.x",
+   "bazel": "8.x LTS",
+   "make": "4.4.1",
+   "autoconf": "2.72",
+   "automake": "1.18.1",
+   "libtool": "2.5.4",
+   "binutils": "2.46",
+   "bison": "3.8.2",
+   "gatk": "4.6.2.0",
+   "picard": "3.4.0",
+   "bwa": "0.7.19",
+   "htslib": "1.22.4",
+   "samtools": "1.22.4",
+   "bcftools": "1.22.3",
+   "vcftools": "0.1.17",
+   "plink": "1.9.0",
+   "plink2": "2.0 (beta, 참고)",
+   "sra_toolkit": "3.4.1",
+   "trimmomatic": "0.39",
+   "blast": "2.17.0",
+   "bamtools": "2.5.3",
+   "numpy": "2.4.x",
+   "pandas": "3.0.x",
+   "scipy": "1.17.x",
+   "scikit_learn": "1.8.x",
+   "matplotlib": "3.10.x",
+   "seaborn": "0.13.2",
+   "openblas": "0.3.33"
+  },
+  "show_example_label": true
+ }
+}

@@ -1,0 +1,478 @@
+<div class="hpc-edu" data-edu-page="ch1">
+<div class="hpc-edu-progress" aria-hidden="true"><div id="reading-progress" class="hpc-edu-progress__bar" style="width: 0%"></div></div>
+<div role="status" class="hpc-edu-sr" data-edu-live></div>
+<!--hpc-edu-side-->
+<div class="hpc-edu-side">
+<nav aria-label="챕터 목차" class="hpc-edu-side__toc"><p class="hpc-edu-side__title">1장 세부 목차</p><ul>
+<li><a href="#sec-1-1" data-section="sec-1-1" class="toc-link toc-ch1">1.1 슈퍼컴퓨터 개요</a></li>
+<li><a href="#sec-1-2" data-section="sec-1-2" class="toc-link toc-ch1">1.2 하드웨어 아키텍처</a></li>
+<li><a href="#sec-1-3" data-section="sec-1-3" class="toc-link toc-ch1">1.3 노드 구성과 작업 흐름</a></li>
+<li><a href="#sec-1-4" data-section="sec-1-4" class="toc-link toc-ch1">1.4 병렬 컴퓨팅 기초</a></li>
+<li><a href="#sec-1-5" data-section="sec-1-5" class="toc-link toc-ch1">1.5 슈퍼컴퓨터 이용 수칙</a></li>
+</ul></nav>
+<div class="hpc-edu-side__box"><p class="hpc-edu-side__title">학습 목표</p><ul class="hpc-edu-side__goals"><li>노드·소켓·코어·메모리·스토리지 계층 이해</li><li>로그인 노드와 계산 노드의 역할 구분</li><li>OpenMP·MPI·하이브리드 배치 원리 파악</li><li>공용 자원 에티켓과 I/O 관리 숙지</li></ul></div>
+</div>
+<!--/hpc-edu-side-->
+<div id="view-ch1" class="chapter-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+    <div>
+      <div class="space-y-16">
+        <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <p class="text-xs font-mono font-semibold text-teal-700 mb-2">CHAPTER 1 · OVERVIEW</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            슈퍼컴퓨터는 왜 일반 PC와 다르게 쓰고 관리해야 할까요?
+          </h2>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            슈퍼컴퓨터는 수백~수만 대의 고성능 서버(노드)를 초고속 네트워크와 병렬 스토리지로 묶어 하나의 거대한 계산 자원으로 동작시키는 시스템입니다. 이 장에서는 뒤이어 배울 <strong>2장(리눅스 CLI)</strong>과 <strong>3장(PBS 및 ALPS)</strong>을 자연스럽게 이해할 수 있도록 슈퍼컴퓨터의 하드웨어 구조, 작업 수행 흐름, 병렬 컴퓨팅 원리를 순서대로 살펴봅니다.
+          </p>
+        </section>
+        <section id="sec-1-1" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1.1 슈퍼컴퓨터 개요</h2>
+            <span class="text-xs font-mono text-slate-500">약 15분</span>
+          </div>
+
+          <div class="space-y-4 text-slate-700 leading-relaxed">
+            <p>
+              일반 PC나 워크스테이션은 한 사람이 단일 컴퓨터의 CPU와 메모리를 직접 점유해 사용합니다. 반면 <strong>슈퍼컴퓨터(초고성능 컴퓨팅, HPC)</strong>는 단일 프로세서의 속도 한계를 넘기 위해 수천~수백만 개의 CPU 코어와 가속기(GPU)를 동시에 동원해 거대한 수치 계산을 빠르게 처리하는 공용 시스템입니다.
+            </p>
+            <p>
+              슈퍼컴퓨터의 연산 성능은 초당 부동소수점 연산 횟수를 뜻하는 <strong>FLOPS(Floating Point Operations Per Second)</strong>로 나타내며, 전 세계 주요 시스템의 순위는 매년 두 차례 LINPACK 벤치마크 기준의 <strong>TOP500</strong>으로 집계됩니다. 이러한 연산력은 수치 기상·기후 예측, 유체역학(CFD) 시뮬레이션, 신약 분자동역학, 대규모 AI 모델 학습처럼 일반 컴퓨터로는 수년이 걸릴 문제를 수시간 안에 푸는 데 활용됩니다.
+            </p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">연산 규모(FLOPS) 체감 비교</h3>
+                <p class="text-xs text-slate-500 mt-0.5">시스템 등급을 선택해 연산량 규모 차이를 비교해 보세요.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5" role="group" aria-label="연산 규모 선택">
+                <button type="button" aria-pressed="true" data-flops="pc" class="flops-btn viz-tab active px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 transition-colors">일반 PC</button>
+                <button type="button" aria-pressed="false" data-flops="ws" class="flops-btn viz-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">워크스테이션</button>
+                <button type="button" aria-pressed="false" data-flops="peta" class="flops-btn viz-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">페타스케일</button>
+                <button type="button" aria-pressed="false" data-flops="exa" class="flops-btn viz-tab px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">엑사스케일</button>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-5 items-center pt-2">
+              <div class="md:col-span-5 space-y-1.5">
+                <p id="flops-unit" class="text-2xl sm:text-3xl font-extrabold font-mono text-teal-700">~100 GFLOPS</p>
+                <p id="flops-power" class="text-xs font-mono text-slate-500">10¹¹ 회 / 초 (1천억 번)</p>
+                <p id="flops-desc" class="text-sm text-slate-600 leading-relaxed pt-1">일반 데스크톱·노트북 수준으로 문서 작업, 소규모 데이터 분석, 코드 문법 테스트에 적합합니다.</p>
+              </div>
+              <div class="md:col-span-7 space-y-2.5">
+                <div class="flex justify-between text-xs font-mono text-slate-500">
+                  <span>상대 규모 (로그 스케일)</span>
+                  <span id="flops-ratio" class="font-semibold text-teal-700">기준 (1×)</span>
+                </div>
+                <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                  <div id="flops-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 16%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                  <span>Giga (10⁹)</span>
+                  <span>Tera (10¹²)</span>
+                  <span>Peta (10¹⁵)</span>
+                  <span>Exa (10¹⁸)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="sec-1-2" class="scroll-mt-24 space-y-8">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1.2 슈퍼컴퓨터 하드웨어 아키텍처</h2>
+            <span class="text-xs font-mono text-slate-500">약 25분</span>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">1) 클러스터 계층 구조: 클러스터 → 노드 → 소켓 → 코어</h3>
+            <p class="text-slate-700 leading-relaxed">
+              슈퍼컴퓨터에 계산 자원을 요청할 때(3장 PBS·ALPS) 가장 먼저 지정하는 값이 노드 수와 코어 수입니다. 전체 시스템은 큰 단위에서 작은 단위로 아래와 같은 4단계 계층을 이룹니다.
+            </p>
+            <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <svg viewBox="0 0 680 210" class="w-full h-auto" role="img" aria-label="클러스터, 노드, 소켓, 코어의 4단계 계층 구조">
+                <rect x="10" y="24" width="142" height="156" rx="10" fill="#EEF4FB" stroke="#003675" stroke-width="2"/>
+                <text x="81" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#003675">Cluster</text>
+                <rect x="26" y="62" width="110" height="24" rx="4" fill="#003675"/>
+                <text x="81" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">Node 1</text>
+                <rect x="26" y="92" width="110" height="24" rx="4" fill="#DBE7F5" stroke="#003675"/>
+                <text x="81" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#002A5C">Node 2</text>
+                <rect x="26" y="122" width="110" height="24" rx="4" fill="#DBE7F5" stroke="#003675"/>
+                <text x="81" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#002A5C">Node N</text>
+                <text x="81" y="166" text-anchor="middle" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#475569">Interconnect</text>
+                <line x1="152" y1="102" x2="178" y2="102" stroke="#64748B" stroke-width="2"/>
+                <polygon points="182,102 174,97 174,107" fill="#64748B"/>
+                <rect x="184" y="24" width="146" height="156" rx="10" fill="#FFFFFF" stroke="#003675" stroke-width="2"/>
+                <text x="257" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">1 Node</text>
+                <rect x="198" y="60" width="56" height="54" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+                <text x="226" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Socket 0</text>
+                <rect x="260" y="60" width="56" height="54" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+                <text x="288" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Socket 1</text>
+                <rect x="198" y="124" width="118" height="22" rx="4" fill="#003675"/>
+                <text x="257" y="139" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">RAM (256 GB)</text>
+                <rect x="198" y="152" width="118" height="18" rx="4" fill="#E2E8F0"/>
+                <text x="257" y="165" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">GPU (Optional)</text>
+                <line x1="330" y1="102" x2="356" y2="102" stroke="#64748B" stroke-width="2"/>
+                <polygon points="360,102 352,97 352,107" fill="#64748B"/>
+                <rect x="362" y="24" width="142" height="156" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+                <text x="433" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">1 Socket</text>
+                <g fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1">
+                  <rect x="378" y="60" width="24" height="22" rx="3"/><rect x="406" y="60" width="24" height="22" rx="3"/><rect x="434" y="60" width="24" height="22" rx="3"/><rect x="462" y="60" width="24" height="22" rx="3"/>
+                  <rect x="378" y="88" width="24" height="22" rx="3"/><rect x="406" y="88" width="24" height="22" rx="3"/><rect x="434" y="88" width="24" height="22" rx="3"/><rect x="462" y="88" width="24" height="22" rx="3"/>
+                </g>
+                <rect x="378" y="60" width="24" height="22" rx="3" fill="#1D4ED8"/>
+                <text x="433" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#1E3A8A">32 Cores</text>
+                <rect x="378" y="142" width="108" height="24" rx="4" fill="#1D4ED8"/>
+                <text x="432" y="158" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Shared L3 Cache</text>
+                <line x1="504" y1="102" x2="530" y2="102" stroke="#64748B" stroke-width="2"/>
+                <polygon points="534,102 526,97 526,107" fill="#64748B"/>
+                <rect x="536" y="24" width="134" height="156" rx="10" fill="#FFFFFF" stroke="#003675" stroke-width="2"/>
+                <text x="603" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#003675">1 Core</text>
+                <rect x="552" y="62" width="102" height="30" rx="5" fill="#DBE7F5" stroke="#003675"/>
+                <text x="603" y="81" text-anchor="middle" font-size="11" font-weight="700" fill="#002A5C">Thread 0</text>
+                <rect x="552" y="98" width="102" height="26" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="4 3"/>
+                <text x="603" y="115" text-anchor="middle" font-size="10.5" fill="#64748B">Thread 1 (SMT)</text>
+                <rect x="552" y="134" width="102" height="32" rx="5" fill="#1E293B"/>
+                <text x="603" y="154" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9CC4F2">ALU / L1·L2</text>
+              </svg>
+              <figcaption class="text-xs text-slate-500 mt-3 text-center">그림 1-1. 슈퍼컴퓨터의 4단계 하드웨어 계층 구조 (기준 예시: 노드당 2소켓 × 32코어 = 64코어)</figcaption>
+            </figure>
+            <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed bg-white p-5 rounded-xl border border-slate-200">
+              <li><strong class="text-slate-900">클러스터(Cluster):</strong> 수백~수천 대의 계산 노드가 고속 네트워크와 병렬 스토리지로 묶인 전체 시스템입니다. PBS에서는 이 전체 자원을 큐(Queue) 단위로 나누어 사용자에게 분배합니다.</li>
+              <li><strong class="text-slate-900">노드(Node):</strong> 독립된 운영체제, 메모리(RAM), CPU 소켓, 필요 시 GPU를 갖춘 1대의 물리 서버입니다. PBS 스크립트에서 <code class="font-mono text-teal-700">-l select=N</code>으로 요청하는 기본 단위입니다.</li>
+              <li><strong class="text-slate-900">소켓(Socket)과 NUMA:</strong> 노드 메인보드에 장착되는 물리 CPU 칩 1개입니다. 각 소켓은 자신에게 직접 연결된 로컬 메모리에 접근할 때 가장 빠르며, 다른 소켓의 메모리를 읽으면 지연(NUMA 페널티)이 발생합니다.</li>
+              <li><strong class="text-slate-900">코어(Core)와 스레드(Thread):</strong> 실제 연산을 수행하는 최소 단위입니다. 하이퍼스레딩(SMT)으로 코어당 2개 스레드를 띄울 수 있지만, 과학 수치 계산은 물리 코어 1개당 1스레드로 배치하는 것이 안정적인 경우가 많습니다.</li>
+            </ul>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">2) 메모리 아키텍처와 고속 인터커넥트</h3>
+            <p class="text-slate-700 leading-relaxed">
+              여러 코어가 데이터를 어떻게 공유하느냐에 따라 <strong>공유 메모리</strong>와 <strong>분산 메모리</strong> 구조로 나뉘며, 현대 슈퍼컴퓨터는 두 방식을 결합한 <strong>하이브리드 구조</strong>를 표준으로 채택합니다.
+            </p>
+            <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <svg viewBox="0 0 680 215" class="w-full h-auto" role="img" aria-label="공유 메모리와 분산 메모리 아키텍처 비교">
+                <text x="155" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#003675">공유 메모리 (단일 노드)</text>
+                <rect x="20" y="34" width="270" height="164" rx="10" fill="#EEF4FB" stroke="#003675" stroke-width="2"/>
+                <rect x="42" y="54" width="48" height="36" rx="5" fill="#FFFFFF" stroke="#003675" stroke-width="1.5"/>
+                <text x="66" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#002A5C">C0</text>
+                <rect x="102" y="54" width="48" height="36" rx="5" fill="#FFFFFF" stroke="#003675" stroke-width="1.5"/>
+                <text x="126" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#002A5C">C1</text>
+                <rect x="162" y="54" width="48" height="36" rx="5" fill="#FFFFFF" stroke="#003675" stroke-width="1.5"/>
+                <text x="186" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#002A5C">C2</text>
+                <rect x="222" y="54" width="48" height="36" rx="5" fill="#FFFFFF" stroke="#003675" stroke-width="1.5"/>
+                <text x="246" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#002A5C">C3</text>
+
+                <line x1="66" y1="90" x2="66" y2="128" stroke="#003675" stroke-width="2"/>
+                <line x1="126" y1="90" x2="126" y2="128" stroke="#003675" stroke-width="2"/>
+                <line x1="186" y1="90" x2="186" y2="128" stroke="#003675" stroke-width="2"/>
+                <line x1="246" y1="90" x2="246" y2="128" stroke="#003675" stroke-width="2"/>
+
+                <rect x="42" y="130" width="228" height="48" rx="6" fill="#003675"/>
+                <text x="156" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">Shared RAM</text>
+                <line x1="316" y1="30" x2="316" y2="198" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <text x="502" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">분산 메모리 (다중 노드)</text>
+                <rect x="342" y="34" width="100" height="108" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+                <text x="392" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Node 1</text>
+                <rect x="358" y="64" width="68" height="28" rx="4" fill="#FFFFFF" stroke="#1D4ED8"/>
+                <text x="392" y="82" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">Cores</text>
+                <rect x="358" y="100" width="68" height="28" rx="4" fill="#1D4ED8"/>
+                <text x="392" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">RAM 1</text>
+
+                <rect x="454" y="34" width="100" height="108" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+                <text x="504" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Node 2</text>
+                <rect x="470" y="64" width="68" height="28" rx="4" fill="#FFFFFF" stroke="#1D4ED8"/>
+                <text x="504" y="82" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">Cores</text>
+                <rect x="470" y="100" width="68" height="28" rx="4" fill="#1D4ED8"/>
+                <text x="504" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">RAM 2</text>
+
+                <rect x="566" y="34" width="100" height="108" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+                <text x="616" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">Node 3</text>
+                <rect x="582" y="64" width="68" height="28" rx="4" fill="#FFFFFF" stroke="#1D4ED8"/>
+                <text x="616" y="82" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">Cores</text>
+                <rect x="582" y="100" width="68" height="28" rx="4" fill="#1D4ED8"/>
+                <text x="616" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">RAM 3</text>
+
+                <line x1="392" y1="142" x2="392" y2="164" stroke="#1D4ED8" stroke-width="2"/>
+                <line x1="504" y1="142" x2="504" y2="164" stroke="#1D4ED8" stroke-width="2"/>
+                <line x1="616" y1="142" x2="616" y2="164" stroke="#1D4ED8" stroke-width="2"/>
+
+                <rect x="342" y="164" width="324" height="34" rx="6" fill="#1E293B"/>
+                <text x="504" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#9CC4F2">High-Speed Interconnect</text>
+              </svg>
+              <figcaption class="text-xs text-slate-500 mt-3 text-center">그림 1-2. 단일 노드 내 공유 메모리(좌)와 다중 노드 간 분산 메모리(우) 구조</figcaption>
+            </figure>
+
+            <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+              <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900">공유 메모리 (Shared Memory)</p>
+                <p>한 노드 안의 모든 코어가 동일한 RAM 공간을 직접 읽고 씁니다. 통신 지연 없이 빠르게 변수를 공유할 수 있지만, 단일 노드의 코어와 메모리 용량을 넘길 수 없습니다(OpenMP 기반).</p>
+              </div>
+              <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-slate-900">분산 메모리 (Distributed Memory)</p>
+                <p>각 노드가 독립된 메모리를 가지며, 다른 노드의 데이터가 필요할 때 InfiniBand·Slingshot 같은 <strong>고속 인터커넥트</strong>로 메시지를 주고받습니다. 노드를 수천 대까지 확장할 수 있습니다(MPI 기반).</p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">3) 스토리지 계층: 홈 디렉터리 vs. 병렬 스크래치 공간</h3>
+            <p class="text-slate-700 leading-relaxed">
+              슈퍼컴퓨터의 저장 공간은 용도에 따라 분리되어 있습니다. <strong>홈 디렉터리(<code class="font-mono text-teal-700">/home</code>)</strong>는 용량이 작지만 안정적으로 보관되므로 소스코드와 PBS 스크립트 관리에 적합합니다. 반면 실제 대용량 입출력(I/O)은 여러 스토리지 서버에 데이터를 분산 저장하는 <strong>병렬 파일시스템(Lustre 등, <code class="font-mono text-teal-700">/scratch</code>)</strong>에서 수행해야 병목 없이 빠른 읽기·쓰기가 가능합니다. 단, 스크래치 공간은 일정 기간 미사용 시 자동 정리되는 정책이 있으므로 중요 결과는 작업 후 별도로 백업해야 합니다.
+            </p>
+          </div>
+        </section>
+        <section id="sec-1-3" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1.3 시스템 구성과 작업 수행 흐름</h2>
+            <span class="text-xs font-mono text-slate-500">약 15분</span>
+          </div>
+
+          <p class="text-slate-700 leading-relaxed">
+            슈퍼컴퓨터 내부의 노드들은 모두 같은 일을 하지 않습니다. 사용자가 처음 접속하는 <strong>로그인 노드</strong>, 작업을 분배하는 <strong>PBS·MOM 노드</strong>, 실제 수치 연산을 담당하는 <strong>계산 노드</strong>로 역할이 철저히 분리되어 있습니다.
+          </p>
+          <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <svg viewBox="0 0 680 180" class="w-full h-auto" role="img" aria-label="사용자 PC에서 로그인 노드, PBS·MOM 노드를 거쳐 계산 노드로 이어지는 작업 수행 흐름">
+              <rect x="14" y="48" width="110" height="80" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+              <text x="69" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">사용자 PC</text>
+              <text x="69" y="104" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#475569">Terminal</text>
+              <line x1="124" y1="88" x2="164" y2="88" stroke="#003675" stroke-width="2.5"/>
+              <polygon points="168,88 160,83 160,93" fill="#003675"/>
+              <text x="146" y="76" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-weight="600" fill="#003675">1. SSH</text>
+              <rect x="170" y="38" width="136" height="100" rx="10" fill="#EEF4FB" stroke="#003675" stroke-width="2"/>
+              <text x="238" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#003675">로그인 노드</text>
+              <text x="238" y="96" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#475569">Login Node</text>
+              <text x="238" y="118" text-anchor="middle" font-size="11" fill="#002A5C">2장 리눅스 CLI</text>
+              <line x1="306" y1="88" x2="348" y2="88" stroke="#1D4ED8" stroke-width="2.5"/>
+              <polygon points="352,88 344,83 344,93" fill="#1D4ED8"/>
+              <text x="329" y="76" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-weight="600" fill="#1D4ED8">2. qsub</text>
+              <rect x="354" y="38" width="132" height="100" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+              <text x="420" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#1E40AF">PBS · MOM</text>
+              <text x="420" y="96" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" fill="#475569">Scheduler</text>
+              <text x="420" y="118" text-anchor="middle" font-size="11" fill="#1E3A8A">3장 자원 할당</text>
+              <line x1="486" y1="88" x2="528" y2="88" stroke="#003675" stroke-width="2.5"/>
+              <polygon points="532,88 524,83 524,93" fill="#003675"/>
+              <text x="509" y="76" text-anchor="middle" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-weight="600" fill="#003675">3. aprun</text>
+              <rect x="534" y="20" width="132" height="136" rx="10" fill="#FFFFFF" stroke="#003675" stroke-width="2"/>
+              <text x="600" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">계산 노드군</text>
+              <rect x="548" y="56" width="104" height="24" rx="4" fill="#003675"/>
+              <text x="600" y="72" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Compute #1</text>
+              <rect x="548" y="86" width="104" height="24" rx="4" fill="#003675"/>
+              <text x="600" y="102" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Compute #2</text>
+              <rect x="548" y="116" width="104" height="24" rx="4" fill="#003675"/>
+              <text x="600" y="132" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">Compute #N</text>
+            </svg>
+            <figcaption class="text-xs text-slate-500 mt-3 text-center">그림 1-3. SSH 접속부터 PBS 자원 할당 및 ALPS(aprun) 계산 노드 실행까지의 전체 흐름</figcaption>
+          </figure>
+
+          <ol class="space-y-3 text-sm text-slate-700 leading-relaxed bg-white p-5 rounded-xl border border-slate-200 list-decimal list-inside">
+            <li><strong class="text-slate-900">로그인 노드 접속 및 준비 (2장 리눅스 CLI):</strong> SSH로 로그인 노드에 접속해 파일 전송, 환경 모듈 로드(<code class="font-mono text-teal-700">module load</code>), 코드 컴파일, PBS 스크립트 작성을 수행합니다.</li>
+            <li><strong class="text-slate-900">작업 제출과 스케줄링 (3장 PBS):</strong> <code class="font-mono text-teal-700">qsub</code>으로 스크립트를 제출하면 PBS가 요청한 노드·코어·시간을 확인해 큐(Queue)에서 대기시킨 뒤 빈 계산 노드를 할당합니다.</li>
+            <li><strong class="text-slate-900">계산 노드 배치 및 연산 (3장 ALPS):</strong> 자원이 할당되면 MOM 노드가 스크립트를 시작하고, ALPS(<code class="font-mono text-teal-700">aprun</code>)가 실제 계산 노드에 프로세스와 스레드를 배치해 고속 연산을 실행합니다.</li>
+          </ol>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-rose-50 border border-rose-200 text-sm text-rose-950 leading-relaxed">
+            <p class="font-bold text-rose-800 mb-1">왜 로그인 노드에서 직접 연산을 실행하면 안 되나요?</p>
+            <p>로그인 노드는 소수의 서버에 수십~수백 명의 사용자가 동시에 접속해 쓰는 공용 출입구입니다. 여기서 무거운 시뮬레이션을 직접 실행하면 CPU와 메모리가 포화되어 <strong>다른 모든 사용자의 터미널 응답이 멈추게 되며</strong>, 시스템 정책에 따라 관리자가 사전 통보 없이 프로세스를 강제 종료할 수 있습니다.</p>
+          </div>
+        </section>
+        <section id="sec-1-4" class="scroll-mt-24 space-y-8">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1.4 병렬 컴퓨팅 기초 개념</h2>
+            <span class="text-xs font-mono text-slate-500">약 25분</span>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">1) 대표적인 병렬 프로그래밍 모델 비교</h3>
+            <p class="text-slate-700 leading-relaxed">
+              직렬(Serial) 처리가 1개 코어로 작업을 순차 수행하는 반면, 병렬(Parallel) 처리는 작업을 나누어 여러 코어가 동시에 계산합니다. 아래 그림은 <strong>2개 노드(노드당 8코어)</strong> 환경에서 4가지 실행 모델이 코어를 어떻게 점유하는지 비교한 것입니다.
+            </p>
+            <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <svg viewBox="0 0 680 310" class="w-full h-auto" role="img" aria-label="직렬, OpenMP, 순수 MPI, 하이브리드 병렬 모델의 코어 배치 비교">
+                <rect x="10" y="10" width="322" height="138" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="26" y="34" font-size="13" font-weight="700" fill="#0F172A">A. 직렬 (Serial)</text>
+                <rect x="26" y="46" width="136" height="86" rx="6" fill="#FFFFFF" stroke="#94A3B8"/>
+                <text x="94" y="63" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Node 1</text>
+                <rect x="36" y="72" width="24" height="22" rx="3" fill="#003675"/><text x="48" y="87" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF">P0</text>
+                <rect x="66" y="72" width="24" height="22" rx="3" fill="#E2E8F0"/><rect x="96" y="72" width="24" height="22" rx="3" fill="#E2E8F0"/><rect x="126" y="72" width="24" height="22" rx="3" fill="#E2E8F0"/>
+                <rect x="36" y="100" width="24" height="22" rx="3" fill="#E2E8F0"/><rect x="66" y="100" width="24" height="22" rx="3" fill="#E2E8F0"/><rect x="96" y="100" width="24" height="22" rx="3" fill="#E2E8F0"/><rect x="126" y="100" width="24" height="22" rx="3" fill="#E2E8F0"/>
+                <rect x="180" y="46" width="136" height="86" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                <text x="248" y="63" text-anchor="middle" font-size="10.5" fill="#94A3B8">Node 2 (미사용)</text>
+                <rect x="190" y="72" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="220" y="72" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="250" y="72" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="280" y="72" width="24" height="22" rx="3" fill="#F1F5F9"/>
+                <rect x="190" y="100" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="220" y="100" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="250" y="100" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="280" y="100" width="24" height="22" rx="3" fill="#F1F5F9"/>
+                <rect x="348" y="10" width="322" height="138" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="364" y="34" font-size="13" font-weight="700" fill="#003675">B. OpenMP (노드 내 멀티스레드)</text>
+                <rect x="364" y="46" width="136" height="86" rx="6" fill="#FFFFFF" stroke="#003675" stroke-width="1.5"/>
+                <text x="432" y="63" text-anchor="middle" font-size="10.5" font-weight="600" fill="#003675">Node 1 (1 Process)</text>
+                <g fill="#246BEB">
+                  <rect x="374" y="72" width="24" height="22" rx="3"/><rect x="404" y="72" width="24" height="22" rx="3"/><rect x="434" y="72" width="24" height="22" rx="3"/><rect x="464" y="72" width="24" height="22" rx="3"/>
+                  <rect x="374" y="100" width="24" height="22" rx="3"/><rect x="404" y="100" width="24" height="22" rx="3"/><rect x="434" y="100" width="24" height="22" rx="3"/><rect x="464" y="100" width="24" height="22" rx="3"/>
+                </g>
+                <g fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">
+                  <text x="386" y="87">T0</text><text x="416" y="87">T1</text><text x="446" y="87">T2</text><text x="476" y="87">T3</text>
+                  <text x="386" y="115">T4</text><text x="416" y="115">T5</text><text x="446" y="115">T6</text><text x="476" y="115">T7</text>
+                </g>
+                <rect x="518" y="46" width="136" height="86" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+                <text x="586" y="63" text-anchor="middle" font-size="10.5" fill="#94A3B8">Node 2 (미사용)</text>
+                <rect x="528" y="72" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="558" y="72" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="588" y="72" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="618" y="72" width="24" height="22" rx="3" fill="#F1F5F9"/>
+                <rect x="528" y="100" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="558" y="100" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="588" y="100" width="24" height="22" rx="3" fill="#F1F5F9"/><rect x="618" y="100" width="24" height="22" rx="3" fill="#F1F5F9"/>
+                <rect x="10" y="162" width="322" height="138" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="26" y="186" font-size="13" font-weight="700" fill="#1E40AF">C. 순수 MPI (다중 노드 분산)</text>
+                <rect x="26" y="198" width="136" height="86" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+                <text x="94" y="215" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E40AF">Node 1</text>
+                <g fill="#1D4ED8">
+                  <rect x="36" y="224" width="24" height="22" rx="3"/><rect x="66" y="224" width="24" height="22" rx="3"/><rect x="96" y="224" width="24" height="22" rx="3"/><rect x="126" y="224" width="24" height="22" rx="3"/>
+                  <rect x="36" y="252" width="24" height="22" rx="3"/><rect x="66" y="252" width="24" height="22" rx="3"/><rect x="96" y="252" width="24" height="22" rx="3"/><rect x="126" y="252" width="24" height="22" rx="3"/>
+                </g>
+                <g fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">
+                  <text x="48" y="239">R0</text><text x="78" y="239">R1</text><text x="108" y="239">R2</text><text x="138" y="239">R3</text>
+                  <text x="48" y="267">R4</text><text x="78" y="267">R5</text><text x="108" y="267">R6</text><text x="138" y="267">R7</text>
+                </g>
+                <line x1="162" y1="242" x2="180" y2="242" stroke="#1D4ED8" stroke-width="2.5"/>
+                <rect x="180" y="198" width="136" height="86" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+                <text x="248" y="215" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E40AF">Node 2</text>
+                <g fill="#1D4ED8">
+                  <rect x="190" y="224" width="24" height="22" rx="3"/><rect x="220" y="224" width="24" height="22" rx="3"/><rect x="250" y="224" width="24" height="22" rx="3"/><rect x="280" y="224" width="24" height="22" rx="3"/>
+                  <rect x="190" y="252" width="24" height="22" rx="3"/><rect x="220" y="252" width="24" height="22" rx="3"/><rect x="250" y="252" width="24" height="22" rx="3"/><rect x="280" y="252" width="24" height="22" rx="3"/>
+                </g>
+                <g fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">
+                  <text x="202" y="239">R8</text><text x="232" y="239">R9</text><text x="262" y="239">R10</text><text x="292" y="239">R11</text>
+                  <text x="202" y="267">R12</text><text x="232" y="267">R13</text><text x="262" y="267">R14</text><text x="292" y="267">R15</text>
+                </g>
+                <rect x="348" y="162" width="322" height="138" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="364" y="186" font-size="13" font-weight="700" fill="#0F172A">D. 하이브리드 (MPI + OpenMP)</text>
+                <rect x="364" y="198" width="136" height="86" rx="6" fill="#FFFFFF" stroke="#003675" stroke-width="1.5"/>
+                <text x="432" y="215" text-anchor="middle" font-size="10.5" font-weight="600" fill="#003675">Node 1 (R0 · R1)</text>
+                <g fill="#003675">
+                  <rect x="374" y="224" width="24" height="22" rx="3"/><rect x="404" y="224" width="24" height="22" rx="3"/><rect x="434" y="224" width="24" height="22" rx="3"/><rect x="464" y="224" width="24" height="22" rx="3"/>
+                </g>
+                <g fill="#1D4ED8">
+                  <rect x="374" y="252" width="24" height="22" rx="3"/><rect x="404" y="252" width="24" height="22" rx="3"/><rect x="434" y="252" width="24" height="22" rx="3"/><rect x="464" y="252" width="24" height="22" rx="3"/>
+                </g>
+                <g fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">
+                  <text x="386" y="239">T0</text><text x="416" y="239">T1</text><text x="446" y="239">T2</text><text x="476" y="239">T3</text>
+                  <text x="386" y="267">T0</text><text x="416" y="267">T1</text><text x="446" y="267">T2</text><text x="476" y="267">T3</text>
+                </g>
+                <line x1="500" y1="242" x2="518" y2="242" stroke="#003675" stroke-width="2.5"/>
+                <rect x="518" y="198" width="136" height="86" rx="6" fill="#FFFFFF" stroke="#003675" stroke-width="1.5"/>
+                <text x="586" y="215" text-anchor="middle" font-size="10.5" font-weight="600" fill="#003675">Node 2 (R2 · R3)</text>
+                <g fill="#003675">
+                  <rect x="528" y="224" width="24" height="22" rx="3"/><rect x="558" y="224" width="24" height="22" rx="3"/><rect x="588" y="224" width="24" height="22" rx="3"/><rect x="618" y="224" width="24" height="22" rx="3"/>
+                </g>
+                <g fill="#1D4ED8">
+                  <rect x="528" y="252" width="24" height="22" rx="3"/><rect x="558" y="252" width="24" height="22" rx="3"/><rect x="588" y="252" width="24" height="22" rx="3"/><rect x="618" y="252" width="24" height="22" rx="3"/>
+                </g>
+                <g fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">
+                  <text x="540" y="239">T0</text><text x="570" y="239">T1</text><text x="600" y="239">T2</text><text x="630" y="239">T3</text>
+                  <text x="540" y="267">T0</text><text x="570" y="267">T1</text><text x="600" y="267">T2</text><text x="630" y="267">T3</text>
+                </g>
+              </svg>
+              <figcaption class="text-xs text-slate-500 mt-3 text-center">그림 1-4. 2노드 × 8코어 환경에서의 병렬 모델별 프로세스(P, R) 및 스레드(T) 배치</figcaption>
+            </figure>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
+              <div class="bg-white p-4 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-900">A. 직렬 (Serial)</p>
+                <p class="mt-1">1개 노드의 1개 코어만 사용합니다. 나머지 자원은 유휴 상태로 남으므로 소규모 전·후처리에만 적합합니다.</p>
+                <p class="mt-2 font-mono text-xs text-teal-700">aprun -n 1 ./my_app</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-900">B. OpenMP (노드 내 멀티스레드)</p>
+                <p class="mt-1">1개 프로세스가 단일 노드 안에서 여러 스레드를 생성해 메모리를 공유합니다. 다른 노드로 확장할 수는 없습니다.</p>
+                <p class="mt-2 font-mono text-xs text-teal-700">OMP_NUM_THREADS=8 aprun -n 1 -d 8 ./omp_app</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-900">C. 순수 MPI (다중 노드 분산)</p>
+                <p class="mt-1">모든 코어에 독립 MPI 프로세스(R0~R15)를 배치해 인터커넥트로 통신합니다. 수천 코어 규모로 확장할 때 표준입니다.</p>
+                <p class="mt-2 font-mono text-xs text-blue-700">aprun -n 16 -N 8 ./mpi_app</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200">
+                <p class="font-bold text-slate-900">D. 하이브리드 (MPI + OpenMP)</p>
+                <p class="mt-1">노드당 소수의 MPI 프로세스를 두고 각 프로세스가 여러 스레드를 사용합니다. 메모리 중복과 통신량을 동시에 줄입니다.</p>
+                <p class="mt-2 font-mono text-xs text-blue-700">OMP_NUM_THREADS=4 aprun -n 4 -N 2 -d 4 ./hyb_app</p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">2) 병렬 성능의 한계: 스케일링과 암달의 법칙(Amdahl's Law)</h3>
+            <p class="text-slate-700 leading-relaxed">
+              코어 수를 2배로 늘린다고 실행 시간이 항상 절반으로 줄어들지는 않습니다. 프로그램 안에는 파일 입출력이나 초기화처럼 병렬화할 수 없는 <strong>직렬 구간(1 - P)</strong>이 남아 있기 때문입니다. 아래 슬라이더로 병렬화 비율(P)과 코어 수(N)를 바꾸며 속도 향상과 병렬 효율이 어떻게 변하는지 확인해 보세요.
+            </p>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+              <div class="grid md:grid-cols-12 gap-6 items-start">
+                <div class="md:col-span-5 space-y-5">
+                  <div>
+                    <div class="flex justify-between text-sm font-medium text-slate-700 mb-1.5">
+                      <label for="slider-p">병렬화 가능 비율 (P)</label>
+                      <span id="val-p" class="font-mono font-bold text-teal-700">90%</span>
+                    </div>
+                    <input id="slider-p" type="range" min="50" max="99" step="1" value="90" class="w-full cursor-pointer" />
+                    <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                      <span>50%</span><span>75%</span><span>90%</span><span>99%</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-sm font-medium text-slate-700 mb-1.5">
+                      <label for="slider-n">할당 코어 수 (N)</label>
+                      <span id="val-n" class="font-mono font-bold text-blue-700">16 코어</span>
+                    </div>
+                    <input id="slider-n" type="range" min="1" max="256" step="1" value="16" class="w-full cursor-pointer" />
+                    <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                      <span>1</span><span>64</span><span>128</span><span>256</span>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 pt-1">
+                    <div class="p-3 rounded-xl bg-teal-50 border border-teal-200">
+                      <p class="text-[11px] text-teal-800 font-medium">현재 속도향상</p>
+                      <p id="stat-speedup" class="text-lg font-extrabold font-mono text-teal-900 mt-0.5">6.40×</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                      <p class="text-[11px] text-slate-600 font-medium">이론 최대치</p>
+                      <p id="stat-max" class="text-lg font-extrabold font-mono text-slate-900 mt-0.5">10.0×</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-blue-50 border border-blue-200">
+                      <p class="text-[11px] text-blue-800 font-medium">병렬 효율</p>
+                      <p id="stat-eff" class="text-lg font-extrabold font-mono text-blue-900 mt-0.5">40.0%</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="md:col-span-7 bg-slate-50 rounded-xl border border-slate-200 p-4">
+                  <svg id="amdahl-svg" viewBox="0 0 520 250" class="w-full h-auto" role="img" aria-label="암달의 법칙 코어 수 대비 속도향상 곡선"></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="sec-1-5" class="scroll-mt-24 space-y-6">
+          <div class="flex items-baseline justify-between border-b border-slate-200 pb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">1.5 슈퍼컴퓨터 이용 수칙과 실무 팁</h2>
+            <span class="text-xs font-mono text-slate-500">약 10분</span>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-xl border-t-4 border-t-rose-500 border-x border-b border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">1. 로그인 노드 보호</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">로그인 노드는 파일 편집·컴파일·작업 제출용으로만 사용하고, 연산 작업은 반드시 PBS·ALPS를 통해 계산 노드로 제출합니다.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border-t-4 border-t-teal-600 border-x border-b border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">2. I/O 병목 및 스크래치 관리</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">수만 개의 작은 파일을 한 디렉터리에 생성하면 병렬 파일시스템이 느려집니다. 결과는 압축·정리하고 스크래치 만료 정책을 확인합니다.</p>
+            </div>
+            <div class="bg-white p-5 rounded-xl border-t-4 border-t-blue-600 border-x border-b border-slate-200">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">3. 적절한 자원 요청</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">코어를 과도하게 요청하면 병렬 효율이 떨어지고 큐 대기 시간만 길어집니다. 소규모 테스트로 스케일링을 확인한 뒤 본 작업을 제출합니다.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-slate-900 text-white p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <p class="text-xs font-mono text-teal-300">NEXT CHAPTER</p>
+              <h3 class="text-lg font-bold mt-1">2장. 리눅스 CLI 기초와 HPC 작업 환경</h3>
+              <p class="text-sm text-slate-300 mt-1">이제 로그인 노드에 접속해 파일시스템, 프로세스 관리, 환경 모듈을 예시와 함께 익혀 봅니다.</p>
+            </div>
+            <a href="/usage-training/linux-cli/" class="go-ch-btn shrink-0 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-sm font-semibold text-white transition-colors">2장 리눅스 CLI로 이동 →</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+<nav class="hpc-edu-pager" aria-label="이전·다음 장"><a class="hpc-edu-pager__prev" rel="prev" href="/usage-training/"><span class="hpc-edu-pager__dir">← 이전</span><span class="hpc-edu-pager__title">홈 (과정 안내)</span></a><a class="hpc-edu-pager__next" rel="next" href="/usage-training/linux-cli/"><span class="hpc-edu-pager__dir">다음 →</span><span class="hpc-edu-pager__title">2장. 리눅스 CLI와 HPC 환경</span></a></nav>
+</div>

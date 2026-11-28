@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}{% load static %}
+{% comment %}관리 화면(/manage/) 공통 틀(결정 P021). 외부 관리자 꾸러미 없이 Django 기본 틀 위에 포털의 글꼴(Pretendard GOV)과 색을 입힌다.
+- 밝은 화면 하나만 쓴다(어두운 화면용 변수·전환 단추를 싣지 않는다). 색·간격은 theme/admin.css 한 곳에 있다.
+- 머리의 인사말에는 임의로 만든 사용자명 대신 회원 이름을 낸다.
+- 글꼴·CSS는 모두 자체 정적 파일이다(바깥 요청 없음). 인라인 스크립트·스타일을 넣지 않는다.{% endcomment %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | 슈퍼컴퓨팅센터 관리{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+{% block extrastyle %}<link rel="stylesheet" href="{% static 'theme/assets/fonts/pretendard-gov-dynamic-subset.css' %}" {% csp_nonce_attr %}>
+<link rel="stylesheet" href="{% static 'theme/admin.css' %}" {% csp_nonce_attr %}>{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}"><span class="hpc-brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>슈퍼컴퓨팅센터 <span class="hpc-brand-sub">관리</span></a></div>{% endblock %}
+{% block welcome-msg %}<strong>{% firstof user.name "담당자" %}</strong>{% endblock %}
+{% block nav-global %}{% endblock %}

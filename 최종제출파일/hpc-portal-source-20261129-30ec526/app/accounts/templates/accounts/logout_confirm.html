@@ -1,0 +1,9 @@
+{% extends "accounts/auth_base.html" %}{% load portal %}
+{# 확인값이 없는(또는 틀린) 로그아웃 링크로 왔을 때: 한 번 더 물어본다 #}
+{% block auth_title %}{% t "t919c1b32322583720f00" %}{% endblock %}{% block crumb %}{% t "t919c1b32322583720f00" %}{% endblock %}
+{% block heading %}{% t "t919c1b32322583720f00" %}{% endblock %}
+{% block lead %}{% t "te3e4183d54474262d384" %}{% endblock %}
+{% block body %}<form method="post" action="/logout/">{% csrf_token %}
+<p class="submit"><input type="submit" class="button button-primary" value="{% t "t919c1b32322583720f00" %}"></p>
+</form>{% endblock %}
+{% block nav %}<a href="/my-page/">{% t "t92926204706ba7315a5c" %}</a>{% endblock %}

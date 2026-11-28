@@ -1,0 +1,377 @@
+{
+    "source": "hpc-feature-lab 1.2.1 archive.php",
+    "cases": {
+        "selected-basic": {
+            "bundle": "HPC-DEMO-000011-g1",
+            "names": [
+                "SHA256SUMS",
+                "application.hwpx",
+                "application.pdf",
+                "audit.json",
+                "data.json",
+                "history.json",
+                "signed.pdf"
+            ],
+            "text": {
+                "data.json": "{\n    \"account_type\": \"공동활용\",\n    \"organization\": \"가상대학교\",\n    \"department\": \"시험학과\",\n    \"position\": \"연구원\",\n    \"name\": \"홍길동\",\n    \"email\": \"tester@example.org\",\n    \"phone\": \"010-0000-0000\",\n    \"domains\": [\n        \"식량\",\n        \"미생물\"\n    ],\n    \"project\": \"시험용 가상 과제 A\\/B\",\n    \"project_no\": \"PJ-000001\",\n    \"purpose\": \"보관 묶음 대조 시험입니다.\\n둘째 줄 <b>&amp;<\\/b> \\\"따옴표\\\"\",\n    \"method\": \"https:\\/\\/example.org\\/a\\/b\",\n    \"nodes\": 2,\n    \"disk\": 100,\n    \"programs\": \"Python, R\",\n    \"account1\": \"tester01\",\n    \"account2\": \"tester02\",\n    \"privacy\": \"1\",\n    \"security\": \"1\",\n    \"date\": \"2026-11-23\",\n    \"approver\": \"김부서\",\n    \"fee\": \"free\",\n    \"_template_id\": 1,\n    \"_round\": \"r20270601000000\",\n    \"consent_version\": \"2027-H1-vf\",\n    \"consented_at\": \"2026-01-01 09:00:00\",\n    \"_usage_rules_version\": \"2026-10-22-v1\",\n    \"_usage_rules_at\": \"2026-01-01 09:00:00\",\n    \"_staff\": {\n        \"alloc_nodes\": 2,\n        \"alloc_disk\": null,\n        \"fee_final\": \"free\",\n        \"issued_account\": \"\",\n        \"at\": \"2026-01-03 09:00:00\",\n        \"by\": 3\n    },\n    \"_letter\": {\n        \"required\": true,\n        \"mode\": \"sent\",\n        \"sent_info\": \"문서번호 가상-1\",\n        \"sent_at\": \"2026-01-01 10:00:00\",\n        \"received_at\": \"2026-01-02 09:00:00\",\n        \"received_by\": 3\n    },\n    \"_versions\": [\n        {\n            \"n\": 1,\n            \"at\": \"2026-01-01 10:00:00\",\n            \"by\": 7,\n            \"changed\": []\n        }\n    ]\n}",
+                "history.json": "[\n    {\n        \"at\": \"2026-01-01 09:00:00\",\n        \"by\": 7,\n        \"type\": \"save\",\n        \"text\": \"임시저장\"\n    },\n    {\n        \"at\": \"2026-01-01 10:00:00\",\n        \"by\": 7,\n        \"type\": \"submitted\",\n        \"text\": \"제출 · 제출본 1\",\n        \"submission\": 1,\n        \"changed\": [],\n        \"return\": \"submitted\"\n    },\n    {\n        \"at\": \"2026-01-01 11:00:00\",\n        \"by\": 7,\n        \"type\": \"save\",\n        \"text\": \"과제명\",\n        \"previous_version\": 2\n    },\n    {\n        \"at\": \"2026-01-02 09:00:00\",\n        \"by\": 3,\n        \"type\": \"received\",\n        \"text\": \"\",\n        \"internal\": \"내부 메모 가상\"\n    },\n    {\n        \"at\": \"2026-01-02 10:00:00\",\n        \"by\": 3,\n        \"type\": \"review\",\n        \"text\": \"검토 시작\",\n        \"message\": \"검토 시작\"\n    },\n    {\n        \"at\": \"2026-01-02 11:00:00\",\n        \"by\": 3,\n        \"type\": \"committee\",\n        \"text\": \"\"\n    },\n    {\n        \"at\": \"2026-01-03 09:00:00\",\n        \"by\": 3,\n        \"type\": \"staff\",\n        \"text\": \"담당자 확정 값 변경: 배정 승인량(노드)\"\n    },\n    {\n        \"at\": \"2026-01-03 10:00:00\",\n        \"by\": 3,\n        \"type\": \"selected\",\n        \"text\": \"선정 축하\",\n        \"message\": \"선정 축하\",\n        \"internal\": \"위원회 3\\/3\"\n    }\n]",
+                "audit.json": "{\n    \"receipt\": \"HPC-DEMO-000011\",\n    \"app_id\": 11,\n    \"owner\": 7,\n    \"version\": 5,\n    \"gen\": 1,\n    \"template_id\": 1,\n    \"template_revision\": 2,\n    \"history\": [\n        {\n            \"at\": \"2026-01-01 09:00:00\",\n            \"by\": 7,\n            \"type\": \"save\",\n            \"text\": \"임시저장\"\n        },\n        {\n            \"at\": \"2026-01-01 10:00:00\",\n            \"by\": 7,\n            \"type\": \"submitted\",\n            \"text\": \"제출 · 제출본 1\",\n            \"submission\": 1,\n            \"changed\": [],\n            \"return\": \"submitted\"\n        },\n        {\n            \"at\": \"2026-01-01 11:00:00\",\n            \"by\": 7,\n            \"type\": \"save\",\n            \"text\": \"과제명\",\n            \"previous_version\": 2\n        },\n        {\n            \"at\": \"2026-01-02 09:00:00\",\n            \"by\": 3,\n            \"type\": \"received\",\n            \"text\": \"\",\n            \"internal\": \"내부 메모 가상\"\n        },\n        {\n            \"at\": \"2026-01-02 10:00:00\",\n            \"by\": 3,\n            \"type\": \"review\",\n            \"text\": \"검토 시작\",\n            \"message\": \"검토 시작\"\n        },\n        {\n            \"at\": \"2026-01-02 11:00:00\",\n            \"by\": 3,\n            \"type\": \"committee\",\n            \"text\": \"\"\n        },\n        {\n            \"at\": \"2026-01-03 09:00:00\",\n            \"by\": 3,\n            \"type\": \"staff\",\n            \"text\": \"담당자 확정 값 변경: 배정 승인량(노드)\"\n        },\n        {\n            \"at\": \"2026-01-03 10:00:00\",\n            \"by\": 3,\n            \"type\": \"selected\",\n            \"text\": \"선정 축하\",\n            \"message\": \"선정 축하\",\n            \"internal\": \"위원회 3\\/3\"\n        }\n    ],\n    \"files\": [\n        {\n            \"type\": \"signed\",\n            \"name\": \"서명본.pdf\",\n            \"sha256\": \"9ff872d75ac8906a4cb0b4ed67185fde52418f01b0e0035739fd018299e94a29\",\n            \"scan\": \"clean\"\n        }\n    ],\n    \"decided_at\": 1767193200,\n    \"decision_year\": \"2026\",\n    \"retention_until\": 1798729200,\n    \"created_at\": 1795478069,\n    \"plugin_version\": \"0.6.0-archive1\",\n    \"consent_version\": \"2027-H1-vf\",\n    \"consented_at\": \"2026-01-01 09:00:00\",\n    \"usage_rules_version\": \"2026-10-22-v1\",\n    \"usage_rules_at\": \"2026-01-01 09:00:00\",\n    \"web_only_fields\": {\n        \"account_type\": \"공동활용\",\n        \"organization\": \"가상대학교\",\n        \"department\": \"시험학과\",\n        \"position\": \"연구원\",\n        \"name\": \"홍길동\",\n        \"email\": \"tester@example.org\",\n        \"phone\": \"010-0000-0000\",\n        \"domains\": [\n            \"식량\",\n            \"미생물\"\n        ],\n        \"project\": \"시험용 가상 과제 A\\/B\",\n        \"project_no\": \"PJ-000001\",\n        \"purpose\": \"보관 묶음 대조 시험입니다.\\n둘째 줄 <b>&amp;<\\/b> \\\"따옴표\\\"\",\n        \"method\": \"https:\\/\\/example.org\\/a\\/b\",\n        \"nodes\": 2,\n        \"disk\": 100,\n        \"programs\": \"Python, R\",\n        \"account1\": \"tester01\",\n        \"account2\": \"tester02\",\n        \"privacy\": \"1\",\n        \"security\": \"1\",\n        \"date\": \"2026-11-23\",\n        \"approver\": \"김부서\",\n        \"fee\": \"free\",\n        \"_template_id\": 1,\n        \"_round\": \"r20270601000000\",\n        \"consent_version\": \"2027-H1-vf\",\n        \"consented_at\": \"2026-01-01 09:00:00\",\n        \"_usage_rules_version\": \"2026-10-22-v1\",\n        \"_usage_rules_at\": \"2026-01-01 09:00:00\",\n        \"_staff\": {\n            \"alloc_nodes\": 2,\n            \"alloc_disk\": null,\n            \"fee_final\": \"free\",\n            \"issued_account\": \"\",\n            \"at\": \"2026-01-03 09:00:00\",\n            \"by\": 3\n        },\n        \"_letter\": {\n            \"required\": true,\n            \"mode\": \"sent\",\n            \"sent_info\": \"문서번호 가상-1\",\n            \"sent_at\": \"2026-01-01 10:00:00\",\n            \"received_at\": \"2026-01-02 09:00:00\",\n            \"received_by\": 3\n        },\n        \"_versions\": [\n            {\n                \"n\": 1,\n                \"at\": \"2026-01-01 10:00:00\",\n                \"by\": 7,\n                \"changed\": []\n            }\n        ]\n    },\n    \"hwpx_only\": false\n}",
+                "SHA256SUMS": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523  application.hwpx\ne0516d8f2280f6dced45b55500ad86d3553a058357430f951cd134d6bf1d4e36  application.pdf\nddfd698cf28b4f6b0718f1479bb909ee832faa9d4d228000bf700bb40e660b34  audit.json\nac04946224cfea9878585ade5ec32316ae8f769c223ee774588d80f92fc11f82  data.json\nd222168168ba2c6ae330f5d31f608e5e43064285dc1eb0b8108767bb20bb0992  history.json\n9ff872d75ac8906a4cb0b4ed67185fde52418f01b0e0035739fd018299e94a29  signed.pdf\n"
+            },
+            "binary": {
+                "application.hwpx": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523",
+                "application.pdf": "e0516d8f2280f6dced45b55500ad86d3553a058357430f951cd134d6bf1d4e36",
+                "signed.pdf": "9ff872d75ac8906a4cb0b4ed67185fde52418f01b0e0035739fd018299e94a29"
+            },
+            "row": {
+                "state": "exported",
+                "version": 5,
+                "bundle_sha256": "3845054d284fd2c07da1972f98a19cae50e61de03593e19c3127e8a7fa4d6d58",
+                "file_sha256": {
+                    "application.hwpx": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523",
+                    "application.pdf": "e0516d8f2280f6dced45b55500ad86d3553a058357430f951cd134d6bf1d4e36",
+                    "audit.json": "ddfd698cf28b4f6b0718f1479bb909ee832faa9d4d228000bf700bb40e660b34",
+                    "data.json": "ac04946224cfea9878585ade5ec32316ae8f769c223ee774588d80f92fc11f82",
+                    "history.json": "d222168168ba2c6ae330f5d31f608e5e43064285dc1eb0b8108767bb20bb0992",
+                    "signed.pdf": "9ff872d75ac8906a4cb0b4ed67185fde52418f01b0e0035739fd018299e94a29"
+                }
+            },
+            "acks": {
+                "good": true,
+                "wrong_bundle": false,
+                "missing_file": false,
+                "extra_file": false,
+                "wrong_hash": false,
+                "wrong_year": false,
+                "slash_path": false,
+                "verified_string": false,
+                "verified_float": false,
+                "verified_true": false,
+                "no_verified": false,
+                "bundle_number": false,
+                "files_not_a_map": false,
+                "not_an_object": false,
+                "null": false
+            },
+            "marker": {
+                "receipt": "HPC-DEMO-000011",
+                "gen": 1,
+                "version": 5,
+                "bundle_sha256": "3845054d284fd2c07da1972f98a19cae50e61de03593e19c3127e8a7fa4d6d58",
+                "purged_at": 1790000000
+            },
+            "purged": {
+                "state": "purged",
+                "data": {
+                    "_template_id": 1,
+                    "_purged": true,
+                    "_round": "r20270601000000"
+                },
+                "history": [
+                    {
+                        "at": "2026-01-01 09:00:00",
+                        "by": 7,
+                        "type": "save"
+                    },
+                    {
+                        "at": "2026-01-01 10:00:00",
+                        "by": 7,
+                        "type": "submitted"
+                    },
+                    {
+                        "at": "2026-01-01 11:00:00",
+                        "by": 7,
+                        "type": "save"
+                    },
+                    {
+                        "at": "2026-01-02 09:00:00",
+                        "by": 3,
+                        "type": "received"
+                    },
+                    {
+                        "at": "2026-01-02 10:00:00",
+                        "by": 3,
+                        "type": "review"
+                    },
+                    {
+                        "at": "2026-01-02 11:00:00",
+                        "by": 3,
+                        "type": "committee"
+                    },
+                    {
+                        "at": "2026-01-03 09:00:00",
+                        "by": 3,
+                        "type": "staff"
+                    },
+                    {
+                        "at": "2026-01-03 10:00:00",
+                        "by": 3,
+                        "type": "selected"
+                    }
+                ],
+                "files": [],
+                "app_state": "selected",
+                "version": 5,
+                "receipt": "HPC-DEMO-000011",
+                "owner": 7,
+                "project_key": "key"
+            }
+        },
+        "rejected-many-files": {
+            "bundle": "HPC-2027-000012-g3",
+            "names": [
+                "SHA256SUMS",
+                "application.hwpx",
+                "application.pdf",
+                "audit.json",
+                "data.json",
+                "extra.jpg",
+                "history.json",
+                "official.pdf",
+                "signed.hwp"
+            ],
+            "text": {
+                "data.json": "{\n    \"account_type\": \"공동활용\",\n    \"organization\": \"가상대학교\",\n    \"department\": \"시험학과\",\n    \"position\": \"연구원\",\n    \"name\": \"홍길동\",\n    \"email\": \"tester@example.org\",\n    \"phone\": \"010-0000-0000\",\n    \"domains\": [\n        \"식량\",\n        \"미생물\"\n    ],\n    \"project\": \"둘째 과제\",\n    \"project_no\": \"PJ-000001\",\n    \"purpose\": \"보관 묶음 대조 시험입니다.\\n둘째 줄 <b>&amp;<\\/b> \\\"따옴표\\\"\",\n    \"method\": \"https:\\/\\/example.org\\/a\\/b\",\n    \"nodes\": 2,\n    \"disk\": 100,\n    \"programs\": \"Python, R\",\n    \"account1\": \"tester01\",\n    \"account2\": \"tester02\",\n    \"privacy\": \"1\",\n    \"security\": \"1\",\n    \"date\": \"2026-11-23\",\n    \"approver\": \"김부서\",\n    \"fee\": \"free\",\n    \"_template_id\": 1,\n    \"_round\": \"base\",\n    \"_usage_rules_version\": \"2026-10-22-v1\",\n    \"_usage_rules_at\": \"2026-05-01 09:00:00\",\n    \"_official_doc_no\": \"가상-2027-12\",\n    \"_correction\": {\n        \"by\": 8,\n        \"role\": \"applicant\",\n        \"at\": \"2026-06-01 09:00:00\",\n        \"reason\": \"다시 봐 주세요\"\n    }\n}",
+                "history.json": "[\n    {\n        \"at\": \"2026-05-01 10:00:00\",\n        \"by\": 8,\n        \"type\": \"submitted\",\n        \"text\": \"제출 · 제출본 1\",\n        \"submission\": 1,\n        \"changed\": [],\n        \"return\": \"submitted\"\n    },\n    {\n        \"at\": \"2026-05-02 10:00:00\",\n        \"by\": 3,\n        \"type\": \"needs_revision\",\n        \"text\": \"사유: 서명·날인 누락\\n다시 내 주세요\",\n        \"reason\": \"서명·날인 누락\",\n        \"message\": \"다시 내 주세요\",\n        \"revision\": {\n            \"due\": \"2026-05-10\",\n            \"return\": \"submitted\"\n        }\n    },\n    {\n        \"at\": \"2026-05-03 10:00:00\",\n        \"by\": 8,\n        \"type\": \"submitted\",\n        \"text\": \"제출 · 제출본 2 (바뀐 항목 1개)\",\n        \"submission\": 2,\n        \"changed\": [\n            \"과제명\"\n        ],\n        \"return\": \"submitted\"\n    },\n    {\n        \"at\": \"2026-05-04 10:00:00\",\n        \"by\": 3,\n        \"type\": \"received\",\n        \"text\": \"\"\n    },\n    {\n        \"at\": \"2026-05-05 10:00:00\",\n        \"by\": 3,\n        \"type\": \"review\",\n        \"text\": \"\"\n    },\n    {\n        \"at\": \"2026-05-06 10:00:00\",\n        \"by\": 3,\n        \"type\": \"rejected\",\n        \"text\": \"사유: 기타\\n자원 부족\",\n        \"reason\": \"기타\",\n        \"message\": \"자원 부족\",\n        \"internal\": \"내부 사유\"\n    },\n    {\n        \"at\": \"2026-06-01 09:00:00\",\n        \"by\": 8,\n        \"type\": \"correction_requested\",\n        \"text\": \"결과 정정 요청(신청인) · 사유: 다시 봐 주세요\"\n    }\n]",
+                "audit.json": "{\n    \"receipt\": \"HPC-2027-000012\",\n    \"app_id\": 12,\n    \"owner\": 8,\n    \"version\": 9,\n    \"gen\": 3,\n    \"template_id\": 1,\n    \"template_revision\": 2,\n    \"history\": [\n        {\n            \"at\": \"2026-05-01 10:00:00\",\n            \"by\": 8,\n            \"type\": \"submitted\",\n            \"text\": \"제출 · 제출본 1\",\n            \"submission\": 1,\n            \"changed\": [],\n            \"return\": \"submitted\"\n        },\n        {\n            \"at\": \"2026-05-02 10:00:00\",\n            \"by\": 3,\n            \"type\": \"needs_revision\",\n            \"text\": \"사유: 서명·날인 누락\\n다시 내 주세요\",\n            \"reason\": \"서명·날인 누락\",\n            \"message\": \"다시 내 주세요\",\n            \"revision\": {\n                \"due\": \"2026-05-10\",\n                \"return\": \"submitted\"\n            }\n        },\n        {\n            \"at\": \"2026-05-03 10:00:00\",\n            \"by\": 8,\n            \"type\": \"submitted\",\n            \"text\": \"제출 · 제출본 2 (바뀐 항목 1개)\",\n            \"submission\": 2,\n            \"changed\": [\n                \"과제명\"\n            ],\n            \"return\": \"submitted\"\n        },\n        {\n            \"at\": \"2026-05-04 10:00:00\",\n            \"by\": 3,\n            \"type\": \"received\",\n            \"text\": \"\"\n        },\n        {\n            \"at\": \"2026-05-05 10:00:00\",\n            \"by\": 3,\n            \"type\": \"review\",\n            \"text\": \"\"\n        },\n        {\n            \"at\": \"2026-05-06 10:00:00\",\n            \"by\": 3,\n            \"type\": \"rejected\",\n            \"text\": \"사유: 기타\\n자원 부족\",\n            \"reason\": \"기타\",\n            \"message\": \"자원 부족\",\n            \"internal\": \"내부 사유\"\n        },\n        {\n            \"at\": \"2026-06-01 09:00:00\",\n            \"by\": 8,\n            \"type\": \"correction_requested\",\n            \"text\": \"결과 정정 요청(신청인) · 사유: 다시 봐 주세요\"\n        }\n    ],\n    \"files\": [\n        {\n            \"type\": \"signed\",\n            \"name\": \"signed.pdf\",\n            \"sha256\": \"9b03076e23493695303be266805a808981d3c8e2954eb586bc26859eca6b318a\",\n            \"scan\": \"clean\"\n        },\n        {\n            \"type\": \"official\",\n            \"name\": \"공문.pdf\",\n            \"sha256\": \"0e06f38200ed7e5c6c8c88cee80f03d7af54e18cdb27eed8e9c59eb9133f7ed7\",\n            \"scan\": \"clean\"\n        },\n        {\n            \"type\": \"signed\",\n            \"name\": \"다시 서명.hwp\",\n            \"sha256\": \"ab8f6ab2c74f6f1d17f89c37cefdce6178debbf4941512bd547716c68cf47c25\",\n            \"scan\": \"clean\"\n        },\n        {\n            \"type\": \"extra\",\n            \"name\": \"추가.jpg\",\n            \"sha256\": \"500b020c57aeee99f62a93a3d5e4ecc28895e7a0f09eb28153c1167513644e85\",\n            \"scan\": \"clean\"\n        }\n    ],\n    \"decided_at\": 1780000000,\n    \"decision_year\": \"2026\",\n    \"retention_until\": 1811536000,\n    \"created_at\": 1795478069,\n    \"plugin_version\": \"0.6.0-archive1\",\n    \"consent_version\": null,\n    \"consented_at\": null,\n    \"usage_rules_version\": \"2026-10-22-v1\",\n    \"usage_rules_at\": \"2026-05-01 09:00:00\",\n    \"web_only_fields\": {\n        \"account_type\": \"공동활용\",\n        \"organization\": \"가상대학교\",\n        \"department\": \"시험학과\",\n        \"position\": \"연구원\",\n        \"name\": \"홍길동\",\n        \"email\": \"tester@example.org\",\n        \"phone\": \"010-0000-0000\",\n        \"domains\": [\n            \"식량\",\n            \"미생물\"\n        ],\n        \"project\": \"둘째 과제\",\n        \"project_no\": \"PJ-000001\",\n        \"purpose\": \"보관 묶음 대조 시험입니다.\\n둘째 줄 <b>&amp;<\\/b> \\\"따옴표\\\"\",\n        \"method\": \"https:\\/\\/example.org\\/a\\/b\",\n        \"nodes\": 2,\n        \"disk\": 100,\n        \"programs\": \"Python, R\",\n        \"account1\": \"tester01\",\n        \"account2\": \"tester02\",\n        \"privacy\": \"1\",\n        \"security\": \"1\",\n        \"date\": \"2026-11-23\",\n        \"approver\": \"김부서\",\n        \"fee\": \"free\",\n        \"_template_id\": 1,\n        \"_round\": \"base\",\n        \"_usage_rules_version\": \"2026-10-22-v1\",\n        \"_usage_rules_at\": \"2026-05-01 09:00:00\",\n        \"_official_doc_no\": \"가상-2027-12\",\n        \"_correction\": {\n            \"by\": 8,\n            \"role\": \"applicant\",\n            \"at\": \"2026-06-01 09:00:00\",\n            \"reason\": \"다시 봐 주세요\"\n        }\n    },\n    \"hwpx_only\": false\n}",
+                "SHA256SUMS": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523  application.hwpx\ne0516d8f2280f6dced45b55500ad86d3553a058357430f951cd134d6bf1d4e36  application.pdf\nb6fb883640c0fa93f94303076d700d43f6712f929158f42bf72cfc9e8272e0e9  audit.json\nde043adda6169554cacd67ea36a365fd14d5f5e402a9f95a180704b9f676f88f  data.json\n500b020c57aeee99f62a93a3d5e4ecc28895e7a0f09eb28153c1167513644e85  extra.jpg\n9bf617fb9e6b4fc2f03392ca2e8289e85a48dfa2492d265fe25134c665bf4c69  history.json\n0e06f38200ed7e5c6c8c88cee80f03d7af54e18cdb27eed8e9c59eb9133f7ed7  official.pdf\nab8f6ab2c74f6f1d17f89c37cefdce6178debbf4941512bd547716c68cf47c25  signed.hwp\n"
+            },
+            "binary": {
+                "application.hwpx": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523",
+                "application.pdf": "e0516d8f2280f6dced45b55500ad86d3553a058357430f951cd134d6bf1d4e36",
+                "extra.jpg": "500b020c57aeee99f62a93a3d5e4ecc28895e7a0f09eb28153c1167513644e85",
+                "official.pdf": "0e06f38200ed7e5c6c8c88cee80f03d7af54e18cdb27eed8e9c59eb9133f7ed7",
+                "signed.hwp": "ab8f6ab2c74f6f1d17f89c37cefdce6178debbf4941512bd547716c68cf47c25"
+            },
+            "row": {
+                "state": "exported",
+                "version": 9,
+                "bundle_sha256": "9b1bbc8569387bcec40a6aa56b054d4cf27229dff8eb823e6d03a9510f0c76bc",
+                "file_sha256": {
+                    "application.hwpx": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523",
+                    "application.pdf": "e0516d8f2280f6dced45b55500ad86d3553a058357430f951cd134d6bf1d4e36",
+                    "audit.json": "b6fb883640c0fa93f94303076d700d43f6712f929158f42bf72cfc9e8272e0e9",
+                    "data.json": "de043adda6169554cacd67ea36a365fd14d5f5e402a9f95a180704b9f676f88f",
+                    "extra.jpg": "500b020c57aeee99f62a93a3d5e4ecc28895e7a0f09eb28153c1167513644e85",
+                    "history.json": "9bf617fb9e6b4fc2f03392ca2e8289e85a48dfa2492d265fe25134c665bf4c69",
+                    "official.pdf": "0e06f38200ed7e5c6c8c88cee80f03d7af54e18cdb27eed8e9c59eb9133f7ed7",
+                    "signed.hwp": "ab8f6ab2c74f6f1d17f89c37cefdce6178debbf4941512bd547716c68cf47c25"
+                }
+            },
+            "acks": {
+                "good": true,
+                "wrong_bundle": false,
+                "missing_file": false,
+                "extra_file": false,
+                "wrong_hash": false,
+                "wrong_year": false,
+                "slash_path": false,
+                "verified_string": false,
+                "verified_float": false,
+                "verified_true": false,
+                "no_verified": false,
+                "bundle_number": false,
+                "files_not_a_map": false,
+                "not_an_object": false,
+                "null": false
+            },
+            "marker": {
+                "receipt": "HPC-2027-000012",
+                "gen": 3,
+                "version": 9,
+                "bundle_sha256": "9b1bbc8569387bcec40a6aa56b054d4cf27229dff8eb823e6d03a9510f0c76bc",
+                "purged_at": 1800000000
+            },
+            "purged": {
+                "state": "purged",
+                "data": {
+                    "_template_id": 1,
+                    "_purged": true,
+                    "_round": "base"
+                },
+                "history": [
+                    {
+                        "at": "2026-05-01 10:00:00",
+                        "by": 8,
+                        "type": "submitted"
+                    },
+                    {
+                        "at": "2026-05-02 10:00:00",
+                        "by": 3,
+                        "type": "needs_revision"
+                    },
+                    {
+                        "at": "2026-05-03 10:00:00",
+                        "by": 8,
+                        "type": "submitted"
+                    },
+                    {
+                        "at": "2026-05-04 10:00:00",
+                        "by": 3,
+                        "type": "received"
+                    },
+                    {
+                        "at": "2026-05-05 10:00:00",
+                        "by": 3,
+                        "type": "review"
+                    },
+                    {
+                        "at": "2026-05-06 10:00:00",
+                        "by": 3,
+                        "type": "rejected"
+                    },
+                    {
+                        "at": "2026-06-01 09:00:00",
+                        "by": 8,
+                        "type": "correction_requested"
+                    }
+                ],
+                "files": [],
+                "app_state": "rejected",
+                "version": 9,
+                "receipt": "HPC-2027-000012",
+                "owner": 8,
+                "project_key": "key"
+            }
+        },
+        "withdrawn-hwpx-only": {
+            "bundle": "HPC-TEST-000013-g1",
+            "names": [
+                "SHA256SUMS",
+                "application.hwpx",
+                "audit.json",
+                "data.json",
+                "history.json",
+                "signed.hwpx"
+            ],
+            "text": {
+                "data.json": "{\n    \"account_type\": \"공동활용\",\n    \"organization\": \"가상대학교\",\n    \"department\": \"시험학과\",\n    \"position\": \"연구원\",\n    \"name\": \"홍길동\",\n    \"email\": \"tester@example.org\",\n    \"phone\": \"010-0000-0000\",\n    \"domains\": [\n        \"식량\",\n        \"미생물\"\n    ],\n    \"project\": \"셋째 과제\",\n    \"project_no\": \"PJ-000001\",\n    \"purpose\": \"보관 묶음 대조 시험입니다.\\n둘째 줄 <b>&amp;<\\/b> \\\"따옴표\\\"\",\n    \"method\": \"https:\\/\\/example.org\\/a\\/b\",\n    \"nodes\": 2,\n    \"disk\": 100,\n    \"programs\": \"Python, R\",\n    \"account1\": \"tester01\",\n    \"account2\": \"tester02\",\n    \"privacy\": \"1\",\n    \"security\": \"1\",\n    \"date\": \"2026-11-23\",\n    \"approver\": \"김부서\",\n    \"fee\": \"free\",\n    \"_round\": \"r 2027\\/한-1_x\"\n}",
+                "history.json": "[\n    {\n        \"at\": \"2026-07-01 10:00:00\",\n        \"by\": 9,\n        \"type\": \"submitted\",\n        \"text\": \"제출 · 제출본 1\",\n        \"submission\": 1,\n        \"changed\": [],\n        \"return\": \"submitted\"\n    },\n    {\n        \"at\": \"2026-07-02 10:00:00\",\n        \"by\": 9,\n        \"type\": \"withdrawn\",\n        \"text\": \"신청인 철회 · 사유: 가상 사유\"\n    }\n]",
+                "audit.json": "{\n    \"receipt\": \"HPC-TEST-000013\",\n    \"app_id\": 13,\n    \"owner\": 9,\n    \"version\": 3,\n    \"gen\": 1,\n    \"template_id\": 1,\n    \"template_revision\": 2,\n    \"history\": [\n        {\n            \"at\": \"2026-07-01 10:00:00\",\n            \"by\": 9,\n            \"type\": \"submitted\",\n            \"text\": \"제출 · 제출본 1\",\n            \"submission\": 1,\n            \"changed\": [],\n            \"return\": \"submitted\"\n        },\n        {\n            \"at\": \"2026-07-02 10:00:00\",\n            \"by\": 9,\n            \"type\": \"withdrawn\",\n            \"text\": \"신청인 철회 · 사유: 가상 사유\"\n        }\n    ],\n    \"files\": [\n        {\n            \"type\": \"signed\",\n            \"name\": \"signed.hwpx\",\n            \"sha256\": \"7c69c90a86f07fdcc18957cffcc44c6eec5d8306e9d52186ccddb3a30e1da9ae\",\n            \"scan\": \"clean\"\n        }\n    ],\n    \"decided_at\": 1790000000,\n    \"decision_year\": \"2026\",\n    \"retention_until\": 1821536000,\n    \"created_at\": 1795478069,\n    \"plugin_version\": \"0.6.0-archive1\",\n    \"consent_version\": null,\n    \"consented_at\": null,\n    \"usage_rules_version\": null,\n    \"usage_rules_at\": null,\n    \"web_only_fields\": {\n        \"account_type\": \"공동활용\",\n        \"organization\": \"가상대학교\",\n        \"department\": \"시험학과\",\n        \"position\": \"연구원\",\n        \"name\": \"홍길동\",\n        \"email\": \"tester@example.org\",\n        \"phone\": \"010-0000-0000\",\n        \"domains\": [\n            \"식량\",\n            \"미생물\"\n        ],\n        \"project\": \"셋째 과제\",\n        \"project_no\": \"PJ-000001\",\n        \"purpose\": \"보관 묶음 대조 시험입니다.\\n둘째 줄 <b>&amp;<\\/b> \\\"따옴표\\\"\",\n        \"method\": \"https:\\/\\/example.org\\/a\\/b\",\n        \"nodes\": 2,\n        \"disk\": 100,\n        \"programs\": \"Python, R\",\n        \"account1\": \"tester01\",\n        \"account2\": \"tester02\",\n        \"privacy\": \"1\",\n        \"security\": \"1\",\n        \"date\": \"2026-11-23\",\n        \"approver\": \"김부서\",\n        \"fee\": \"free\",\n        \"_round\": \"r 2027\\/한-1_x\"\n    },\n    \"hwpx_only\": true\n}",
+                "SHA256SUMS": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523  application.hwpx\n12e76eb4ec21c6f33b4321763b983c65b00248d799892041a6d228d9940e68b1  audit.json\n80ed7b5849a43fa7d0dcb84c2ba59af060bf357beda11dbb1e21b6e63972b2f5  data.json\ndebe3f4b5a0da827159b8d9f339b93933176cfc843650550325fdc688932bbdb  history.json\n7c69c90a86f07fdcc18957cffcc44c6eec5d8306e9d52186ccddb3a30e1da9ae  signed.hwpx\n"
+            },
+            "binary": {
+                "application.hwpx": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523",
+                "signed.hwpx": "7c69c90a86f07fdcc18957cffcc44c6eec5d8306e9d52186ccddb3a30e1da9ae"
+            },
+            "row": {
+                "state": "exported",
+                "version": 3,
+                "bundle_sha256": "392fb5954f4363f90b5a2ceabf9b5df5dd04236c694522a991b31432c4fbe323",
+                "file_sha256": {
+                    "application.hwpx": "3c99f3d527365c7e6e002f6e510ff0ff0d409f2a13d07d80fd055ae7c381e523",
+                    "audit.json": "12e76eb4ec21c6f33b4321763b983c65b00248d799892041a6d228d9940e68b1",
+                    "data.json": "80ed7b5849a43fa7d0dcb84c2ba59af060bf357beda11dbb1e21b6e63972b2f5",
+                    "history.json": "debe3f4b5a0da827159b8d9f339b93933176cfc843650550325fdc688932bbdb",
+                    "signed.hwpx": "7c69c90a86f07fdcc18957cffcc44c6eec5d8306e9d52186ccddb3a30e1da9ae"
+                }
+            },
+            "acks": {
+                "good": true,
+                "wrong_bundle": false,
+                "missing_file": false,
+                "extra_file": false,
+                "wrong_hash": false,
+                "wrong_year": false,
+                "slash_path": false,
+                "verified_string": false,
+                "verified_float": false,
+                "verified_true": false,
+                "no_verified": false,
+                "bundle_number": false,
+                "files_not_a_map": false,
+                "not_an_object": false,
+                "null": false
+            },
+            "marker": {
+                "receipt": "HPC-TEST-000013",
+                "gen": 1,
+                "version": 3,
+                "bundle_sha256": "392fb5954f4363f90b5a2ceabf9b5df5dd04236c694522a991b31432c4fbe323",
+                "purged_at": 1810000000
+            },
+            "purged": {
+                "state": "purged",
+                "data": {
+                    "_template_id": 1,
+                    "_purged": true,
+                    "_round": "r2027-1_x"
+                },
+                "history": [
+                    {
+                        "at": "2026-07-01 10:00:00",
+                        "by": 9,
+                        "type": "submitted"
+                    },
+                    {
+                        "at": "2026-07-02 10:00:00",
+                        "by": 9,
+                        "type": "withdrawn"
+                    }
+                ],
+                "files": [],
+                "app_state": "withdrawn",
+                "version": 3,
+                "receipt": "HPC-TEST-000013",
+                "owner": 9,
+                "project_key": "key"
+            }
+        }
+    },
+    "labels": {
+        "waiting": "보관 대기",
+        "exporting": "보관 처리 중",
+        "exported": "센터 보관소 전송 대기",
+        "verified": "보관 확인 완료",
+        "purging": "사이트 삭제 중",
+        "purged": "보관 완료",
+        "export_failed": "보관 처리 실패",
+        "purge_failed": "삭제 처리 실패",
+        "needs_admin": "담당자 확인 필요",
+        "cancelled": "보관 취소",
+        "other": "보관 진행 중"
+    },
+    "next": {
+        "waiting": [
+            "exporting",
+            "cancelled"
+        ],
+        "exporting": [
+            "exported",
+            "export_failed",
+            "needs_admin"
+        ],
+        "exported": [
+            "verified",
+            "waiting",
+            "needs_admin"
+        ],
+        "verified": [
+            "purging",
+            "waiting",
+            "needs_admin"
+        ],
+        "purging": [
+            "purged",
+            "purge_failed"
+        ],
+        "purged": [],
+        "export_failed": [
+            "exporting",
+            "needs_admin"
+        ],
+        "purge_failed": [
+            "purging",
+            "needs_admin"
+        ],
+        "needs_admin": [
+            "verified"
+        ],
+        "cancelled": [
+            "waiting"
+        ]
+    },
+    "messages": {
+        "retry": "재시도할 수 없는 상태입니다."
+    }
+}

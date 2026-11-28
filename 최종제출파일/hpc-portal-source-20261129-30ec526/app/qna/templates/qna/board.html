@@ -1,0 +1,176 @@
+{% extends "page.html" %}{% load static portal %}
+{# Q&A 게시판(운영 페이지 16). 위 안내 두 문단은 페이지 본문 그대로, 그 아래가 [hpc_portal_qna] 자리다. 마크업은 운영의 KBoard 기본 스킨 화면(비로그인)을 따랐다. #}
+{% block title %}{{ title }}{% endblock %}
+{% block meta %}<meta name="description" content="{{ description }}">
+{% endblock %}
+{% block core_css %}<link rel="stylesheet" href="{% static 'portal/block-paragraph-inline.css' %}" media="all">
+{% endblock %}
+{% block page_css %}<link rel="stylesheet" id="hpc-board-skin-default-css" href="{% static 'qna/board-skin.css' %}" media="all">
+{% endblock %}
+{% block body_class %}page-template-default page page-id-16 {% endblock %}
+{% block page_title %}{{ heading }}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{{ heading }}</h1></div><div class="conBody page-body"><p class="notice-box hpc-qna-note" role="note">글에 비밀번호·인증코드·원자료(연구 데이터)·개인정보를 쓰지 마세요.</p>
+
+{% for message in messages %}<p role="status" class="notice-box">{{ message }}</p>{% endfor %}{% if mode == "denied" %}<p class="notice-box" role="alert">{{ denied }}</p>{% elif mode == "error" %}<p class="notice-box" role="alert">{{ error }}</p><div id="hpc-board-default-document"><div class="hpc-board-control"><div class="left"><a href="{{ back }}" class="hpc-board-default-button-small">돌아가기</a></div></div></div>{% elif mode == "list" %}<div id="hpc-board-default-list">
+
+	<div class="hpc-board-list-header">
+					<div class="hpc-board-total-count">
+				전체 {{ total }}			</div>
+
+		<div class="hpc-board-sort">
+			<form id="hpc-board-sort-form-1" method="get" action="/qna/">
+				<input type="hidden" name="mod" value="list"><input type="hidden" name="pageid" value="1">{% if target %}<input type="hidden" name="target" value="{{ target }}">{% endif %}{% if keyword %}<input type="hidden" name="keyword" value="{{ keyword }}">{% endif %}
+
+				<select aria-label="목록 정렬" name="sort" data-qna-sort>
+					{% for key, label in sorts %}<option value="{{ key }}"{% if key == sort %} selected{% endif %}>{{ label }}</option>
+					{% endfor %}</select>
+			</form>
+		</div>
+	</div>
+
+	<div class="hpc-board-list">
+		<table>
+			<thead>
+				<tr>
+					<th scope="col" class="hpc-board-list-uid">번호</th>
+					<th scope="col" class="hpc-board-list-title">제목</th>
+					<th scope="col" class="hpc-board-list-user">작성자</th>
+					<th scope="col" class="hpc-board-list-date">작성일</th>
+					<th scope="col" class="hpc-board-list-view">조회</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for item in items %}<tr class="">
+					<td class="hpc-board-list-uid">{{ item.number }}</td>
+					<td class="hpc-board-list-title">
+						<a href="{{ item.url }}">
+							<div class="hpc-board-default-cut-strings">
+								{{ item.title }}								<span class="hpc-board-comments-count"></span>
+							</div>
+						</a>
+						<div class="hpc-board-mobile-contents">
+							<span class="contents-item hpc-board-user">{{ item.author }}</span>
+							<span class="contents-separator hpc-board-date">|</span>
+							<span class="contents-item hpc-board-date">{{ item.date }}</span>
+							<span class="contents-separator hpc-board-view">|</span>
+							<span class="contents-item hpc-board-view">조회 {{ item.views }}</span>
+						</div>
+					</td>
+					<td class="hpc-board-list-user">{{ item.author }}</td>
+					<td class="hpc-board-list-date">{{ item.date }}</td>
+					<td class="hpc-board-list-view">{{ item.views }}</td>
+				</tr>
+				{% endfor %}</tbody>
+		</table>
+	</div>
+
+	<div class="hpc-board-pagination">
+		<ul class="hpc-board-pagination-pages">
+			{% for number in numbers %}<li{% if number.active %} class="active"{% endif %}><a href="{{ number.href }}"{% if number.active %} aria-current="page"{% endif %}>{{ number.n }}</a></li>{% endfor %}		</ul>
+	</div>
+
+	<div class="hpc-board-search">
+		<form id="hpc-board-search-form-1" method="get" action="/qna/">
+			<input type="hidden" name="mod" value="list"><input type="hidden" name="pageid" value="1">
+			<select aria-label="검색 대상" name="target">
+				{% for key, label in targets %}<option value="{{ key }}"{% if key == target %} selected{% endif %}>{{ label }}</option>
+				{% endfor %}</select>
+			<input aria-label="검색어" type="text" name="keyword" value="{{ keyword }}">
+			<button type="submit" class="hpc-board-default-button-small">검색</button>
+		</form>
+	</div>
+
+	{% if can_write %}	<div class="hpc-board-control">
+		<a href="/qna/?mod=editor" class="hpc-board-default-button-small">글쓰기</a>
+	</div>
+	{% endif %}
+	</div>{% elif mode == "document" %}<div id="hpc-board-document">
+	<div id="hpc-board-default-document">
+		<div class="hpc-board-document-wrap" itemscope itemtype="http://schema.org/Article">
+			<div class="hpc-board-title" itemprop="name">
+				<h1>{{ h1 }}</h1>
+			</div>
+
+			<div class="hpc-board-detail">
+				<div class="detail-attr detail-writer">
+					<div class="detail-name">작성자</div>
+					<div class="detail-value">{{ author }}</div>
+				</div>
+				<div class="detail-attr detail-date">
+					<div class="detail-name">작성일</div>
+					<div class="detail-value">{{ date }}</div>
+				</div>
+				<div class="detail-attr detail-view">
+					<div class="detail-name">조회</div>
+					<div class="detail-value">{{ q.views }}</div>
+				</div>
+			</div>
+
+			<div class="hpc-board-content" itemprop="description">
+				<div class="content-view">
+					<div class="hpc-board-document-options-group">
+					</div>
+					{{ body }}<section class="hkb-answer"><h2>{% t "td8365e908b2834dc0cca" %}</h2>{% if answer %}{{ answer }}
+{% else %}<p>{% t "t7210a3e98a355bb49ac3" %}</p>{% endif %}</section>{% if is_editor %}<p><a class="button" href="/manage/qna/question/{{ q.pk }}/change/">관리자 답변 작성·수정</a></p><details class="hpc-inline-answer"><summary>이 화면에서 답변 작성·수정</summary><form method="post" action="/qna/">{% csrf_token %}<input type="hidden" name="op" value="answer"><input type="hidden" name="uid" value="{{ q.pk }}"><input type="hidden" name="answer_version" value="{{ answer_version }}"><label for="hpc-inline-answer">답변 내용</label><textarea id="hpc-inline-answer" name="answer" rows="6" maxlength="10000" required>{{ q.answer }}</textarea><p>답변이 변경되면 문의 작성자의 등록 이메일로 확인 링크를 보냅니다.</p><button type="submit">답변 저장</button></form></details>{% endif %}				</div>
+			</div>
+
+			<div class="hpc-board-document-action">
+				<div class="left">
+				</div>
+				<div class="right">
+					<button type="button" class="hpc-board-button-action hpc-board-button-print" data-qna-print title="인쇄" aria-label="게시글 인쇄">인쇄</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="hpc-board-document-navi">
+			<div class="hpc-board-prev-document">
+				{% if prev %}<a href="{{ prev.url }}" title="{{ prev.title }}">
+					<span class="navi-arrow">«</span>
+					<span class="navi-document-title hpc-board-default-cut-strings">{{ prev.title }}</span>
+				</a>
+				{% endif %}</div>
+
+			<div class="hpc-board-next-document">
+				{% if next %}<a href="{{ next.url }}" title="{{ next.title }}">
+					<span class="navi-document-title hpc-board-default-cut-strings">{{ next.title }}</span>
+					<span class="navi-arrow">»</span>
+				</a>
+				{% endif %}</div>
+		</div>
+
+		<div class="hpc-board-control">
+			<div class="left">
+				<a href="/qna/?mod=list" class="hpc-board-default-button-small">목록보기</a>
+			</div>
+			{% if can_edit or can_delete %}<div class="right">
+				{% if can_edit %}<a href="/qna/?mod=editor&amp;uid={{ q.pk }}" class="hpc-board-default-button-small">글수정</a>{% endif %}
+				{% if can_delete %}<form method="post" action="/qna/" data-qna-delete style="display:inline">{% csrf_token %}<input type="hidden" name="op" value="delete"><input type="hidden" name="uid" value="{{ q.pk }}"><button type="submit" class="hpc-board-default-button-small">글삭제</button></form>{% endif %}
+			</div>
+			{% endif %}</div>
+	</div>
+</div>{% elif mode == "editor" %}<div id="hpc-board-default-editor">
+	<form class="hpc-board-form" method="post" action="/qna/">{% csrf_token %}<input type="hidden" name="op" value="save"><input type="hidden" name="uid" value="{% if q %}{{ q.pk }}{% endif %}">
+		{% if error %}<p class="notice-box" role="alert">{{ error }}</p>{% endif %}
+		<div class="hpc-board-attr-row hpc-board-attr-title required">
+			<label class="attr-name" for="hpc-board-title"><span class="field-name">제목</span> <span class="attr-required-text">필수</span></label>
+			<div class="attr-value"><input type="text" id="hpc-board-title" name="title" class="required" value="{{ values.title }}" maxlength="127" required></div>
+		</div>
+		<div class="hpc-board-attr-row hpc-board-attr-content required">
+			<label class="attr-name" for="hpc-board-content"><span class="field-name">내용</span> <span class="attr-required-text">필수</span></label>
+			<div class="attr-value"><textarea id="hpc-board-content" name="content" rows="12" maxlength="20000" required>{{ values.content }}</textarea></div>
+		</div>
+		<div class="hpc-board-attr-row"><label>{% t "tc43afe1bdbfaed6c2537" %}<select name="hkb_visibility"{% if locked %} disabled{% endif %}><option value="private"{% if values.visibility == "private" or locked %} selected{% endif %}>{% t "t35930ce08aecee00a47b" %}</option><option value="public"{% if values.visibility == "public" and not locked %} selected{% endif %}>{% t "t7110cb765ecc8b9192ec" %}</option></select></label><p>관리자가 비공개로 전환한 문의는 작성자가 다시 공개할 수 없습니다. 답변이 등록되면 가입 이메일로 알림을 보냅니다.</p></div>
+		<div class="hpc-board-control">
+			<div class="left">
+				<a href="{% if q %}{{ q.url }}{% else %}/qna/?mod=list{% endif %}" class="hpc-board-default-button-small">돌아가기</a>
+			</div>
+			<div class="right">
+				<button type="submit" class="hpc-board-default-button-small">저장하기</button>
+			</div>
+		</div>
+	</form>
+</div>{% endif %}
+</div>{% endblock %}
+{% block scripts %}<script src="{% static 'qna/qna.js' %}"></script>
+{% endblock %}

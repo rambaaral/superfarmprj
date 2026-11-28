@@ -1,0 +1,62 @@
+Open-source runtime components used by the HPC training simulator ("free practice" real run).
+These files run only inside the learner's own browser. Nothing here is executed on this server.
+Each component keeps its own licence. Licence texts that came with the components are in LICENSES/.
+Python wheels (.whl) and R packages (.tgz) also carry their own licence files inside the archive.
+Pack built: 2026-11-18
+
+== Runtimes ==
+- Pyodide 314.0.8 | MPL-2.0 (https://mozilla.org/MPL/2.0/) | source: https://github.com/pyodide/pyodide (tag 314.0.8)
+- CPython 3.14.2 (inside Pyodide, python_stdlib.zip) | PSF-2.0 | source: https://github.com/python/cpython (tag v3.14.2)
+- webR 0.6.1 | webR code MIT; R and the R binaries GPL-2 | GPL-3 (see LICENSES/webr-LICENSE.md) | source: https://github.com/r-wasm/webr (tag v0.6.1)
+- R 4.6.0 (inside webR) | GPL-2 | GPL-3 | source: https://cran.r-project.org/src/base/R-4/R-4.6.0.tar.gz
+- web-tree-sitter 0.27.2 | MIT (LICENSES/web-tree-sitter-LICENSE) | source: https://github.com/tree-sitter/tree-sitter
+- tree-sitter-c 0.24.1 | MIT (LICENSES/tree-sitter-c-LICENSE) | source: https://github.com/tree-sitter/tree-sitter-c
+
+== Python packages (pyodide/*.whl) ==
+- contourpy 1.3.3 | BSD License | source: https://pypi.org/project/contourpy/1.3.3/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- cycler 0.12.1 | BSD License | source: https://pypi.org/project/cycler/0.12.1/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- fonttools 4.62.1 | MIT | source: https://pypi.org/project/fonttools/4.62.1/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- joblib 1.5.3 | BSD-3-Clause | source: https://pypi.org/project/joblib/1.5.3/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- kiwisolver 1.5.0 | BSD License | source: https://pypi.org/project/kiwisolver/1.5.0/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- matplotlib 3.10.8 | Python Software Foundation License | source: https://pypi.org/project/matplotlib/3.10.8/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- numpy 2.4.6 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | source: https://pypi.org/project/numpy/2.4.6/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- packaging 26.1 | Apache-2.0 OR BSD-2-Clause | source: https://pypi.org/project/packaging/26.1/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- pandas 3.0.2 | BSD License | source: https://pypi.org/project/pandas/3.0.2/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- pillow 12.2.0 | MIT-CMU | source: https://pypi.org/project/pillow/12.2.0/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- pyparsing 3.3.2 | MIT | source: https://pypi.org/project/pyparsing/3.3.2/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- python-dateutil 2.9.0.post0 | BSD License / Apache Software License | source: https://pypi.org/project/python-dateutil/2.9.0.post0/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- pytz 2026.1.post1 | MIT License | source: https://pypi.org/project/pytz/2026.1.post1/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- scikit-learn 1.8.0 | BSD-3-Clause | source: https://pypi.org/project/scikit-learn/1.8.0/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- scipy 1.18.0 | BSD License | source: https://pypi.org/project/scipy/1.18.0/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- six 1.17.0 | MIT License | source: https://pypi.org/project/six/1.17.0/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+- threadpoolctl 3.6.0 | BSD License | source: https://pypi.org/project/threadpoolctl/3.6.0/ (Pyodide build recipe: https://github.com/pyodide/pyodide-recipes)
+
+== R packages (webr-repo/.../4.6/*.tgz, WebAssembly builds by the webR project from CRAN sources) ==
+- cli 3.6.6 | MIT + file LICENSE | source: https://cran.r-project.org/package=cli (archive: https://cran.r-project.org/src/contrib/Archive/cli/)
+- cpp11 0.5.5 | MIT + file LICENSE | source: https://cran.r-project.org/package=cpp11 (archive: https://cran.r-project.org/src/contrib/Archive/cpp11/)
+- dplyr 1.2.1 | MIT + file LICENSE | source: https://cran.r-project.org/package=dplyr (archive: https://cran.r-project.org/src/contrib/Archive/dplyr/)
+- farver 2.1.2 | MIT + file LICENSE | source: https://cran.r-project.org/package=farver (archive: https://cran.r-project.org/src/contrib/Archive/farver/)
+- generics 0.1.4 | MIT + file LICENSE | source: https://cran.r-project.org/package=generics (archive: https://cran.r-project.org/src/contrib/Archive/generics/)
+- ggplot2 4.0.3 | MIT + file LICENSE | source: https://cran.r-project.org/package=ggplot2 (archive: https://cran.r-project.org/src/contrib/Archive/ggplot2/)
+- MASS 7.3-66 | GPL-2 | GPL-3 | source: https://cran.r-project.org/package=MASS (archive: https://cran.r-project.org/src/contrib/Archive/MASS/)
+- glue 1.8.1 | MIT + file LICENSE | source: https://cran.r-project.org/package=glue (archive: https://cran.r-project.org/src/contrib/Archive/glue/)
+- gtable 0.3.6 | MIT + file LICENSE | source: https://cran.r-project.org/package=gtable (archive: https://cran.r-project.org/src/contrib/Archive/gtable/)
+- isoband 0.3.0 | MIT + file LICENSE | source: https://cran.r-project.org/package=isoband (archive: https://cran.r-project.org/src/contrib/Archive/isoband/)
+- labeling 0.4.3 | MIT + file LICENSE | Unlimited | source: https://cran.r-project.org/package=labeling (archive: https://cran.r-project.org/src/contrib/Archive/labeling/)
+- lifecycle 1.0.5 | MIT + file LICENSE | source: https://cran.r-project.org/package=lifecycle (archive: https://cran.r-project.org/src/contrib/Archive/lifecycle/)
+- magrittr 2.0.5 | MIT + file LICENSE | source: https://cran.r-project.org/package=magrittr (archive: https://cran.r-project.org/src/contrib/Archive/magrittr/)
+- pillar 1.11.1 | MIT + file LICENSE | source: https://cran.r-project.org/package=pillar (archive: https://cran.r-project.org/src/contrib/Archive/pillar/)
+- pkgconfig 2.0.3 | MIT + file LICENSE | source: https://cran.r-project.org/package=pkgconfig (archive: https://cran.r-project.org/src/contrib/Archive/pkgconfig/)
+- R6 2.6.1 | MIT + file LICENSE | source: https://cran.r-project.org/package=R6 (archive: https://cran.r-project.org/src/contrib/Archive/R6/)
+- RColorBrewer 1.1-3 | Apache License 2.0 | source: https://cran.r-project.org/package=RColorBrewer (archive: https://cran.r-project.org/src/contrib/Archive/RColorBrewer/)
+- rlang 1.3.0 | MIT + file LICENSE | source: https://cran.r-project.org/package=rlang (archive: https://cran.r-project.org/src/contrib/Archive/rlang/)
+- S7 0.2.2 | MIT + file LICENSE | source: https://cran.r-project.org/package=S7 (archive: https://cran.r-project.org/src/contrib/Archive/S7/)
+- scales 1.4.0 | MIT + file LICENSE | source: https://cran.r-project.org/package=scales (archive: https://cran.r-project.org/src/contrib/Archive/scales/)
+- tibble 3.3.1 | MIT + file LICENSE | source: https://cran.r-project.org/package=tibble (archive: https://cran.r-project.org/src/contrib/Archive/tibble/)
+- tidyselect 1.2.1 | MIT + file LICENSE | source: https://cran.r-project.org/package=tidyselect (archive: https://cran.r-project.org/src/contrib/Archive/tidyselect/)
+- utf8 1.2.6 | Apache License (== 2.0) | file LICENSE | source: https://cran.r-project.org/package=utf8 (archive: https://cran.r-project.org/src/contrib/Archive/utf8/)
+- vctrs 0.7.3 | MIT + file LICENSE | source: https://cran.r-project.org/package=vctrs (archive: https://cran.r-project.org/src/contrib/Archive/vctrs/)
+- viridisLite 0.4.3 | MIT + file LICENSE | source: https://cran.r-project.org/package=viridisLite (archive: https://cran.r-project.org/src/contrib/Archive/viridisLite/)
+- withr 3.0.3 | MIT + file LICENSE | source: https://cran.r-project.org/package=withr (archive: https://cran.r-project.org/src/contrib/Archive/withr/)
+
+Build recipes for the WebAssembly R packages: https://github.com/r-wasm/webr and https://repo.r-wasm.org/

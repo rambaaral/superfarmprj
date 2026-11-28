@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+{% comment %}관리 화면 첫 쪽 = 운영 대시보드(결정 P021). 로그인하자마자 처리할 일의 수와 업무별 메뉴가 보인다.
+무엇이 보일지는 applications/dashboard.py가 역할로 정한다(역할 밖의 숫자·링크는 여기까지 오지 않는다). 값은 모두 자동 이스케이프된다.{% endcomment %}
+{% load applications_tags %}
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content %}{% hpc_dashboard as dash %}<div id="content-main" class="hpc-dash">
+{% if dash.warnings %}<ul class="hpc-dash-warnings" role="alert">{% for warning in dash.warnings %}<li>{% if warning.url %}<span>{{ warning.text }}</span> <a href="{{ warning.url }}">{{ warning.label }}</a>{% else %}<span>{{ warning }}</span> <a href="/manage/hpc/operations/">HPC 운영 점검</a>{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% if dash.todo %}<section class="hpc-dash-section" aria-labelledby="hpc-dash-todo"><h2 id="hpc-dash-todo">처리할 일</h2><ul class="hpc-kpis">{% for card in dash.todo %}<li>{% include "applications/manage/kpi.html" %}</li>{% endfor %}</ul></section>{% endif %}
+{% if dash.system %}<section class="hpc-dash-section" aria-labelledby="hpc-dash-system"><h2 id="hpc-dash-system">시스템</h2><ul class="hpc-kpis">{% for card in dash.system %}<li>{% include "applications/manage/kpi.html" %}</li>{% endfor %}</ul></section>{% endif %}
+{% if dash.groups %}<section class="hpc-dash-section" aria-labelledby="hpc-dash-menu"><h2 id="hpc-dash-menu">메뉴</h2><div class="hpc-groups">{% for group in dash.groups %}<div class="hpc-group"><h3>{{ group.title }}</h3><ul>{% for link in group.links %}<li><a class="hpc-link" href="{{ link.url }}">{{ link.label }}{% if link.badge %} <span class="hpc-badge hpc-state-submitted">안 읽음 <b>{{ link.badge }}</b></span>{% endif %}</a>{% if link.add_url %}<a class="hpc-add" href="{{ link.add_url }}" aria-label="{{ link.label }} 추가">추가</a>{% endif %}</li>{% endfor %}</ul></div>{% endfor %}</div></section>{% else %}<p class="hpc-dash-empty">이 계정에는 관리 화면에서 할 수 있는 일이 없습니다. 역할이 필요하면 사이트 관리자에게 문의해 주세요.</p>{% endif %}
+</div>{% endblock %}

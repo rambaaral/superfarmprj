@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko-KR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>회원가입 · 슈퍼컴퓨팅센터</title><style>
+    *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#233347;font:16px/1.7 system-ui,sans-serif}header{background:#fff;border-bottom:4px solid #003675;padding:22px max(20px,calc((100% - 1000px)/2));font-weight:700}a{color:#004a91}main{max-width:660px;margin:40px auto;background:white;padding:36px;border:1px solid #dce4eb;border-radius:12px}h1{font-size:29px;margin-top:0}.steps{color:#526479}label{display:block;font-weight:600;margin:22px 0 6px}input:not([type=checkbox]){width:100%;padding:13px;border:1px solid #8998a8;border-radius:5px;font:inherit}button,.button{display:inline-block;background:#003675;color:#fff;border:0;border-radius:5px;padding:13px 22px;font:inherit;cursor:pointer;margin-top:20px;text-decoration:none}.notice{padding:16px;background:#edf6ff}.error{padding:16px;background:#fff0ed;color:#8b2424}.small,details{font-size:14px;color:#526479}nav{display:flex;gap:20px;margin-top:25px;flex-wrap:wrap}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}details{background:#f5f7fa;padding:15px;margin-top:20px}input:focus,button:focus,a:focus{outline:3px solid #79b9ed;outline-offset:3px}@media(max-width:700px){main{margin:20px 12px;padding:24px}}
+
+/* Shared membership identity, without changing the verification flow. */
+body{background:radial-gradient(ellipse at top left,#e2f0f1,transparent 48%),#f4f7fa;color:#193349}
+header{background:#102a43;border-bottom:0;padding-top:24px;padding-bottom:24px}
+header a{color:#fff;text-decoration:none;letter-spacing:-.5px}
+main{border:1px solid #dce5ed;border-radius:18px;box-shadow:0 14px 45px #16314d08;margin:44px auto;padding:38px}
+h1{letter-spacing:-1px;color:#142c42;font-size:30px}
+.steps{font-size:13px;color:#087e82;font-weight:600;padding-bottom:18px;border-bottom:1px solid #e3eaf0}
+input:not([type=checkbox]){border-radius:9px;background:#fcfdff;border-color:#bccbd7;min-height:50px}
+button,.button{background:#087e82;border-radius:9px;min-height:48px;font-weight:600}
+button:hover,.button:hover{background:#08676b}
+form>button{width:100%}
+details,.notice,.error{border-radius:10px}
+a{color:#08737a}nav{border-top:1px solid #e3eaf0;padding-top:22px}
+input[type=checkbox]{accent-color:#087e82}
+@media(max-width:700px){main{margin:24px 16px;padding:24px}h1{font-size:26px}}
+
+    </style></head><body><header><a href="https://su-pa-fa-mu.com/">슈퍼컴퓨팅센터</a></header><main><p class="steps">이메일 확인 → 비밀번호 설정 → 가입 완료</p><h1>회원가입</h1>
+            <form method="post" action="https://su-pa-fa-mu.com/?hpc_member=join"><input type="hidden" name="csrf" value="">
+    <input type="hidden" name="op" value="request">
+                <label for="member-email">이메일 주소</label><input type="email" id="member-email" name="email" maxlength="254" autocomplete="email" value="" required >
+      <p class="small">인증 링크는 30분 동안 유효합니다. 다시 요청하면 이전 링크는 사용할 수 없습니다.</p>
+        <details open><summary>개인정보 수집·이용 안내 (시험 운영)</summary><p>목적: 회원 식별, 이메일 인증, 로그인 및 신청 내역 연결. 항목: 이메일, 이름, 비밀번호 해시, 인증 시각. 미완료 인증 요청은 30분 후 만료되며 정기 정리 시 삭제됩니다. 회원 정보는 탈퇴 처리 시까지 보관합니다. 신청 기록 보관: 운영 기준 확정 전 — 자동 삭제 안 함. 동의를 거부할 수 있으나 회원가입과 회원 전용 서비스는 이용할 수 없습니다. 현재는 시험 운영으로 가상 정보만 사용해 주세요.</p></details>
+    <label><input type="checkbox" name="agree" value="yes" required> 위 개인정보 수집·이용에 동의합니다.</label>
+    <button type="submit">인증 메일 보내기</button></form>
+            <nav><a href="https://su-pa-fa-mu.com/my-page/?redirect_to=https%3A%2F%2Fsu-pa-fa-mu.com%2F%3Fhpc_member%3Djoin">로그인</a><a href="https://su-pa-fa-mu.com/wp-login.php?action=lostpassword">비밀번호 찾기</a><a href="https://su-pa-fa-mu.com/">메인페이지</a></nav><p class="small">메일함 인증은 실명 또는 기관 소속 확인을 대신하지 않습니다.</p></main></body></html>

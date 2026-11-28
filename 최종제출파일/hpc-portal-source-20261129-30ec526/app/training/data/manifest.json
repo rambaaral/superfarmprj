@@ -1,0 +1,175 @@
+{
+ "_설명": "사용 교육·사용 모의의 판과 파일 해시, 불러오는 순서. 2026-11-25부터 이 저장소가 원본이다(P015) — 자산을 고치면 python tools/training_manifest.py [새 판]으로 해시와 판을 다시 적는다(해시는 손으로 고치지 않는다). 처음 판은 tools/sync_training.py가 옛 교육 플러그인에서 가져왔다.",
+ "version": "0.16.10",
+ "justbash_version": "3.6.1",
+ "source": {
+  "plugin": "(원본 개발 환경의 경로 — 제출본에서 지움)",
+  "edu": "(원본 개발 환경의 경로 — 제출본에서 지움)",
+  "sim_page": "(원본 개발 환경의 경로 — 제출본에서 지움)"
+ },
+ "styles": [
+  {
+   "handle": "hpc-training-shell",
+   "path": "sim-shell.css",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training",
+   "path": "training.css",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-xterm",
+   "path": "vendor/xterm.css",
+   "ver": "0.2.0"
+  }
+ ],
+ "scripts": [
+  {
+   "handle": "hpc-training-events",
+   "path": "engine/events.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-cluster",
+   "path": "engine/cli-cluster.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-missions",
+   "path": "engine/cli-missions.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-iris",
+   "path": "engine/cli-iris.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-story-missions",
+   "path": "engine/cli-story-missions.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-live",
+   "path": "runtime/live-run.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-engine",
+   "path": "engine/cli-engine.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-xterm",
+   "path": "vendor/xterm.js",
+   "ver": "0.2.0"
+  },
+  {
+   "handle": "hpc-training-fit",
+   "path": "vendor/addon-fit.js",
+   "ver": "0.2.0"
+  },
+  {
+   "handle": "hpc-training-terminal",
+   "path": "ui/terminal-view.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-dialog",
+   "path": "ui/session-dialog.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-sftp",
+   "path": "ui/sftp-panel.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-shell",
+   "path": "ui/app-shell.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-explain",
+   "path": "ui/explain-pane.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-nano",
+   "path": "ui/nano-view.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-desk",
+   "path": "ui/desk-view.js",
+   "ver": "0.16.10"
+  },
+  {
+   "handle": "hpc-training-ui",
+   "path": "ui/simulator.js",
+   "ver": "0.16.10"
+  }
+ ],
+ "sim_inner_html": "<div id=\"hpc-sim-app\"></div><div class=\"hpc-sim-fallback\"><h2>연습 안내</h2><p>로그인 노드에 접속한 터미널에서 사용 교육 2장(리눅스 CLI)과 3장(PBS·ALPS 작업)의 명령을 연습합니다. 명령 예시: <code>pwd</code>, <code>ls -l</code>, <code>qsub job_basic.pbs</code>. 화면이 시작되지 않으면 새로고침하세요.</p><noscript><p>JavaScript가 꺼져 있어 대화형 연습을 쓸 수 없습니다. 사용 교육의 설명과 명령 예시를 읽어 주세요.</p></noscript></div>",
+ "php": {
+  "hpc-training.php": "32d40b061000dadc85d6b61d73597dda1a62667c70a6846865d6956196ddb5ab",
+  "includes/access.php": "7107dc9b07708281fe117ec157faf16149dfb28c545ca9be34929cdd14d5312b",
+  "includes/admin.php": "1b7871a6fb066565bf1d2b8131b252750cbb42c8f56fa8160dd3b8db31ffde30",
+  "includes/edu.php": "7914212c2d5a78dbe58e72887cea00eac0d6b2d4c41ae070977c7c0298d6583e",
+  "includes/facts.php": "122e16ab938be74beb2b6fde3efd959aefb2a681313a814b90434dc8de7db0f5",
+  "includes/live.php": "59f586baf256c60998ef5601d180845c26e9aff0d44fc4e6e66350f3fa0df00b",
+  "includes/render.php": "f87df1b70eb4662880db04c56e330e5cdd380bc90d7a828219064e6fa113d169"
+ },
+ "files": {
+  "static": {
+   "edu/edu.css": "54bd28a6bf9b8ff2de549cef53c37dc153fea0796a1022dd0a829a4ba7db08e6",
+   "edu/edu.js": "5338b3301d6d36d6c13c764fcc752083beb0796931ac816bc82163d322a029c3",
+   "engine/cli-cluster.js": "71b3b5789cdcca80fe572ccf431a259e10f9d4f31509d3af90ea94cc36079cdc",
+   "engine/cli-engine.js": "233f0f26cfa14bac2c6ffc03212c0855dfa9fc7fd3290949a1c15af6740f850e",
+   "engine/cli-iris.js": "dcd5f7c5a7a775ffbe57d733a5c126b5480dd9d7afaec55a1344e3de700af4b2",
+   "engine/cli-missions.js": "2cb8be52da40b3b8a1937c684251a383ef4b583631ccbb7c48950269e0f8b042",
+   "engine/cli-story-missions.js": "087faa1f6dcc4de26e05f7d29993e8b965189a8288d71f105c59ab4abc59bb23",
+   "engine/events.js": "9ce6f932e53d235f176cc39a9eb454c0a6d24baf36a217e1c886902927b68204",
+   "runtime/live-run.js": "86670c594d5e3f596c0565fffe4f0f71271179cc55fd714e1bc3df4be4d78344",
+   "runtime/py-worker.js": "95402abd8a5756cd9789ba0913b492bd2807bd4e514a9852473b4872d133f899",
+   "sim-shell.css": "86a8eacebaf8837b0247f69f6c2a4aea356c2660461c7455b212e87d4569f757",
+   "training.css": "84009db5cf0539796460d09fcc686e2dbb848cc3d61a4320210b4f27f9fe08fb",
+   "ui/app-shell.js": "06ecc740c9e67ae627dab7c755a89c237905f4159f785d9ff5e2200d5b2a6d01",
+   "ui/desk-view.js": "5fb2736b7273a18f33f47b8d676a88556ceb3f03574dfd45ffad56e892730620",
+   "ui/explain-pane.js": "ee028b8b607d4f74230cec85b7c6575949a3f95ae89ccd71684e14bd050164ad",
+   "ui/nano-view.js": "7dd97c41615b971dc278a90244907a09140834d501ed3a9cf639b19c8bec8c62",
+   "ui/session-dialog.js": "7cf03bf998aa17ba0da709e47f128837e92ff211a9264e3ecb1bae33e611f56b",
+   "ui/sftp-panel.js": "a3d13058be52620d6d63fe1da0a50252e30b40837b50e2398851110150dd2c0e",
+   "ui/simulator.js": "540f34a8190b61e66c2e3f3249c2f7ca2606c4fc8c874e0588c1911457c3a72b",
+   "ui/terminal-view.js": "a24bd17c60343a906675ef7a402c61a564ff162a5a4a8aaa87f6c154333f3506",
+   "ui/training-page.js": "17913df94d2dab93563ecc6df0e6b830f5acad5220cd278f5762733e9a6c9d14",
+   "vendor/addon-fit-LICENSE.txt": "e256f01188af527e4d06d21d06fbf785ae9c50d4b328bf03cbe0ba7f0aa4228f",
+   "vendor/addon-fit.js": "ba3ea256ce0620a0992a197d6c9baea64823fc93d8da07a9e366ca9943c18527",
+   "vendor/just-bash-LICENSE.txt": "7c837810ed97006a4a64bc65cab69ae1cae940fdfe08399675d6cb53d2f80441",
+   "vendor/just-bash-THIRD-PARTY.txt": "333257dad800229e9d6c43c18a6615629d0df83f911f37da6b5b9673179915e7",
+   "vendor/just-bash.js": "ea00b45eed8bd2cdc67fd6cd61f4ad2787e21aa8e5faf3c873b04f70c2b491d0",
+   "vendor/xterm-LICENSE.txt": "b569f629d00f2626a8100df2a1798210535621e42164dfd426a6fe5aac7b0ccd",
+   "vendor/xterm.css": "854a7c0fb70e8b1a083c16797ab827299fb18744f5ad34f227b48337e33293c6",
+   "vendor/xterm.js": "14903579ff54664cd72f8e8699e6961a6272c21863ec1c3b118cdc8af5d4a972"
+  },
+  "data": {
+   "explain/commands.json": "9011f5d7e9d4b32e703fa85fb6db5b4203227bf30ee8aee1605106f264aba3af",
+   "images/analysis.json": "9c67a91377c2c9e3c989cc3fb3d4620d6f76f8a343e72b610b8a0181fb5fec19",
+   "profiles/analysis-server.json": "dd478e13f7c688684b81af9d0a0a0b8eec93b231d1dbc72eb0510a9aa03918e8",
+   "profiles/compute-job.json": "d379cbc999517804de2d99a44bb86825a2d2254569229edd97c288a7d1679908",
+   "profiles/pbs.json": "0c3b051dab8ba06f6d90002984eb7eea09e43040180f37c6ecf6e492c29fd171",
+   "profiles/slurm.json": "b8eb0db3220e588b9a00bf58e43585f47eace03ba03c580ad694e89a4083e7b0",
+   "training-facts.json": "272ca88b531e460bc231469894a85620152d54f3117935e50707dcfeab79f1d5"
+  },
+  "pages": {
+   "ch1.html": "f11b118f447d16f7178cf990cb07163bfb995e94bb461da3dad9ab7bab5b85ed",
+   "ch2.html": "278430a13b88c0a99ad4d9c239168760183ab41a9f42af773ce14be7dcbe89cb",
+   "ch3.html": "4c7b7047d325f59e995cab3a15dbf1ee2dc12facab13ad72e8486d7d156ae656",
+   "ch4.html": "422a4e1c66a86275e4b4bf665f581083292eb67f42fab02837c5f86aab60a197",
+   "home.html": "1e83528aa8267b34b011a05fcd4c08cf34d4e748cf86aa20ac7feacb37eef654",
+   "manifest.json": "8d09c0cdca622cea930ef3de5e51863632098a7a08da78519645fbdcaa06d187",
+   "sim.html": "f0894f47a8b2a90df102addda159c142acc06aaa0654a283b2c97aab67aafc1f"
+  }
+ }
+}

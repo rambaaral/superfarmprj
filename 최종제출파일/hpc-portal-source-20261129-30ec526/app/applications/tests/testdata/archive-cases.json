@@ -1,0 +1,376 @@
+{
+ "cases": [
+  {
+   "name": "selected-basic",
+   "gen": 1,
+   "hwpx_only": 0,
+   "decided_at": 1767193200,
+   "retention_until": 1798729200,
+   "purged_at": 1790000000,
+   "app": {
+    "id": 11,
+    "owner": 7,
+    "state": "selected",
+    "version": 5,
+    "receipt": "HPC-DEMO-000011",
+    "data": {
+     "account_type": "공동활용",
+     "organization": "가상대학교",
+     "department": "시험학과",
+     "position": "연구원",
+     "name": "홍길동",
+     "email": "tester@example.org",
+     "phone": "010-0000-0000",
+     "domains": [
+      "식량",
+      "미생물"
+     ],
+     "project": "시험용 가상 과제 A/B",
+     "project_no": "PJ-000001",
+     "purpose": "보관 묶음 대조 시험입니다.\n둘째 줄 <b>&amp;</b> \"따옴표\"",
+     "method": "https://example.org/a/b",
+     "nodes": 2,
+     "disk": 100,
+     "programs": "Python, R",
+     "account1": "tester01",
+     "account2": "tester02",
+     "privacy": "1",
+     "security": "1",
+     "date": "2026-11-23",
+     "approver": "김부서",
+     "fee": "free",
+     "_template_id": 1,
+     "_round": "r20270601000000",
+     "consent_version": "2027-H1-vf",
+     "consented_at": "2026-01-01 09:00:00",
+     "_usage_rules_version": "2026-10-22-v1",
+     "_usage_rules_at": "2026-01-01 09:00:00",
+     "_staff": {
+      "alloc_nodes": 2,
+      "alloc_disk": null,
+      "fee_final": "free",
+      "issued_account": "",
+      "at": "2026-01-03 09:00:00",
+      "by": 3
+     },
+     "_letter": {
+      "required": true,
+      "mode": "sent",
+      "sent_info": "문서번호 가상-1",
+      "sent_at": "2026-01-01 10:00:00",
+      "received_at": "2026-01-02 09:00:00",
+      "received_by": 3
+     },
+     "_versions": [
+      {
+       "n": 1,
+       "at": "2026-01-01 10:00:00",
+       "by": 7,
+       "changed": []
+      }
+     ]
+    },
+    "files": [
+     {
+      "token": "2ff8ce7b15424e80f5d5dcd568c370d816dfeff3",
+      "ext": "pdf",
+      "name": "서명본.pdf",
+      "at": "2026-01-02 10:00:00",
+      "type": "signed",
+      "sha256": "9ff872d75ac8906a4cb0b4ed67185fde52418f01b0e0035739fd018299e94a29"
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-01-01 09:00:00",
+      "by": 7,
+      "type": "save",
+      "text": "임시저장"
+     },
+     {
+      "at": "2026-01-01 10:00:00",
+      "by": 7,
+      "type": "submitted",
+      "text": "제출 · 제출본 1",
+      "submission": 1,
+      "changed": [],
+      "return": "submitted"
+     },
+     {
+      "at": "2026-01-01 11:00:00",
+      "by": 7,
+      "type": "amend_snapshot",
+      "text": "수정 전 제출본 보관",
+      "previous_state": "submitted",
+      "previous_data": {
+       "project": "예전 과제명",
+       "name": "홍길동"
+      }
+     },
+     {
+      "at": "2026-01-01 11:00:00",
+      "by": 7,
+      "type": "save",
+      "text": "과제명",
+      "previous_version": 2,
+      "previous_data": {
+       "x": 1
+      }
+     },
+     {
+      "at": "2026-01-02 09:00:00",
+      "by": 3,
+      "type": "received",
+      "text": "",
+      "internal": "내부 메모 가상"
+     },
+     {
+      "at": "2026-01-02 10:00:00",
+      "by": 3,
+      "type": "review",
+      "text": "검토 시작",
+      "message": "검토 시작"
+     },
+     {
+      "at": "2026-01-02 11:00:00",
+      "by": 3,
+      "type": "committee",
+      "text": ""
+     },
+     {
+      "at": "2026-01-03 09:00:00",
+      "by": 3,
+      "type": "staff",
+      "text": "담당자 확정 값 변경: 배정 승인량(노드)"
+     },
+     {
+      "at": "2026-01-03 10:00:00",
+      "by": 3,
+      "type": "selected",
+      "text": "선정 축하",
+      "message": "선정 축하",
+      "internal": "위원회 3/3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rejected-many-files",
+   "gen": 3,
+   "hwpx_only": 0,
+   "decided_at": 1780000000,
+   "retention_until": 1811536000,
+   "purged_at": 1800000000,
+   "app": {
+    "id": 12,
+    "owner": 8,
+    "state": "rejected",
+    "version": 9,
+    "receipt": "HPC-2027-000012",
+    "data": {
+     "account_type": "공동활용",
+     "organization": "가상대학교",
+     "department": "시험학과",
+     "position": "연구원",
+     "name": "홍길동",
+     "email": "tester@example.org",
+     "phone": "010-0000-0000",
+     "domains": [
+      "식량",
+      "미생물"
+     ],
+     "project": "둘째 과제",
+     "project_no": "PJ-000001",
+     "purpose": "보관 묶음 대조 시험입니다.\n둘째 줄 <b>&amp;</b> \"따옴표\"",
+     "method": "https://example.org/a/b",
+     "nodes": 2,
+     "disk": 100,
+     "programs": "Python, R",
+     "account1": "tester01",
+     "account2": "tester02",
+     "privacy": "1",
+     "security": "1",
+     "date": "2026-11-23",
+     "approver": "김부서",
+     "fee": "free",
+     "_template_id": 1,
+     "_round": "base",
+     "_usage_rules_version": "2026-10-22-v1",
+     "_usage_rules_at": "2026-05-01 09:00:00",
+     "_official_doc_no": "가상-2027-12",
+     "_correction": {
+      "by": 8,
+      "role": "applicant",
+      "at": "2026-06-01 09:00:00",
+      "reason": "다시 봐 주세요"
+     }
+    },
+    "files": [
+     {
+      "token": "04d268b4451f3202f22f24eba99df5f030e9c4f5",
+      "ext": "pdf",
+      "name": "signed.pdf",
+      "at": "2026-01-03 10:00:00",
+      "type": "signed",
+      "sha256": "9b03076e23493695303be266805a808981d3c8e2954eb586bc26859eca6b318a"
+     },
+     {
+      "token": "4497048ab92934181aceb750010b8d42cb83e6de",
+      "ext": "pdf",
+      "name": "공문.pdf",
+      "at": "2026-01-04 10:00:00",
+      "type": "official",
+      "sha256": "0e06f38200ed7e5c6c8c88cee80f03d7af54e18cdb27eed8e9c59eb9133f7ed7"
+     },
+     {
+      "token": "6b5f5cba62f22a22fc21405bb830f6316fcae124",
+      "ext": "hwp",
+      "name": "다시 서명.hwp",
+      "at": "2026-01-05 10:00:00",
+      "type": "signed",
+      "sha256": "ab8f6ab2c74f6f1d17f89c37cefdce6178debbf4941512bd547716c68cf47c25"
+     },
+     {
+      "token": "b2288df06dadbd352c84635f8f90148a5c14f82c",
+      "ext": "jpg",
+      "name": "추가.jpg",
+      "at": "2026-01-06 10:00:00",
+      "type": "extra",
+      "sha256": "500b020c57aeee99f62a93a3d5e4ecc28895e7a0f09eb28153c1167513644e85"
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-05-01 10:00:00",
+      "by": 8,
+      "type": "submitted",
+      "text": "제출 · 제출본 1",
+      "submission": 1,
+      "changed": [],
+      "return": "submitted"
+     },
+     {
+      "at": "2026-05-02 10:00:00",
+      "by": 3,
+      "type": "needs_revision",
+      "text": "사유: 서명·날인 누락\n다시 내 주세요",
+      "reason": "서명·날인 누락",
+      "message": "다시 내 주세요",
+      "revision": {
+       "due": "2026-05-10",
+       "return": "submitted"
+      }
+     },
+     {
+      "at": "2026-05-03 10:00:00",
+      "by": 8,
+      "type": "submitted",
+      "text": "제출 · 제출본 2 (바뀐 항목 1개)",
+      "submission": 2,
+      "changed": [
+       "과제명"
+      ],
+      "return": "submitted"
+     },
+     {
+      "at": "2026-05-04 10:00:00",
+      "by": 3,
+      "type": "received",
+      "text": ""
+     },
+     {
+      "at": "2026-05-05 10:00:00",
+      "by": 3,
+      "type": "review",
+      "text": ""
+     },
+     {
+      "at": "2026-05-06 10:00:00",
+      "by": 3,
+      "type": "rejected",
+      "text": "사유: 기타\n자원 부족",
+      "reason": "기타",
+      "message": "자원 부족",
+      "internal": "내부 사유"
+     },
+     {
+      "at": "2026-06-01 09:00:00",
+      "by": 8,
+      "type": "correction_requested",
+      "text": "결과 정정 요청(신청인) · 사유: 다시 봐 주세요"
+     }
+    ]
+   }
+  },
+  {
+   "name": "withdrawn-hwpx-only",
+   "gen": 1,
+   "hwpx_only": 1,
+   "decided_at": 1790000000,
+   "retention_until": 1821536000,
+   "purged_at": 1810000000,
+   "app": {
+    "id": 13,
+    "owner": 9,
+    "state": "withdrawn",
+    "version": 3,
+    "receipt": "HPC-TEST-000013",
+    "data": {
+     "account_type": "공동활용",
+     "organization": "가상대학교",
+     "department": "시험학과",
+     "position": "연구원",
+     "name": "홍길동",
+     "email": "tester@example.org",
+     "phone": "010-0000-0000",
+     "domains": [
+      "식량",
+      "미생물"
+     ],
+     "project": "셋째 과제",
+     "project_no": "PJ-000001",
+     "purpose": "보관 묶음 대조 시험입니다.\n둘째 줄 <b>&amp;</b> \"따옴표\"",
+     "method": "https://example.org/a/b",
+     "nodes": 2,
+     "disk": 100,
+     "programs": "Python, R",
+     "account1": "tester01",
+     "account2": "tester02",
+     "privacy": "1",
+     "security": "1",
+     "date": "2026-11-23",
+     "approver": "김부서",
+     "fee": "free",
+     "_round": "r 2027/한-1_x"
+    },
+    "files": [
+     {
+      "token": "e859831ad4557bd4812e3d76af18e002026b7adf",
+      "ext": "hwpx",
+      "name": "signed.hwpx",
+      "at": "2026-01-07 10:00:00",
+      "type": "signed",
+      "sha256": "7c69c90a86f07fdcc18957cffcc44c6eec5d8306e9d52186ccddb3a30e1da9ae"
+     }
+    ],
+    "history": [
+     {
+      "at": "2026-07-01 10:00:00",
+      "by": 9,
+      "type": "submitted",
+      "text": "제출 · 제출본 1",
+      "submission": 1,
+      "changed": [],
+      "return": "submitted"
+     },
+     {
+      "at": "2026-07-02 10:00:00",
+      "by": 9,
+      "type": "withdrawn",
+      "text": "신청인 철회 · 사유: 가상 사유"
+     }
+    ]
+   }
+  }
+ ]
+}

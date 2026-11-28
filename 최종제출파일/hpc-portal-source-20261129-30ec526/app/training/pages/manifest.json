@@ -1,0 +1,42 @@
+{
+ "home": {
+  "url": "/usage-training/",
+  "title": "사용 교육",
+  "slug": "usage-training",
+  "file": "home.html",
+  "bytes": 9289,
+  "sha256": "1e83528aa8267b34b011a05fcd4c08cf34d4e748cf86aa20ac7feacb37eef654"
+ },
+ "ch1": {
+  "url": "/usage-training/supercomputer/",
+  "title": "1장. 슈퍼컴퓨터의 이해와 구조",
+  "slug": "supercomputer",
+  "file": "ch1.html",
+  "bytes": 49001,
+  "sha256": "f11b118f447d16f7178cf990cb07163bfb995e94bb461da3dad9ab7bab5b85ed"
+ },
+ "ch2": {
+  "url": "/usage-training/linux-cli/",
+  "title": "2장. 리눅스 CLI와 HPC 환경",
+  "slug": "linux-cli",
+  "file": "ch2.html",
+  "bytes": 82809,
+  "sha256": "278430a13b88c0a99ad4d9c239168760183ab41a9f42af773ce14be7dcbe89cb"
+ },
+ "ch3": {
+  "url": "/usage-training/pbs-alps/",
+  "title": "3장. PBS 및 ALPS 작업 실행",
+  "slug": "pbs-alps",
+  "file": "ch3.html",
+  "bytes": 58190,
+  "sha256": "4c7b7047d325f59e995cab3a15dbf1ee2dc12facab13ad72e8486d7d156ae656"
+ },
+ "ch4": {
+  "url": "/usage-training/python-r/",
+  "title": "4장. Python·R로 Iris 데이터 다루기",
+  "slug": "python-r",
+  "file": "ch4.html",
+  "bytes": 49049,
+  "sha256": "422a4e1c66a86275e4b4bf665f581083292eb67f42fab02837c5f86aab60a197"
+ }
+}

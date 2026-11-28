@@ -1,0 +1,4 @@
+{% extends "page.html" %}{% load portal %}
+{% block title %}{% t "t031cc1a11008e15844de" as heading %}{% if heading %}{{ heading }}{% else %}페이지를 찾을 수 없습니다{% endif %} - {% t "t26bd551efdba9b898efe" %}{% endblock %}
+{% block body_class %}error404 {% endblock %}
+{% block page_main %}<h1>{% t "t031cc1a11008e15844de" %}</h1><p><a href="/">{% t "t8f04fd685b9a3d521f40" %}</a></p>{% endblock %}

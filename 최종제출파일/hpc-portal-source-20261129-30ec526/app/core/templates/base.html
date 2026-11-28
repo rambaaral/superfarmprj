@@ -1,0 +1,44 @@
+{% load static portal %}<!doctype html>
+<html lang="ko-KR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">{% hpct_copy_script %}<title>{% block title %}{% t "t26bd551efdba9b898efe" %}{% endblock %}</title>
+<meta name="robots" content="noindex, follow">
+<meta name="google" content="nositelinkssearchbox">
+{% block meta %}{% endblock %}<link rel="icon" href="{% static 'theme/assets/favicon.svg' %}?v=0.8.2" type="image/svg+xml">
+<link rel="icon" href="{% static 'theme/assets/favicon-32.png' %}?v=0.8.2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{% static 'theme/assets/apple-touch-icon.png' %}?v=0.8.2" sizes="180x180">
+{# 불러오는 순서는 운영(워드프레스 머리)과 같다: 워드프레스 인라인 스타일 → 테마 → mu-plugin 인라인 → 추가 CSS #}
+<link rel="stylesheet" href="{% static 'portal/core-inline.css' %}" media="all">
+{% block core_css %}{% endblock %}<link rel="stylesheet" id="hpc-portal-css" href="{% static 'theme/portal.css' %}" media="all">
+<link rel="stylesheet" id="hpc-font-css" href="{% static 'theme/assets/fonts/pretendard-gov-dynamic-subset.css' %}" media="all">
+<link rel="stylesheet" id="naas-original-css" href="{% static 'theme/naas/usr/_common/_css/common_2024.css' %}" media="all">
+<link rel="stylesheet" id="naas-responsive-css" href="{% static 'theme/naas/usr/_common/_css/responsive_2024.css' %}" media="all">
+<link rel="stylesheet" id="hpc-naas-adapter-css" href="{% static 'theme/naas-adapter.css' %}" media="all">
+{% block plugin_css %}{% endblock %}<link rel="stylesheet" id="hpcc-center-css" href="{% static 'theme/center-content.css' %}" media="all">
+{% block page_css %}{% endblock %}<link rel="stylesheet" href="{% static 'portal/hpc-mu-inline.css' %}" media="all">
+{# 「추가 CSS」: 홈 절반은 홈에서만, 하위 페이지 절반은 그 밖의 화면에서만(mu-plugin hpc-qa-fixes.php 7번 규칙) #}
+{% block custom_css %}<link rel="stylesheet" id="hpc-custom-css" href="{% static 'portal/custom-subpage.css' %}" media="all">{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}hpc-portal"><a class="skip-link" href="#main-content">{% t "t04eb17f495281d3d6f27" %}</a>
+<div class="gov_top" role="region" aria-label="사이트 안내"><div class="inner"><p class="gov_desc">{% t "tf073249ebcae9914b0d2" %}</p></div></div>
+<header id="header" class="site-header">
+<div class="wrap"><div class="logoWrap"><a id="logo" class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span aria-hidden="true"><small>{% t "site_brand_en" %}</small><strong>{% t "t26bd551efdba9b898efe" %}</strong></span><span class="screen-reader-text">{% t "tc08c21df2f26336ce2f7" %}</span></a></div>
+<ul id="topMenu"><li><a href="{{ account.my_page_url }}">{% t "t92926204706ba7315a5c" %}</a></li>{% if account.is_staff %}<li><a href="{{ account.admin_url }}">{% t "t78496a61deb74f2d0ad4" %}</a></li>{% endif %}<li>{% if account.logged_in %}<a href="{{ account.logout_url }}">{% t "t919c1b32322583720f00" %}</a>{% else %}<a href="{{ account.login_url }}">{% t "t6d253673db906e71d346" %}</a>{% endif %}</li>{% if not account.logged_in %}<li><a href="{{ account.join_url }}">{% t "te668cc2bec841912922f" %}</a></li>{% endif %}</ul>
+<button class="search-open" type="button" data-open-search>{% t "tc0df0750a68cf9e38429" %}</button>
+<button class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false"><span aria-hidden="true">☰</span>{% t "t22b9aee7bc5ce4f35ff0" %}</button></div>
+<nav id="primary-navigation" aria-label="{% t "taa1bd377d81d50503f1d" %}"><div id="gnb"><ul class="primary-links">
+{% for node in menus.primary %}
+<li>{% if node.children %}<button class="group-toggle" type="button" aria-expanded="false" aria-controls="nav-group-{{ node.id }}">{{ node.title }}</button>
+<div class="depth2" id="nav-group-{{ node.id }}"><ul>{% menu_list node.children %}</ul><div class="nav-description"><strong>{{ node.title }}</strong>{% if node.description %}<p>{{ node.description }}</p>{% endif %}</div></div>
+{% else %}{% menu_link node %}{% endif %}</li>{% endfor %}
+</ul></div></nav>
+</header>
+<dialog class="menu-search-dialog" aria-labelledby="menu-search-title"><div class="section-heading"><h2 id="menu-search-title">{% t "tc0df0750a68cf9e38429" %}</h2><button type="button" data-close-search aria-label="{% t "t1922a3fca8492cb06ce5" %}">✕</button></div><label for="menu-search-input">{% t "t13109d642c4a5ee2225b" %}</label><input type="search" id="menu-search-input" placeholder="{% t "t918db397f8c3b236d6e8" %}"><ul>{% for item in menus.search %}<li>{% menu_link item "" ' <span aria-hidden="true">→</span>' %}</li>{% endfor %}</ul><p data-search-empty hidden>{% t "t543af267688a93a7fd9e" %}</p></dialog>
+{% block main %}{% endblock %}
+<footer id="footer" class="site-footer">
+<div class="footer_quick"><div class="inner">{% for node in menus.primary %}<div class="group">{% if node.children %}<button type="button" aria-expanded="false">{{ node.title }}</button><div class="quick_detail"><div class="inner"><ul class="list">{% menu_list node.children %}</ul></div></div>{% else %}{% menu_link node %}{% endif %}</div>{% endfor %}</div></div>
+<div class="ftWrap"><div class="ftLogo"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>{% t "t26bd551efdba9b898efe" %}</strong></a></div><div class="ftInfo"><div class="addr"><p>{% t "t4f90ac2c138e1a6a43fb" %}</p><p>{% t "t1101ada2002e8bc3dbc2" %}</p></div><div class="linkArea"><div class="linkList">{% for item in menus.footer_links %}{% menu_link item %}{% endfor %}</div></div></div><div class="ftBottom"><p id="copyright">{% t "site_copyright" %}</p></div></div>
+</footer>
+<script id="hpc-portal-js" src="{% static 'theme/portal.js' %}"></script>
+<script id="hpcc-center-js" src="{% static 'theme/center-content.js' %}"></script>
+<script src="{% static 'portal/hpc-mu-inline.js' %}"></script>
+{% block scripts %}{% endblock %}</body></html>

@@ -1,0 +1,29 @@
+{% extends "accounts/auth_base.html" %}{% load portal %}
+{# 회원가입·이메일 인증(비로그인 → 메일 확인 → 이름·비밀번호). 2026-11-26 UI 다듬기(P026)부터 사이트 틀(auth_base → page.html) 안에 그린다.
+   양식의 칸 이름·op 값·주소는 그대로다. #}
+{% block meta %}<meta name="description" content="슈퍼컴퓨팅센터 포털 회원가입 화면입니다. 이메일 주소를 확인한 뒤 이름과 비밀번호를 정하면 이용신청과 사용 교육을 이용할 수 있습니다.">
+{% endblock %}
+{% block auth_title %}{{ heading }}{% endblock %}{% block crumb %}{{ heading }}{% endblock %}
+{% block heading %}{{ heading }}{% endblock %}
+{% block lead_box %}<p class="hpc-member-steps">{% t "t05c4183580cc910b6954" %}</p>{% endblock %}
+{% block body %}{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}{% if notice %}<p class="notice" role="status">{{ notice }}</p>{% endif %}
+    {% if show_form %}
+    <form method="post" action="/join/">{% csrf_token %}
+    <input type="hidden" name="op" value="{% if pending %}complete{% else %}request{% endif %}">
+    {% if pending %}
+      <p>{% t "t2d211899a64c685f5839" %}</p>
+      {% if pending.user_id %}<p>{% t "t5df918355143e9cef458" %}</p>
+      {% else %}<label for="member-name">{% t "t253d1510caf5362045ce" %}</label><input id="member-name" name="member_name" maxlength="60" autocomplete="name" required>
+      <label for="member-password">{% t "t4fa210a06f9faa90aadc" %}</label><input id="member-password" type="password" name="password" minlength="15" maxlength="128" autocomplete="new-password" required><p class="small">{% t "t86a1ce7afbe7c6fbff0b" %}</p>
+      <label for="member-confirm">{% t "t61081c91f5168899c42a" %}</label><input id="member-confirm" type="password" name="confirm" autocomplete="new-password" required>{% endif %}
+    {% else %}
+      {% if stale_link %}<p class="error">{% t "t314d7e8706d4c13b1e18" %}</p>{% endif %}
+      <label for="member-email">{% t "te9abda44c42a3a280e5e" %}</label><input type="email" id="member-email" name="email" maxlength="254" autocomplete="email" value="{% if logged_in %}{{ user.email }}{% endif %}" required {% if logged_in %}readonly{% endif %}>
+      <p class="small">{% t "t82105c76baf2d0a5ad56" %}</p>
+    {% endif %}
+    <details open><summary>{% t "t648278e2b154c1ebf1db" %}</summary><p>{{ privacy_text }}</p></details>
+    <label class="check"><input type="checkbox" name="agree" value="yes" required>{% t "t1c6e4a380fc220706d26" %}</label>
+    <button type="submit" class="button button-primary">{% if pending %}{% t "tfb957c50503ce3a27a0d" %}{% else %}{% t "t09695c61d177d44fe45d" %}{% endif %}</button></form>
+    {% elif not done %}<p class="notice">{% t "t3e5f17bb0203b0604e3c" %}</p><a class="button button-primary" href="/">{% t "t5f5cb379fde1cc7dd501" %}</a>{% endif %}{% endblock %}
+{% block nav %}{% if not logged_in %}<a href="{{ login_url }}">{% t "t6d253673db906e71d346" %}</a><a href="/password-reset/">{% t "t97e57997eea649a1f4eb" %}</a>{% elif verified %}<a href="/my-page/">{% t "t92926204706ba7315a5c" %}</a>{% endif %}{% endblock %}
+{% block after_nav %}<p class="small hpc-member-foot">{% t "tae0335242dabc460e2f7" %}</p>{% endblock %}

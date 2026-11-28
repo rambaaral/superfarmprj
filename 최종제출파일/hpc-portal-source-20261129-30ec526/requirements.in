@@ -1,0 +1,6 @@
+# 고정 판은 requirements.txt. 올릴 때는 이 파일을 고치고 docker/freeze.ps1로 다시 만든다.
+Django>=6.1,<6.2
+PyMySQL
+lxml
+whitenoise
+gunicorn

@@ -1,0 +1,120 @@
+/* 운영 「추가 CSS」의 홈 절반(운영 홈 HTML 2026-11-23). 바꾼 곳: 배경 사진 주소 1곳을 로컬 고정 자료로. */
+/* Main banner typography and contrast */
+.section.visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 32, 48, 0.75), rgba(10, 32, 48, 0.25) 65%, transparent);
+  pointer-events: none;
+}
+
+.section.visual .v_txt {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  margin: 0;
+  padding: 60px 5% 0;
+  font-family: "Pretendard GOV", "Malgun Gothic", sans-serif;
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.section.visual .v_txt,
+.section.visual .v_txt * {
+  color: #fff !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+.section.visual .v_txt {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+@media (max-width: 600px) {
+  .section.visual .v_txt {
+    padding: 44px 6% 0;
+    font-size: clamp(22px, 6vw, 28px);
+  }
+}
+
+/* Center introduction: official RDA facility photograph, KOGL Type 1 */
+.hpcc-center-slide .hpcc-center-art {
+  box-sizing: border-box;
+  padding: 28px 30px 58px;
+  justify-content: center;
+  align-items: flex-start;
+  color: #fff;
+  background-image: linear-gradient(90deg, rgba(8,29,46,.94) 0%, rgba(8,29,46,.78) 44%, rgba(8,29,46,.18) 100%), url("img/농촌진흥청_슈퍼컴퓨터_공식사진.webp");
+  background-position: center, center;
+  background-size: cover, 112% auto;
+  background-repeat: no-repeat;
+}
+.hpcc-center-slide .hpcc-center-orbit { display: none; }
+.hpcc-center-slide .hpcc-center-kicker {
+  position: relative;
+  font-size: 0;
+  line-height: 16px;
+  letter-spacing: 0;
+  color: #cce7e6;
+  margin: 0 0 12px;
+}
+.hpcc-center-slide .hpcc-center-kicker::before {
+  content: "농촌진흥청 · 국립농업과학원";
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.hpcc-center-slide .hpcc-center-art strong {
+  color: #fff;
+  font-size: clamp(23px, 2.15vw, 30px);
+  line-height: 1.38;
+  letter-spacing: -.045em;
+  word-break: keep-all;
+  text-shadow: none;
+}
+.hpcc-center-slide .hpcc-center-art strong::after {
+  content: "농업·생명·보건 연구를 위한 초고성능컴퓨팅";
+  display: block;
+  margin-top: 10px;
+  color: #e1ebef;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -.02em;
+}
+.hpcc-center-slide .hpcc-center-link {
+  display: inline-flex;
+  width: auto;
+  align-self: flex-start;
+  margin-top: 16px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.5;
+  background: rgba(255,255,255,.06);
+}
+.hpcc-center-slide .hpcc-center-art::after {
+  content: "사진: 농촌진흥청 (2024) · 공공누리 제1유형";
+  position: absolute;
+  right: 16px;
+  bottom: 54px;
+  color: #fff;
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  padding: 3px 5px;
+  background: rgba(7,24,36,.56);
+  border-radius: 2px;
+}
+@media (max-width: 600px) {
+  .hpcc-center-slide .hpcc-center-art { padding: 22px 24px 58px; background-size: cover, cover; }
+  .hpcc-center-slide .hpcc-center-art strong { font-size: clamp(23px, 5.5vw, 30px); }
+  .hpcc-center-slide .hpcc-center-art::after { right: 12px; font-size: 7px; }
+}
+
+

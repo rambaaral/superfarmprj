@@ -1,0 +1,11 @@
+{% extends "page.html" %}{% load portal %}
+{# 사용 교육(홈·1–4장). 이메일 확인 회원 전용. 본문과 왼쪽 메뉴 아래 조각은 training/pages/*.html의 글자 그대로다(includes/edu.php). #}
+{% block title %}{{ page.title }} - {% t "t26bd551efdba9b898efe" %}{% endblock %}
+{% block page_css %}{% if is_edu %}<link rel="stylesheet" id="hpc-training-edu-css" href="{{ edu_css }}" media="all">
+{% endif %}{% endblock %}
+{% block body_class %}{{ body_class }}{% endblock %}
+{% block lnb_after %}{{ side }}{% endblock %}
+{% block page_title %}{{ page.title }}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{{ page.title }}</h1></div><div class="conBody page-body">{{ body }}</div>{% endblock %}
+{% block scripts %}{% if is_edu %}<script id="hpc-training-edu-js" src="{{ edu_js }}"></script>
+{% endif %}{% endblock %}

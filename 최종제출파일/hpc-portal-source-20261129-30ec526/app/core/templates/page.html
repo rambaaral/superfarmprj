@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load portal %}
+{# 하위 페이지 틀(테마 index.php의 홈이 아닌 갈래, 0.8.5): 왼쪽 메뉴(하위 페이지 펼침, 그 아래 자리 lnb_after = hp_lnb_after)
+   + 경로(메뉴에 없는 하위 페이지는 메뉴의 상위 페이지 링크를 끼운다) + 인쇄 단추 + 본문.
+   제목 줄(.page-heading h1)과 본문 감싸개(.conBody)는 화면마다 page_main에서 그린다(pages/standard.html 참고). #}
+{% block main %}<div id="container"><div class="wrap page-layout"><aside id="lnb" class="side-navigation"><h2 class="tit">{{ menus.context.title }}</h2><nav aria-label="{% t "ta4b2e8e6d8bbe778f6aa" %}"><ul class="depth01">{% menu_list menus.context.nodes True %}</ul></nav>{% block lnb_after %}{% endblock %}</aside>
+<main id="main-content" class="page-content" tabindex="-1"><div id="contents"><div class="pageInfo"><nav class="breadcrumb" aria-label="{% t "te282a8fa21a0b683f0cb" %}"><a href="/" aria-label="{% t "ta8ce0724326b833ac770" %}">{% icon "home" %}</a><span aria-hidden="true">›</span><span>{{ menus.context.title }}</span>{% if menus.context.parent %}<span aria-hidden="true">›</span><a href="{{ menus.context.parent.url }}">{{ menus.context.parent.title }}</a>{% endif %}<span aria-hidden="true">›</span><strong>{% block page_title %}{% endblock %}</strong></nav><button class="print-page" type="button" aria-label="{% t "tb6158fb93955685d117b" %}">{% icon "file" %}</button></div>
+{% block page_main %}{% endblock %}</div></main></div></div>{% endblock %}

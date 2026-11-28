@@ -1,0 +1,10 @@
+{
+ "_설명": "Q&A 답변 메일 대조 사례(가상 자료). answers는 담당자가 차례로 저장한 답변이다. PHP 기준값은 docs/m6/php-ref/qnaref.php가 만든다.",
+ "cases": [
+  {"name": "첫 답변", "uid": 23, "secret": false, "author_email": "asker@example.org", "answers": ["가상 답변입니다."]},
+  {"name": "비밀 질문의 첫 답변", "uid": 104, "secret": true, "author_email": "asker@example.org", "answers": ["여러 줄\n가상 답변"]},
+  {"name": "같은 답변을 다시 저장", "uid": 7, "secret": false, "author_email": "asker@example.org", "answers": ["가상 답변 A", "가상 답변 A"]},
+  {"name": "A → B → A", "uid": 15, "secret": false, "author_email": "asker@example.org", "answers": ["가상 답변 A", "가상 답변 B", "가상 답변 A"]},
+  {"name": "빈 답변", "uid": 16, "secret": false, "author_email": "asker@example.org", "answers": [""]}
+ ]
+}

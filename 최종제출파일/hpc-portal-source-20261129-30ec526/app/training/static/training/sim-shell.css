@@ -1,0 +1,510 @@
+﻿/* 0.4.0 GUI 개편(T015): 연습용 SSH 접속 프로그램 창(밝은 창틀 + 남색 제목 줄 + 어두운 탭 줄·터미널 칸).
+   테마 CSS가 이 파일보다 뒤에 오고 #container #contents h2(2,0,1)·#contents .page-body p(1,1,1)·button:not()×3(0,3,1)를 쓴다.
+   그래서 창 안 규칙은 #hpc-sim-root #hpc-sim-app .hpc-app-shell, 대화상자 규칙은 #hpc-dialog로 시작한다. !important는 [hidden]과 휴대폰 세션 종류 줄만. */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell,#hpc-dialog{--hpc-navy:#173a5b;--hpc-chrome:#eef2f6;--hpc-body:#f7f9fb;--hpc-rail:#e6ecf2;--hpc-line:#d3dae2;--hpc-line-strong:#9fb0c2;--hpc-ink:#182b40;--hpc-muted:#4b5565;--hpc-hover:#dde5ee;--hpc-press:#cfdbe7;--hpc-accent:#1f5fa8;--hpc-sel:#dbe8f6;--hpc-strip:#0f2236;--hpc-well:#122b42;--hpc-well-2:#183654;--hpc-well-ink:#edf5ff;--hpc-well-muted:#b9c7d6;--hpc-well-btn:#1d3b58;--hpc-mono:Consolas,"D2Coding",monospace}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell{--hpc-term-h:clamp(260px,50vh,480px);box-sizing:border-box;min-width:0;margin:0 0 16px;border:1px solid #8a99a9;border-radius:6px 6px 3px 3px;background:var(--hpc-body);color:var(--hpc-ink);font-size:14px;line-height:1.4;letter-spacing:normal;box-shadow:0 2px 8px #0f223614}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell :is(h3,h4,p,ul,ol,li,pre,form,fieldset,section,table,small){margin:0;padding:0;border:0;background:none;letter-spacing:normal;clear:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell :is(input,textarea,select,button){box-sizing:border-box;min-width:0;max-width:100%;font:inherit;letter-spacing:normal}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:28px;margin:0;padding:3px 10px;border:1px solid var(--hpc-line-strong);border-radius:3px;background:#fff;color:var(--hpc-ink);font-weight:400;line-height:1.3;text-align:left;text-decoration:none;white-space:normal;filter:none;cursor:pointer}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell button:hover{background:var(--hpc-hover)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-btn-primary{background:var(--hpc-navy);border-color:var(--hpc-navy);color:#fff;font-weight:600}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-btn-primary:hover{background:#1f4a73}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell svg.hpc-icon,#hpc-dialog svg.hpc-icon{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell [hidden],#hpc-dialog [hidden]{display:none!important}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell :focus-visible,#hpc-dialog :focus-visible{outline:3px solid #b76800;outline-offset:2px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell :focus:not(:focus-visible),#hpc-dialog :focus:not(:focus-visible){outline:none}
+/* 제목 줄 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell>h2{display:flex;align-items:center;gap:8px;min-height:32px;margin:0;padding:4px 12px;border:0;border-radius:5px 5px 0 0;background:var(--hpc-navy);color:#fff;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:normal}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell>h2 .hpc-title-note{color:#d6e2ee;font-weight:400}
+/* 메뉴 줄: 납작한 글자 단추, 펼친 목록은 바로 다음 형제 ul */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;padding:2px 4px;background:var(--hpc-chrome);border-bottom:1px solid var(--hpc-line)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav>div{position:relative}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav [data-hpc-menu]{min-height:26px;padding:2px 10px;border-color:transparent;background:transparent;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav [data-hpc-menu]:hover{background:var(--hpc-hover)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav [data-hpc-menu][aria-expanded=true]{background:var(--hpc-press);border-color:var(--hpc-line-strong)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav ul{position:absolute;left:0;top:100%;z-index:20;min-width:200px;padding:4px 0;list-style:none;background:#fff;border:1px solid var(--hpc-line-strong);border-radius:3px;box-shadow:0 4px 12px #0f223626}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav li button{justify-content:flex-start;width:100%;min-height:28px;padding:4px 16px;border:0;border-radius:0;background:transparent;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav li button:hover{background:var(--hpc-sel)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav>small{margin-left:auto;padding:0 8px;color:var(--hpc-muted);font-size:12px}
+/* 도구 막대: 아이콘 위 · 글자 아래, 묶음 사이 세로 선, 끝내기는 오른쪽 끝 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-toolbar{display:flex;align-items:stretch;gap:2px;padding:3px 6px;background:var(--hpc-chrome);border-bottom:1px solid var(--hpc-line-strong);overflow-x:auto;scrollbar-width:thin}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-toolbar>button{flex:none;flex-direction:column;gap:2px;min-width:56px;min-height:48px;padding:4px 6px;border-color:transparent;background:transparent;font-size:12px;line-height:1.2;text-align:center;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-toolbar>button svg.hpc-icon{width:20px;height:20px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-toolbar>button:hover{background:var(--hpc-hover);border-color:var(--hpc-line)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-toolbar>button[aria-pressed=true]{background:var(--hpc-press);border-color:var(--hpc-line-strong);box-shadow:inset 0 1px 2px #0f223626}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-toolbar :focus-visible{outline-offset:-3px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-tool-sep{flex:none;width:1px;margin:6px 4px;background:var(--hpc-line-strong)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-tool-spacer{flex:1 0 8px}
+/* 연습 전용 단추(지문 다른 연결 체험): 프로그램 도구와 구분되는 점선 칩. 밝은 막대용 · 어두운 칸용 따로 */
+/* 몸통: 사이드바(세로 아이콘 칸 + 창) | 가운데 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-body{display:flex;align-items:stretch;min-width:0;background:var(--hpc-body)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;flex:0 0 clamp(250px,36%,360px);width:auto;min-width:0;padding:0;background:#fff;border-right:1px solid var(--hpc-line-strong);overflow-wrap:anywhere}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar>[role=tablist]{grid-column:1;grid-row:1;align-self:stretch;display:flex;flex-direction:column;gap:2px;padding:4px 0;background:var(--hpc-rail);border-right:1px solid var(--hpc-line)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar [role=tab]{flex-direction:column;gap:2px;width:100%;min-height:52px;padding:4px 2px;border:0;border-radius:0;background:transparent;color:var(--hpc-muted);font-size:11px;text-align:center}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar [role=tab] svg.hpc-icon{width:20px;height:20px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar [role=tab]:hover{background:var(--hpc-hover);color:var(--hpc-ink)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar [role=tab][aria-selected=true]{background:#fff;color:var(--hpc-ink);font-weight:700;box-shadow:inset 3px 0 0 var(--hpc-accent)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar [role=tab]:focus-visible{outline-offset:-3px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar>[role=tabpanel]{grid-column:2;grid-row:1;min-width:0;padding:8px 6px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar>[role=tabpanel]>p{color:var(--hpc-muted)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell #hpc-side-panel-sessions h3{margin:0 0 6px;font-size:12px;font-weight:600;line-height:1.4;color:var(--hpc-muted)}
+/* 저장 세션 줄 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:6px;align-items:center;padding:3px 4px;border-radius:3px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row:hover{background:var(--hpc-chrome)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row>svg.hpc-icon{grid-column:1;grid-row:1 / span 2;color:var(--hpc-accent)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row .hpc-saved-connect{grid-column:2;grid-row:1;justify-content:flex-start;min-height:22px;padding:1px 2px;border:0;background:transparent;font-weight:600}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-sub{grid-column:2;grid-row:2;padding:0 2px;color:var(--hpc-muted);font-family:var(--hpc-mono);font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row>[data-hpc-menu-box]{grid-column:3;grid-row:1 / span 2;position:relative}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row [data-hpc-menu]{min-width:28px;padding:0;border-color:transparent;background:transparent;font-weight:700}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row [data-hpc-menu]:hover,#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row [data-hpc-menu][aria-expanded=true]{background:var(--hpc-press)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row [data-hpc-menu-box]>div{position:absolute;right:0;top:100%;z-index:20;display:flex;flex-direction:column;min-width:96px;padding:4px 0;background:#fff;border:1px solid var(--hpc-line-strong);border-radius:3px;box-shadow:0 4px 12px #0f223626}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row [data-hpc-menu-box]>div button{justify-content:flex-start;border:0;border-radius:0;background:transparent;padding:4px 14px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row [data-hpc-menu-box]>div button:hover{background:var(--hpc-sel)}
+/* SFTP 창 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pathbar{display:flex;align-items:center;gap:6px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pathbar label,#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-form label{margin:0;color:var(--hpc-muted);font-size:12px;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pathbar input,#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-form input{flex:1 1 100px;width:auto;height:28px;padding:2px 6px;border:1px solid var(--hpc-line-strong);border-radius:2px;background:#f0f3f6;box-shadow:inset 0 1px 2px #0f22361f;color:var(--hpc-ink);font-family:var(--hpc-mono);font-size:13px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-tools{display:flex;flex-wrap:wrap;gap:2px;padding:0 0 6px;border-bottom:1px solid var(--hpc-line)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-tools button{gap:4px;min-height:26px;padding:2px 6px;border-color:transparent;background:transparent;font-size:12px;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-tools button svg.hpc-icon{width:14px;height:14px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-tools button:hover{border-color:var(--hpc-line)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-tools button:is([aria-pressed=true],[aria-expanded=true]){background:var(--hpc-press);border-color:var(--hpc-line-strong);font-weight:600}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-form{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-form button{font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-table{max-height:var(--hpc-term-h);overflow:auto;border:1px solid var(--hpc-line-strong);background:#fff}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-table.is-drop,#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pc.is-drop{outline:3px dashed #b76800;outline-offset:-3px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp table{width:100%;border:0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp caption{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp th{position:sticky;top:0;z-index:1;padding:3px 6px;border:0;border-bottom:1px solid var(--hpc-line-strong);background:var(--hpc-chrome);color:var(--hpc-muted);font-size:12px;font-weight:600;text-align:left;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp td{height:26px;padding:0 6px;border:0;border-bottom:1px solid #edf0f3;color:var(--hpc-muted);font-family:var(--hpc-mono);font-size:12px;text-align:left;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp :is(th,td):nth-child(2){text-align:right}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp td:first-child{padding:0;color:var(--hpc-ink);font-family:inherit;font-size:13px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp td button{justify-content:flex-start;gap:6px;width:100%;min-height:26px;padding:2px 6px;white-space:nowrap;border:0;border-radius:0;background:transparent;color:inherit}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp td button:hover{background:transparent}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp td button[data-hpc-sftp-type=dir] svg.hpc-icon{color:#9a6200}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp td button:focus-visible{outline-offset:-3px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp tbody tr:hover{background:#f0f5fb}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp tbody tr.is-selected{background:var(--hpc-sel)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp tr.is-selected td:first-child{box-shadow:inset 3px 0 0 var(--hpc-accent)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp tr.is-selected td button{color:#102a43;font-weight:700}
+/* 내 PC 칸(아래 고정) */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pc{padding:4px 0 0;border-top:1px solid var(--hpc-line)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pc h4{margin:4px 0 2px;color:var(--hpc-muted);font-size:12px;font-weight:600;line-height:1.4}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pc ul{list-style:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pc li{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;padding:1px 2px;border-bottom:1px solid #edf0f3}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pcfile,#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-got{display:inline-flex;align-items:center;gap:4px;min-width:0;font-family:var(--hpc-mono);font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pcfile{cursor:grab}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pc button{flex:none;gap:4px;min-height:24px;padding:1px 8px;font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-pc button svg.hpc-icon{width:14px;height:14px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-options{display:flex;flex-direction:column;padding-top:4px;border-top:1px solid var(--hpc-line)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-options>span{display:flex;align-items:center;gap:6px;min-height:28px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-options input{flex:none;width:16px;height:16px;margin:0}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp-options label{margin:0}
+/* 가운데: 어두운 탭 줄이 터미널 칸에 붙는다 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-center{display:flex;flex-direction:column;flex:1 1 0;min-width:0;padding:0;background:var(--hpc-well)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs{display:flex;align-items:stretch;min-height:32px;background:var(--hpc-strip);overflow-x:auto;scrollbar-width:thin}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs [role=tablist]{display:flex;align-items:stretch;flex:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs [role=tab]{gap:6px;min-height:32px;padding:0 12px;border:0;border-top:2px solid transparent;border-right:1px solid #ffffff1f;border-radius:0;background:transparent;color:var(--hpc-well-muted);font-size:13px;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs [role=tab]:hover{background:#ffffff14;color:#fff}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs [role=tab][aria-selected=true]{background:var(--hpc-well);color:#fff;font-weight:700;border-top-color:#7db8ff}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs #hpc-center-tab-home[aria-selected=true]{background:var(--hpc-body);color:var(--hpc-ink);border-top-color:var(--hpc-accent)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs svg.hpc-icon{width:14px;height:14px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs .hpc-tab-close,#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs .hpc-tab-new{flex:none;min-width:32px;min-height:32px;padding:0 8px;border:0;border-radius:0;background:transparent;color:var(--hpc-well-muted);font-size:16px;line-height:1}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs .hpc-tab-close:hover,#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs .hpc-tab-new:hover{background:#ffffff1a;color:#fff}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-tabs :focus-visible{outline-color:#ffb547;outline-offset:-3px}
+/* 연결 상태 점: 탭(어두운 바탕)·상태 표시줄(밝은 바탕). 상태 이름은 상태 표시줄 글자가 알린다 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#8394a8}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-dot[data-hpc-dot=connected],#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-dot[data-hpc-dot=on]{background:#4cc38a}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-dot:is([data-hpc-dot=connecting],[data-hpc-dot=hostkey],[data-hpc-dot=login],[data-hpc-dot=auth-info],[data-hpc-dot=save-password]){background:#f5a524}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-dot[data-hpc-dot=timeout]{background:#e5484d}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell footer .hpc-dot{background:#6b7785}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell footer .hpc-dot:is([data-hpc-dot=connected],[data-hpc-dot=on]){background:#16a34a}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell footer .hpc-dot:is([data-hpc-dot=connecting],[data-hpc-dot=hostkey],[data-hpc-dot=login],[data-hpc-dot=auth-info],[data-hpc-dot=save-password]){background:#b45309}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell footer .hpc-dot[data-hpc-dot=timeout]{background:#dc2626}
+/* 홈 탭 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-home{min-height:calc(var(--hpc-term-h) + 28px);padding:16px;background:var(--hpc-body);color:var(--hpc-ink)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-home h3{margin:0 0 8px;font-size:15px;font-weight:600;line-height:1.4}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-home [data-hpc-home-new]{min-height:32px;margin:0 0 20px;padding:4px 14px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-home p{color:var(--hpc-muted)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-recent-sessions{max-width:560px;list-style:none;border:1px solid var(--hpc-line);background:#fff}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-recent-sessions li+li{border-top:1px solid #edf0f3}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-recent-sessions button{justify-content:flex-start;width:100%;padding:6px 10px;border:0;border-radius:0;background:transparent}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-recent-sessions button:hover{background:var(--hpc-sel)}
+/* 터미널 칸(작업 영역) */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-panels{min-width:0;background:var(--hpc-well)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-panels.is-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-panels .is-pair{padding-left:0;border-left:2px solid #2f4d6b}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-workspace{min-width:0;background:var(--hpc-well);color:var(--hpc-well-ink)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-workspace button{min-height:28px;padding:3px 12px;border:1px solid #ffffff38;background:var(--hpc-well-btn);color:var(--hpc-well-ink)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-workspace button:hover{background:#264b6e}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-workspace :focus-visible{outline-color:#ffb547}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-term-bar{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;min-height:28px;padding:2px 8px;background:#10253a;border-bottom:1px solid #ffffff1a;color:var(--hpc-well-muted);font-size:12px;line-height:1.35}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-term-bar p{color:inherit}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-term-bar [role=note]{padding:0 6px;border:1px solid #ffffff38;border-radius:3px;color:#ffd7a8}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-term-bar>button{order:1;margin-left:auto;min-height:24px;padding:1px 8px;font-size:12px;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-term-bar>[id^=hpc-sim-terminal-help]{order:2;flex-basis:100%}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-term-bar>[id^=hpc-sim-terminal-help]:only-child{flex-basis:auto}
+/* 연결 전 단계: 터미널과 같은 높이의 어두운 칸 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell section[data-hpc-state]{box-sizing:border-box;min-height:calc(var(--hpc-term-h) + 28px);padding:12px 14px;background:var(--hpc-well);color:var(--hpc-well-ink);font-family:var(--hpc-mono);font-size:13px;line-height:1.5}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell section[data-hpc-state]:focus-visible{outline-offset:-3px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell [data-hpc-state] p{margin:0 0 8px;color:inherit}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell [data-hpc-state] h3{margin:0 0 8px;color:#fff;font-size:15px;font-weight:700;line-height:1.4}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell [data-hpc-state] pre{margin:0 0 10px;padding:0;border:0;background:none;color:inherit;font:inherit;white-space:pre-wrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell [data-hpc-state=timeout] pre{color:#ffb4b4}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell [data-hpc-state] button{min-height:32px;margin:4px 8px 0 0;font-family:inherit}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-prompt-card{max-width:520px;margin:12px auto 0;padding:14px 16px;border:1px solid #ffffff2e;border-radius:4px;background:var(--hpc-well-2);box-shadow:0 4px 12px #0000004d}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-prompt-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-prompt-actions button{margin:0}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-save-warning{color:#ffd7a8}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-save-warning:empty{display:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-cursor{display:inline-block;width:.6em;height:1.1em;margin-left:4px;vertical-align:text-bottom;background:var(--hpc-well-ink)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-login-term{padding:0;background:transparent;color:#f2f5f8;font-family:Consolas,"D2Coding",monospace;max-width:100%}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-login-term pre{margin:0 0 6px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-login-term form{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-login-term label{color:inherit}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-login-term input{flex:1 1 140px;padding:4px;border:0;border-bottom:2px solid #c7d2dd;background:#0b1f31;color:#fff}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-login-term p{flex-basis:100%;margin:4px 0 0;color:#ffd7a8}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-login-term p:empty{display:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-login-term small{display:block;margin-top:6px;color:#d6dee6}
+/* 쉬운 입력 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-output{min-height:200px;max-height:var(--hpc-term-h);margin:0;padding:10px 12px;border:0;border-radius:0;background:var(--hpc-well);color:var(--hpc-well-ink);font-family:var(--hpc-mono);font-size:13px;line-height:1.45}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-cmdline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 8px;background:#10253a;border-top:1px solid #ffffff1a}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-cmdline label{color:var(--hpc-well-muted);font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-cmdline input{flex:1 1 160px;width:auto;height:30px;padding:2px 8px;border:1px solid #ffffff38;border-radius:2px;background:#0b1f31;color:#fff;font-family:var(--hpc-mono)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-actions{display:flex;flex-wrap:wrap;gap:6px;padding:2px 8px 8px;background:#10253a}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-actions button{font-family:var(--hpc-mono);font-size:12px}
+/* 작업 현황(밝은 아래 창) */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-job-panel{padding:10px 12px;border-top:1px solid var(--hpc-line-strong);background:var(--hpc-body);color:var(--hpc-ink);font-size:13px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-job-panel h3{margin:0 0 4px;font-size:13px;font-weight:700;line-height:1.4}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-job-panel p{margin:0 0 6px;color:var(--hpc-muted)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-job-panel button{margin:0 6px 6px 0;border-color:var(--hpc-line-strong);background:#fff;color:var(--hpc-ink);font-family:var(--hpc-mono);font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-job-panel button:hover{background:var(--hpc-hover)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-job-panel :focus-visible{outline-color:#b76800}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-job-panel pre{margin:4px 0 0;padding:6px 8px;border:0;border-radius:2px;background:var(--hpc-well);color:var(--hpc-well-ink);font-family:var(--hpc-mono);font-size:12px}
+/* nano: 터미널 칸과 같은 높이 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano{display:flex;flex-direction:column;height:var(--hpc-term-h);margin:0;padding:0;border:0;background:var(--hpc-well);color:var(--hpc-well-ink);font-family:var(--hpc-mono);font-size:13px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:3px 8px 6px;background:var(--hpc-well-ink);color:var(--hpc-well)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-top strong{text-align:center;line-height:1.6;padding-bottom:2px;overflow:visible}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-mod{justify-self:end;font-weight:700}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano textarea{flex:1 1 auto;width:100%;min-height:0;margin:0;padding:6px 8px;border:0;border-radius:0;background:#0b1f31;color:#fff;font-family:inherit;font-size:inherit;line-height:1.45;resize:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-status{margin:0;padding:1px 8px;color:#ffd7a8}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-status:empty{display:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-ask{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;color:#ffd7a8}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-find input{flex:0 1 220px;width:auto;height:26px;padding:1px 6px;border:1px solid #ffffff38;border-radius:2px;background:#0b1f31;color:#fff;font-family:inherit;font-size:inherit}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:3px 8px;border-top:1px solid #ffffff1a}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-keys{display:flex;flex-wrap:wrap;gap:4px 16px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-keys kbd{display:inline-block;margin:0 4px 0 0;padding:0 4px;border:0;border-radius:0;background:var(--hpc-well-ink);color:var(--hpc-well);font:inherit;font-weight:700;box-shadow:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-nano-actions{display:flex;flex-wrap:wrap;gap:6px}
+/* 상태 표시줄 · 원격 모니터링 줄 */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:28px;padding:4px 8px;background:var(--hpc-chrome);border-top:1px solid var(--hpc-line-strong);font-size:13px;overflow-wrap:anywhere}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell footer .hpc-sim-notice{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1 1 280px;min-width:0;color:var(--hpc-ink)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-connection{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-conn-state{font-weight:600}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-conn-engine{color:var(--hpc-muted);font-family:var(--hpc-mono);font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-conn-meta{color:var(--hpc-muted)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-alert{display:block;padding:2px 6px;border-left:4px solid #b76800;background:#fff8ec;color:#4a340c}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sim-alert:empty{display:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell footer [data-hpc-vpn]{margin-left:auto;min-height:26px;padding:2px 10px;font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell footer>small{color:var(--hpc-muted);font-size:12px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-monitor{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;padding:3px 8px;background:var(--hpc-chrome);border-top:1px solid var(--hpc-line);color:var(--hpc-ink);font-size:12px;font-variant-numeric:tabular-nums}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-monitor>span:not(.hpc-fact__tag){display:inline-flex;align-items:center;gap:5px;padding:0 10px;border-left:1px solid var(--hpc-line-strong)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-monitor>span:first-child{padding-left:0;border-left:0}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-monitor>span>span:first-child:not(:last-child){color:var(--hpc-muted)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-meter{display:inline-block;width:40px;height:6px;border-radius:1px;background:#d3dae2;overflow:hidden}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-meter>span{display:block;height:100%;background:var(--hpc-accent)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-monitor .hpc-fact__tag{margin-left:10px}
+/* 대화상자(세션·호스트 키·도움말·설정·파일 보기): 머리 줄 · 본문 · 오른쪽 정렬 단추 줄 */
+.hpc-session-dialog::backdrop{background:#15283b99}
+#hpc-dialog{box-sizing:border-box;width:min(640px,calc(100vw - 28px));max-height:90vh;overflow:auto;margin:auto;padding:0 16px 14px;border:1px solid #8a99a9;border-radius:6px;background:#fff;color:var(--hpc-ink);font-size:14px;line-height:1.45;box-shadow:0 12px 32px #0f22364d}
+#hpc-dialog :is(h2,h3,h4,p,ul,form,fieldset,section,table,pre){margin:0;padding:0;letter-spacing:normal}
+#hpc-dialog :is(input,select,textarea,button){box-sizing:border-box;max-width:100%;font:inherit;letter-spacing:normal}
+#hpc-dialog>h2{position:sticky;top:0;z-index:2;margin:0 -16px 14px;padding:8px 16px;border-bottom:1px solid var(--hpc-line);background:var(--hpc-chrome);color:var(--hpc-ink);font-size:15px;font-weight:600;line-height:1.4}
+#hpc-dialog p{margin:0 0 8px}
+#hpc-dialog h3{margin:0 0 4px;color:var(--hpc-muted);font-size:13px;font-weight:600;line-height:1.4}
+#hpc-dialog label{display:block;margin:0 0 3px;font-size:13px}
+#hpc-dialog input:not([type=checkbox]):not([type=radio]),#hpc-dialog select{width:100%;height:30px;padding:3px 8px;border:1px solid var(--hpc-line-strong);border-radius:2px;background:#fff;color:var(--hpc-ink)}
+#hpc-dialog select{width:auto;min-width:8ch}
+#hpc-dialog input:disabled{background:#eef1f4;color:#5b6b7b}
+#hpc-dialog input[type=checkbox]{width:16px;height:16px;margin:0}
+#hpc-dialog button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;margin:0;padding:4px 14px;border:1px solid var(--hpc-line-strong);border-radius:3px;background:#fff;color:var(--hpc-ink);font-weight:400;line-height:1.3;text-decoration:none;filter:none;cursor:pointer}
+#hpc-dialog button:hover{background:var(--hpc-hover)}
+#hpc-dialog .hpc-btn-primary{min-width:80px;background:var(--hpc-navy);border-color:var(--hpc-navy);color:#fff;font-weight:600}
+#hpc-dialog .hpc-btn-primary:hover{background:#1f4a73}
+#hpc-dialog .hpc-dialog-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:14px -16px -14px;padding:10px 16px;border-top:1px solid var(--hpc-line);background:var(--hpc-body)}
+#hpc-dialog .hpc-dialog-note{margin:10px 0 0;color:var(--hpc-muted);font-size:12px}
+#hpc-dialog [aria-invalid=true]{outline:2px solid #a42121;outline-offset:0}
+#hpc-dialog .hpc-session-error{margin:10px 0 0;color:#a42121}
+#hpc-dialog .hpc-session-error:empty{display:none}
+/* 세션 종류: 아이콘 칸. 라디오는 화면에서만 숨기고 포커스·선택은 그대로 */
+#hpc-dialog .hpc-session-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:6px 10px 10px;border:1px solid var(--hpc-line-strong);border-radius:3px}
+#hpc-dialog .hpc-session-kinds label{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:72px;min-height:56px;margin:0;padding:6px 4px;border:1px solid var(--hpc-line);border-radius:4px;background:#fff;font-size:12px;text-align:center;cursor:pointer}
+#hpc-dialog .hpc-session-kinds label svg.hpc-icon{width:22px;height:22px}
+#hpc-dialog .hpc-session-kinds input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
+#hpc-dialog .hpc-session-kinds label.is-checked{border-color:var(--hpc-accent);background:var(--hpc-sel);color:#102a43;font-weight:700;box-shadow:inset 0 0 0 1px var(--hpc-accent)}
+#hpc-dialog .hpc-session-kinds label:focus-within{outline:3px solid #b76800;outline-offset:2px}
+#hpc-dialog .hpc-session-kinds label.is-disabled{background:var(--hpc-body);color:#5b6b7b;cursor:not-allowed}
+#hpc-dialog .hpc-session-kinds p{flex-basis:100%;margin:2px 0 0;color:var(--hpc-muted);font-size:12px}
+/* 기본 SSH 설정: 호스트(넓게) / 사용자 이름 지정 / 사용자 · 포트 */
+#hpc-dialog .hpc-ssh-basic{display:grid;grid-template-columns:minmax(0,1fr) 10ch;gap:8px 12px;padding:6px 10px 10px;border:1px solid var(--hpc-line-strong);border-radius:3px}
+#hpc-dialog .hpc-field{min-width:0}
+#hpc-dialog .hpc-field-host,#hpc-dialog .hpc-field-specify{grid-column:1 / -1}
+#hpc-dialog .hpc-field-specify{display:flex;align-items:center;gap:6px}
+#hpc-dialog .hpc-field-specify label{margin:0}
+#hpc-dialog .hpc-session-kinds legend,#hpc-dialog .hpc-ssh-basic legend{padding:0 4px;color:var(--hpc-ink);font-size:13px;font-weight:600}
+/* 설정 탭(선택 탭은 색 말고도 굵은 글자·밑줄·위 4px 테두리, ui-tests 45·46행) */
+#hpc-dialog [role=tablist]{display:flex;flex-wrap:wrap;gap:2px;margin:14px 0 0}
+#hpc-dialog [role=tab]{min-height:30px;padding:3px 12px;border:1px solid var(--hpc-line-strong);border-bottom:0;border-radius:3px 3px 0 0;background:var(--hpc-chrome);color:var(--hpc-ink);font-weight:400;text-decoration:none}
+#hpc-dialog [role=tab][aria-selected=true]{position:relative;z-index:1;margin-bottom:-1px;padding-bottom:4px;border-top:4px solid var(--hpc-accent);background:var(--hpc-body);color:var(--hpc-navy);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#hpc-dialog [role=tabpanel]{min-height:96px;padding:10px 12px;border:1px solid var(--hpc-line-strong);background:var(--hpc-body)}
+#hpc-dialog .hpc-check{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+/* 호스트 키: 서버 지문 | 계정 안내문(가상) 나란히 */
+#hpc-dialog .hpc-hostkey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#hpc-dialog .hpc-hostkey section{padding:8px 10px;border:1px solid var(--hpc-line);border-radius:3px;background:var(--hpc-body)}
+#hpc-dialog .hpc-hostkey section p:last-child{margin:0}
+#hpc-dialog .hpc-fingerprint{padding:6px 8px;border:1px solid var(--hpc-line-strong);background:#f0f3f6;box-shadow:inset 0 1px 2px #0f22361f;font-family:var(--hpc-mono);font-size:13px;overflow-wrap:anywhere}
+/* 도움말 표 · 파일 보기 */
+#hpc-dialog .hpc-shortcuts{width:100%;border-collapse:collapse;font-size:13px}
+#hpc-dialog .hpc-shortcuts th,#hpc-dialog .hpc-shortcuts td{padding:4px 8px;border:1px solid var(--hpc-line);text-align:left;vertical-align:top}
+#hpc-dialog .hpc-shortcuts thead th{background:var(--hpc-chrome)}
+#hpc-dialog .hpc-shortcuts tbody th{font-family:var(--hpc-mono);font-weight:400}
+#hpc-dialog .hpc-shortcuts caption{font-weight:700}
+#hpc-dialog ul{margin:10px 0 0;padding-left:20px;list-style:disc}
+#hpc-dialog li{margin:2px 0;list-style:inherit}
+#hpc-dialog .hpc-sftp-view{max-height:60vh;overflow:auto;margin:0;padding:10px;background:var(--hpc-well);color:var(--hpc-well-ink);font-family:var(--hpc-mono);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#hpc-dialog .hpc-sftp-image{display:block;max-width:100%;height:auto;border:1px solid var(--hpc-line-strong)}
+/* S2-r3: 테마(common_2024.css의 caption, legend 규칙)가 legend·caption을 화면 밖으로 숨긴다. 세션 종류·기본 SSH 설정 범례와 단축키 표 제목은 보이게 되돌린다. */
+.hpc-session-kinds legend,.hpc-ssh-basic legend,.hpc-shortcuts caption{position:static;width:auto;height:auto;margin:0 0 4px;padding:0 4px;border:0;overflow:visible;clip:auto;white-space:normal}
+/* 폭별 */
+@media(max-width:1023px){#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-panels.is-split{grid-template-columns:minmax(0,1fr)}#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-panels .is-pair{border-left:0;border-top:2px solid #2f4d6b}}
+@media(max-width:680px){#hpc-sim-root #hpc-sim-app .hpc-app-shell{--hpc-term-h:min(60dvh,420px)}}
+@media(max-width:639px){
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-body{display:block}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar{display:block;width:auto;border-right:0;border-bottom:1px solid var(--hpc-line-strong)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar>[role=tablist]{flex-direction:row;padding:0;border-right:0;border-bottom:1px solid var(--hpc-line)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar [role=tab]{flex:1 1 0;flex-direction:row;gap:6px;min-height:36px;font-size:13px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-session-sidebar [role=tab][aria-selected=true]{box-shadow:inset 0 -3px 0 var(--hpc-accent)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-toolbar>button{min-width:48px;padding:4px 3px}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell nav>div:nth-last-of-type(-n+3) ul{left:auto;right:0}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp th:nth-child(3),#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp td:nth-child(3),#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp th:nth-child(4),#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-sftp td:nth-child(4){display:none}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-home{padding:12px}
+#hpc-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+#hpc-dialog .hpc-hostkey{grid-template-columns:minmax(0,1fr)}
+.hpc-session-kinds label.is-disabled{display:none!important}
+}
+@media(pointer:coarse){#hpc-sim-root #hpc-sim-app .hpc-app-shell :is(nav [data-hpc-menu],nav li button,.hpc-shell-tabs [role=tab],.hpc-tab-close,.hpc-tab-new,.hpc-sftp-tools button,.hpc-sftp td button,.hpc-saved-connect,.hpc-saved-row [data-hpc-menu],footer [data-hpc-vpn],.hpc-sftp-pc button,.hpc-term-bar>button){min-height:44px}#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-saved-row [data-hpc-menu]{min-width:44px}#hpc-dialog button{min-height:44px}}
+/* 0.4.0: 연습 방식 단추(0.16.0: 코스 A · 실습 | 코스 B · 실전 | 자유 실습) */
+.hpc-mode{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:0 0 8px}.hpc-sim-root .hpc-mode button{margin:0;border-radius:0;background:#fff;color:#173a5b;border:2px solid #173a5b}.hpc-sim-root .hpc-mode button:first-child{border-radius:6px 0 0 6px}.hpc-sim-root .hpc-mode button:nth-child(2){border-radius:0 6px 6px 0;border-left:0}.hpc-sim-root .hpc-mode button[aria-pressed=true]{background:#173a5b;color:#fff;font-weight:700}.hpc-sim-root .hpc-mode button[aria-disabled=true]{background:#e4e9ef;color:#4a5968;border-color:#65768a;cursor:not-allowed}.hpc-mode-lock{margin-left:10px;color:#4a5968}
+/* 0.4.0: 자유 실습 3×3 */
+.hpc-sandbox h2{font-size:1.2rem;margin-top:0}.hpc-sandbox-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.hpc-sandbox-lang h3{font-size:1rem;margin:4px 0}.hpc-sandbox-cell{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;border-top:1px solid #cbd5e1;padding:4px 0}.hpc-sandbox-name{flex:1 1 90px;font-weight:600}.hpc-sim-root .hpc-sandbox-cell button{min-height:36px;padding:4px 8px;margin:2px;font-size:.92em;display:inline-block;width:auto}
+/* 0.4.0: 해설 창(사용 교육·사용 모의 공통). 부제 없이 배치로 설명: 왼쪽 줄 목록, 오른쪽 설명. */
+.hpc-explain{border:1px solid #9eb3c9;border-radius:8px;padding:12px;margin:16px 0;background:#f8fafc;min-width:0}.hpc-explain[hidden]{display:none}.hpc-explain-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.hpc-explain h3{margin:0;font-size:1.05rem}.hpc-explain-body{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin-top:8px}
+.hpc-explain-lines{list-style:none;margin:0;padding:0;background:#122b42;color:#edf5ff;border-radius:6px;overflow-x:auto;font-family:Consolas,"D2Coding",monospace;font-size:.88em}.hpc-explain-lines li{display:block;margin:0;padding:0}.hpc-explain-lines li.is-plain{padding:1px 8px;white-space:pre;color:#c9d6e3}.hpc-explain-lines code{white-space:pre;background:none;color:inherit;font:inherit;padding:0}
+.hpc-explain .hpc-explain-lines button{display:block;width:100%;text-align:left;background:none;color:inherit;border:0;border-left:4px solid transparent;border-radius:0;margin:0;padding:1px 8px 1px 4px;min-height:24px;font:inherit;cursor:pointer;white-space:pre}.hpc-explain-lines button:hover{background:#1d4266}.hpc-explain-lines button[aria-current=true]{border-left-color:#ffb547;background:#1d4266}.hpc-explain .hpc-explain-lines button:focus-visible{outline:3px solid #ffb547;outline-offset:-3px}
+.hpc-explain-num{display:inline-block;min-width:2.2em;color:#9fb6cc;user-select:none}.hpc-explain-detail h4{margin:0 0 6px;font-size:1rem}.hpc-explain-detail h4:focus-visible{outline:3px solid #b66d00}.hpc-explain-syntax code{background:#e8edf2;color:#182b40;padding:2px 4px;border-radius:3px;white-space:pre-wrap}.hpc-explain-why strong{display:inline-block;font-size:.78em;border:1px solid #677483;border-radius:3px;padding:0 4px;margin-right:4px}
+.hpc-explain-chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.hpc-sim-root .hpc-explain-chips button{min-height:32px;padding:2px 8px;margin:0;background:#fff;color:#173a5b;border:1px solid #173a5b;font-family:Consolas,"D2Coding",monospace}.hpc-sim-root .hpc-explain-chips button[aria-pressed=true]{background:#173a5b;color:#fff}.hpc-explain-note{margin:6px 0}.hpc-explain-chips-title{font-size:1rem}
+@media(max-width:899px){.hpc-explain-body{grid-template-columns:minmax(0,1fr)}}
+/* 사용 교육(page 11) 3×3 갤러리 */
+.hpc-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.hpc-gallery-card{border:1px solid #9eb3c9;border-radius:8px;padding:12px;background:#f4f8fc;min-width:0}.hpc-gallery-card h3{margin:0 0 4px;font-size:1.05em}.hpc-gallery-card p{margin:4px 0}.hpc-training .hpc-gallery-card .hpc-explain-open{display:inline-block;margin-top:6px;background:#173a5b;color:#fff;border:0;border-radius:5px;padding:6px 10px;min-height:36px;cursor:pointer;font:inherit}
+.hpc-explain-static ol{list-style:none;padding:0;margin:6px 0;font-size:.9em}.hpc-explain-static li{border-top:1px solid #dbe3ec;padding:4px 0}.hpc-explain-static li code{display:block;white-space:pre-wrap;font-family:Consolas,"D2Coding",monospace}.hpc-explain-static li p{margin:2px 0}
+@media(max-width:1023px){.hpc-gallery{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:639px){.hpc-mode-lock{margin:4px 0 0;flex-basis:100%}}
+
+/* T020 「크게 보기」 레이어(D012·D013): 페이지 위를 덮는 바탕화면 + 작업 표시줄. 창 배치는 desk-view.js의 data-layout(wide·mid·phone). */
+html.hpc-desk-lock,html.hpc-desk-lock body{overflow:hidden!important}
+#hpc-sim-root .hpc-sim-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+#hpc-sim-root .hpc-sim-top .hpc-mode{margin:0}
+#hpc-sim-root #hpc-sim-app button.hpc-desk-open{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 12px;border:1px solid #173a5b;border-radius:6px;background:#fff;color:#173a5b;font-weight:700;cursor:pointer}
+#hpc-sim-root #hpc-sim-app button.hpc-desk-open:hover{background:#eef3f8}
+#hpc-sim-root #hpc-sim-app button.hpc-desk-open .hpc-icon{width:18px;height:18px}
+/* 연습 방식 단추: 고른 것 · 고르지 않은 것 · 잠김을 모양으로 구분(테마 단추 규칙보다 앞서게 id 범위) */
+#hpc-sim-root .hpc-mode button{background:#fff;color:#173a5b}
+#hpc-sim-root .hpc-mode button[aria-pressed=true]{background:#173a5b;color:#fff}
+#hpc-sim-root .hpc-mode button[aria-disabled=true]{background:#f1f3f5;color:#5b6573;border-style:dashed;cursor:not-allowed}
+#hpc-sim-root #hpc-sim-app .hpc-desk{--hpc-desk-bg:#1f4f7d;--hpc-desk-bar:#17202a;--hpc-desk-bar-ink:#eef3f8;--hpc-desk-bar-hover:#2a3746;--hpc-desk-title:#e8edf3;--hpc-desk-title-on:#cfe0f3;--hpc-desk-edge:#8a99a9;position:fixed;inset:0;z-index:100001;display:grid;grid-template-rows:minmax(0,1fr) auto;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;background:var(--hpc-desk-bg);color:#182b40;font-size:14px;line-height:1.4;box-sizing:border-box;overflow:hidden}
+#hpc-sim-root #hpc-sim-app .hpc-desk *,#hpc-sim-root #hpc-sim-app .hpc-desk *::before,#hpc-sim-root #hpc-sim-app .hpc-desk *::after{box-sizing:border-box}
+#hpc-sim-root #hpc-sim-app .hpc-desk:fullscreen{width:100%;height:100%}
+#hpc-sim-root #hpc-sim-app .hpc-desk-area{display:flex;gap:10px;min-height:0;padding:10px;overflow:hidden}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=wide] .hpc-desk-area{flex-direction:row}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=wide] .hpc-desk-side{display:flex;flex-direction:column;gap:10px;flex:0 0 340px;min-height:0}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=mid] .hpc-desk-area{flex-direction:column}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=mid] .hpc-desk-side{display:flex;flex-direction:row;gap:10px;flex:0 0 38%;min-height:0}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=phone] .hpc-desk-area{flex-direction:column;padding:6px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-side[hidden],#hpc-sim-root #hpc-sim-app .hpc-desk-win[hidden]{display:none!important}
+#hpc-sim-root #hpc-sim-app .hpc-desk-win{display:flex;flex-direction:column;flex:1 1 0;min-width:0;min-height:0;border:1px solid var(--hpc-desk-edge);border-radius:6px 6px 3px 3px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);overflow:hidden}
+#hpc-sim-root #hpc-sim-app .hpc-desk-win:focus{outline:3px solid #ffbf47;outline-offset:-3px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-titlebar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;min-height:32px;padding:2px 4px 2px 10px;background:var(--hpc-desk-title);border-bottom:1px solid var(--hpc-desk-edge)}
+#hpc-sim-root #hpc-sim-app .hpc-desk-win.is-active .hpc-desk-titlebar{background:var(--hpc-desk-title-on)}
+#hpc-sim-root #hpc-sim-app .hpc-desk-titlebar h2{display:flex;align-items:center;gap:6px;margin:0;padding:0;border:0;font-size:13px;font-weight:700;line-height:1.3;color:#182b40}
+#hpc-sim-root #hpc-sim-app .hpc-desk-titlebar .hpc-icon{width:16px;height:16px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-titlebar button.hpc-desk-min{min-width:32px;min-height:28px;margin:0;padding:0 8px;border:1px solid transparent;border-radius:3px;background:transparent;color:#182b40;font-weight:700;cursor:pointer}
+#hpc-sim-root #hpc-sim-app .hpc-desk-titlebar button.hpc-desk-min:hover{background:#d7e0ea;border-color:#9fb0c2}
+#hpc-sim-root #hpc-sim-app .hpc-desk-body{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 12px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-win[data-hpc-desk-win=ssh] .hpc-desk-body{padding:0;background:#dfe5ec}
+#hpc-sim-root #hpc-sim-app .hpc-desk .hpc-app-shell{margin:0;border:0;border-radius:0;box-shadow:none;--hpc-term-h:clamp(200px,calc(100dvh - 290px),1000px)}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=mid] .hpc-app-shell{--hpc-term-h:clamp(160px,calc(62dvh - 250px),700px)}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=phone] .hpc-app-shell{--hpc-term-h:clamp(200px,calc(100dvh - 300px),900px)}
+#hpc-sim-root #hpc-sim-app .hpc-desk .hpc-app-shell>h2{display:none}
+#hpc-sim-root #hpc-sim-app .hpc-desk .hpc-sim-example-banner,#hpc-sim-root #hpc-sim-app .hpc-desk .hpc-sim-risk{margin:0;padding:6px 10px;font-size:13px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-body h3{margin:0 0 6px;font-size:16px;color:#173a5b}
+#hpc-sim-root #hpc-sim-app .hpc-desk-goal{margin:0 0 10px;color:#2b3a4b}
+#hpc-sim-root #hpc-sim-app .hpc-desk-checklist{list-style:none;margin:0 0 10px;padding:0}
+#hpc-sim-root #hpc-sim-app .hpc-desk-checklist li{display:flex;gap:8px;align-items:baseline;margin:0;padding:5px 0;border-bottom:1px solid #e3e8ee}
+#hpc-sim-root #hpc-sim-app .hpc-desk-checklist li[data-done=true]{color:#1d6b3a}
+#hpc-sim-root #hpc-sim-app .hpc-desk-checklist li[data-done=true]>span:first-child{font-weight:700}
+#hpc-sim-root #hpc-sim-app .hpc-desk-pass{margin:10px 0 6px;font-weight:700;color:#1d6b3a}
+#hpc-sim-root #hpc-sim-app .hpc-desk-letter{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;margin:8px 0;padding:10px;border:1px solid #cdd6e0;background:#fbfcfd}
+#hpc-sim-root #hpc-sim-app .hpc-desk-letter dt{font-weight:700;color:#3a4a5c}
+#hpc-sim-root #hpc-sim-app .hpc-desk-letter dd{margin:0;overflow-wrap:anywhere}
+#hpc-sim-root #hpc-sim-app .hpc-desk-letter code{font-family:Consolas,"D2Coding",monospace;font-size:13px;background:none;padding:0}
+/* 작업 표시줄 */
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar{position:relative;display:flex;align-items:stretch;gap:2px;min-height:44px;padding:0 4px;background:var(--hpc-desk-bar);color:var(--hpc-desk-bar-ink)}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar button{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0 12px;border:0;border-radius:0;background:transparent;color:var(--hpc-desk-bar-ink);font-size:13px;font-weight:400;line-height:1.2;cursor:pointer;box-shadow:none}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar button:hover{background:var(--hpc-desk-bar-hover)}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar button:focus-visible,#hpc-sim-root #hpc-sim-app .hpc-desk button:focus-visible{outline:3px solid #ffbf47;outline-offset:-3px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-icon{width:18px;height:18px;stroke:currentColor}
+#hpc-sim-root #hpc-sim-app .hpc-desk-startbtn{font-weight:700!important}
+#hpc-sim-root #hpc-sim-app .hpc-desk-tasks{display:flex;align-items:stretch;gap:2px;min-width:0;overflow-x:auto}
+#hpc-sim-root #hpc-sim-app .hpc-desk-tasks button[aria-pressed=false]{color:#aab6c3}
+#hpc-sim-root #hpc-sim-app .hpc-desk-tasks button.is-active{background:#2c3c4e;box-shadow:inset 0 -3px 0 #6fb1ff}
+#hpc-sim-root #hpc-sim-app .hpc-desk-tray{display:flex;align-items:center;gap:2px;margin-left:auto}
+#hpc-sim-root #hpc-sim-app .hpc-desk-label{padding:0 8px;font-size:12px;color:#aab6c3;white-space:nowrap}
+#hpc-sim-root #hpc-sim-app .hpc-desk-tray .hpc-dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+#hpc-sim-root #hpc-sim-app .hpc-desk-start{position:absolute;left:0;bottom:100%;z-index:2;width:min(360px,100vw);max-height:min(70vh,640px);overflow:auto;padding:12px;background:#fff;color:#182b40;border:1px solid var(--hpc-desk-edge);border-radius:6px 6px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.3)}
+#hpc-sim-root #hpc-sim-app .hpc-desk-start .hpc-mode{margin:0 0 8px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-start h3{margin:10px 0 4px;font-size:14px;color:#173a5b}
+#hpc-sim-root #hpc-sim-app .hpc-desk-missions{display:flex;flex-direction:column;gap:4px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-missions button{justify-content:flex-start;text-align:left}
+@media(max-width:639px){
+ #hpc-sim-root #hpc-sim-app .hpc-desk-taskbar{flex-wrap:wrap}
+ #hpc-sim-root #hpc-sim-app .hpc-desk-taskbar button{padding:0 8px}
+ #hpc-sim-root #hpc-sim-app .hpc-desk-label{display:none}
+ #hpc-sim-root #hpc-sim-app .hpc-desk-tasks{order:3;flex-basis:100%}
+ #hpc-sim-root #hpc-sim-app .hpc-desk-tasks button{flex:1 1 0;justify-content:center}
+}
+@media(pointer:coarse){#hpc-sim-root #hpc-sim-app .hpc-desk-titlebar button.hpc-desk-min{min-width:44px;min-height:44px}}
+/* T020 보완: 크게 보기 안 아이콘·터미널 높이·연결 점 */
+#hpc-sim-root #hpc-sim-app .hpc-desk svg.hpc-icon{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#hpc-sim-root #hpc-sim-app .hpc-desk .hpc-sim-terminal{height:var(--hpc-term-h)}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-dot{background:#8a99a9}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-dot[data-hpc-dot=on]{background:#3ccf6e}
+#hpc-sim-root #hpc-sim-app .hpc-desk-body button.hpc-btn-primary{padding:8px 14px;border:0;border-radius:4px;background:#1f5fa8;color:#fff;font-weight:700}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar button{white-space:nowrap}
+@media(max-width:639px){#hpc-sim-root #hpc-sim-app .hpc-desk-tray{flex-wrap:wrap;justify-content:flex-end}#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar button{font-size:12px;min-height:40px}}
+#hpc-sim-root #hpc-sim-app .hpc-desk{grid-template-columns:minmax(0,1fr)}
+#hpc-sim-root #hpc-sim-app .hpc-desk .hpc-app-shell{min-width:0;width:100%;--hpc-term-h:clamp(180px,calc(100dvh - 360px),1000px)}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=mid] .hpc-app-shell{--hpc-term-h:clamp(150px,calc(62dvh - 300px),700px)}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=phone] .hpc-app-shell{--hpc-term-h:clamp(180px,calc(100dvh - 380px),900px)}
+#hpc-sim-root #hpc-sim-app .hpc-desk :is(h2,h3)::before,#hpc-sim-root #hpc-sim-app .hpc-desk :is(h2,h3)::after{content:none!important;display:none!important}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar{min-width:0}
+#hpc-sim-root #hpc-sim-app .hpc-desk-tray{flex-shrink:0}
+#hpc-sim-root #hpc-sim-app .hpc-desk :is(h2,h3){background:none!important;border:0!important;padding-left:0!important}
+@media(max-width:1023px){#hpc-sim-root #hpc-sim-app .hpc-desk-label{display:none}}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=mid] .hpc-app-shell{--hpc-term-h:clamp(140px,calc(62dvh - 340px),700px)}
+@media(max-width:639px){
+ #hpc-sim-root #hpc-sim-app .hpc-desk-tray{flex:1 1 0;min-width:0;flex-shrink:1;flex-wrap:wrap;justify-content:flex-end}
+ #hpc-sim-root #hpc-sim-app .hpc-desk-taskbar button{padding:0 6px}
+}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start button{display:flex;align-items:center;width:100%;min-height:36px;margin:0;padding:6px 10px;border:1px solid #cdd6e0;border-radius:4px;background:#f4f6f9;color:#182b40;font-size:14px;text-align:left;justify-content:flex-start;white-space:normal}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start button:hover{background:#e3eaf2}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start button:disabled{color:#7b8794;background:#f7f8fa;cursor:not-allowed}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start button[aria-current=step]{border-color:#1f5fa8;background:#dbe8f6;font-weight:700}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start .hpc-mode{flex-wrap:wrap}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start .hpc-mode button{width:auto;border:2px solid #173a5b;border-radius:0;background:#fff;color:#173a5b;font-weight:700}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start .hpc-mode button[aria-pressed=true]{background:#173a5b;color:#fff}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start .hpc-mode button[aria-disabled=true]{background:#f1f3f5;color:#5b6573;border-style:dashed}
+#hpc-sim-root #hpc-sim-app .hpc-desk-taskbar .hpc-desk-start #hpc-sim-reset{margin-top:10px;width:auto}
+/* T023: 확인 문제 대신 보이는 안내 줄(페이지·크게 보기 공통) */
+#hpc-sim-root .hpc-sim-notes{margin:10px 0 0;color:#2b3a4b}
+#hpc-sim-root .hpc-sim-notes p{margin:0 0 4px}
+/* S1.5(0.6.1): 데스크톱 전용 안내 */
+#hpc-sim-root .hpc-sim-desktop-only{border:2px solid #173a5b;background:#eef3f8;color:#1a1a1a;padding:12px 16px;border-radius:4px;margin:8px 0}#hpc-sim-root .hpc-sim-desktop-only[hidden]{display:none}#hpc-sim-root .hpc-sim-desktop-only__title{font-weight:700;margin:0 0 4px}#hpc-sim-root .hpc-sim-desktop-only p{margin:4px 0}
+#hpc-sim-root #hpc-sim-app[hidden]{display:none}
+/* 0.6.1 운03: 접속 정보(예시) — 크게 보기 창·새 세션 창 */
+#hpc-sim-root .hpc-desk-info,.hpc-session-info dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:6px 0}#hpc-sim-root .hpc-desk-info dt,.hpc-session-info dt{font-weight:600}#hpc-sim-root .hpc-desk-info dd,.hpc-session-info dd{margin:0;font-family:ui-monospace,Consolas,monospace}
+.hpc-session-info{margin:8px 0;border:1px solid #c9d3de;border-radius:2px;padding:4px 8px;background:#f7f9fb}.hpc-session-info summary{cursor:pointer;font-weight:600}.hpc-session-info p{margin:4px 0;font-size:.9em}
+.hpc-auth-card .hpc-auth-form{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hpc-auth-card .hpc-unused-password{min-width:14em}
+/* 0.14.0(D039): 자유 실습 명령 고르기(교재 2.6·3.6 모음) — 작은 코드 단추를 여러 줄로. 미션 할 일 칸. vi 명령 줄. */
+#hpc-sim-root #hpc-sim-app .hpc-sandbox-tools h3{margin:14px 0 6px;font-size:15px;font-weight:700}
+#hpc-sim-root #hpc-sim-app .hpc-sandbox-tools p{font-size:14px;line-height:1.6}
+#hpc-sim-root #hpc-sim-app .hpc-sandbox-quick{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+#hpc-sim-root #hpc-sim-app .hpc-sandbox-quick li{margin:0;padding:0}
+#hpc-sim-root #hpc-sim-app .hpc-sandbox-quick li::before{content:none}
+#hpc-sim-root #hpc-sim-app .hpc-sandbox-quick button{min-height:0;margin:0;padding:4px 8px;border:1px solid #9aafc1;border-radius:4px;background:#fff;color:#174e80;font-family:var(--hpc-mono,ui-monospace,Consolas,monospace);font-size:12px;font-weight:400;line-height:1.4;text-align:left;white-space:normal;word-break:break-all}
+#hpc-sim-root #hpc-sim-app .hpc-sandbox-quick button:hover{background:#edf3f9;border-color:#174e80}
+#hpc-sim-root #hpc-sim-app .hpc-sim-brief{margin:0 0 14px;padding:12px 16px;border:1px solid #dce4ec;border-radius:8px;background:#f8fafc}
+#hpc-sim-root #hpc-sim-app .hpc-sim-brief .hpc-desk-goal{margin:0 0 8px}
+#hpc-sim-root #hpc-sim-app .hpc-sim-hint summary{cursor:pointer;font-size:14px}
+#hpc-sim-root #hpc-sim-app .hpc-sim-hint ol.hpc-sim-hint-steps{margin:6px 0 0;padding-left:26px;font-family:var(--hpc-mono,ui-monospace,Consolas,monospace);font-size:13px;line-height:1.7;word-break:break-all}
+#hpc-sim-root #hpc-sim-app .hpc-sim-hint ol.hpc-sim-hint-steps li{margin:0;padding:0;list-style:decimal}
+#hpc-sim-root #hpc-sim-app .hpc-desk-redo{margin:6px 0;padding:4px 8px;border-left:4px solid #b76800;background:#fff8ec;color:#4a340c;font-size:13px;line-height:1.5}
+#hpc-sim-root #hpc-sim-app .hpc-sim-hint-tip{margin:4px 0 0;color:var(--hpc-muted,#4b5565);font-size:13px;line-height:1.5}
+#hpc-sim-root #hpc-sim-app .hpc-sim-hint p{margin:6px 0 0;font-family:var(--hpc-mono,ui-monospace,Consolas,monospace);font-size:13px;line-height:1.7;word-break:break-all}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-vi-cmd{display:flex;align-items:center;gap:4px;padding:2px 8px;background:#0b1f31;color:#fff;font-family:var(--hpc-mono,ui-monospace,Consolas,monospace)}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-vi-cmd input{flex:1 1 auto;min-height:0;margin:0;padding:2px 4px;border:0;border-radius:0;background:transparent;color:#fff;font:inherit}
+
+/* 0.14.1 미션과 진도 칸: 2장·3장·종합 묶음, 연습 기록 칸은 떨어뜨려 둔다. 전체 화면에서는 맨 왼쪽 열(.hpc-desk-rail). */
+#hpc-sim-root .hpc-sim-rail h2{margin:0 0 6px;font-size:1.15rem}
+#hpc-sim-root .hpc-sim-mgroup{margin:0 0 12px}
+#hpc-sim-root .hpc-sim-mgroup h3,#hpc-sim-root .hpc-sim-records h3{margin:12px 0 4px;font-size:.95rem;color:#173a5b}
+#hpc-sim-root .hpc-sim-rail button[data-hpc-mission]{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:36px;margin:4px 0;padding:6px 10px;border:1px solid #c9d3df;border-left:4px solid #c9d3df;border-radius:4px;background:#fff;color:#173a5b;font-weight:600;line-height:1.35;text-align:left;white-space:normal;filter:none}
+#hpc-sim-root .hpc-sim-rail button[data-hpc-mission]:hover{background:#eef4fa}
+#hpc-sim-root .hpc-sim-rail button[data-hpc-mission][aria-current=step]{border-left-color:#173a5b;background:#eef4fa;font-weight:700}
+#hpc-sim-root .hpc-sim-records{margin-top:18px;padding-top:10px;border-top:2px dashed #cbd5e1}
+#hpc-sim-root .hpc-sim-records button{display:block;width:100%;margin:4px 0;padding:5px 10px;border:1px solid #d8dee6;border-radius:4px;background:#f6f8fa;color:#4a5968;font-size:.9rem;font-weight:400;text-align:left}
+#hpc-sim-root .hpc-sim-records button:hover{background:#eef1f4;color:#173a5b}
+#hpc-sim-root #hpc-sim-app .hpc-desk-work{display:flex;gap:10px;flex:1 1 auto;min-width:0;min-height:0}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=wide] .hpc-desk-work{flex-direction:row}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=mid] .hpc-desk-work{flex-direction:column}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=mid] .hpc-desk-area{flex-direction:row}
+#hpc-sim-root #hpc-sim-app .hpc-desk-rail{flex:0 0 230px;min-height:0;overflow:auto;padding:10px 12px;background:#fff;border:1px solid #c9d3df;border-radius:6px;color:#14263a}
+#hpc-sim-root #hpc-sim-app .hpc-desk-rail .hpc-mode{display:flex;gap:4px;margin-bottom:10px}
+
+/* 0.14.1 미션과 진도 칸을 테마 왼쪽 메뉴(#lnb) 아래로. .hpc-sim-lnb는 #hpc-sim-root 밖이라 따로 꾸민다. */
+.page-layout:has(#lnb .hpc-sim-lnb) #lnb{align-self:stretch}
+#lnb .hpc-sim-lnb{margin-top:24px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;line-height:1.5}
+/* 0.16.10 칸을 화면에 붙인다(두 열 화면만). 테마가 body에 overflow:hidden을 둬서 sticky가 풀렸다 — 사용 교육(edu.css)처럼 이 페이지에서만 clip으로 바꾼다.
+   한 열(1024px 이하)에서는 칸이 본문 위에 놓이므로 붙이지 않는다(높이 한도·자체 스크롤은 전과 같다). 전체 화면(html.hpc-desk-lock)은 !important로 다시 hidden이 되고 칸도 비워진다. */
+body.hpc-portal:has(#hpc-sim-root){overflow:visible;overflow-x:clip}
+@media (min-width:1025px){#lnb .hpc-sim-lnb{position:sticky;top:16px}}
+#lnb .hpc-sim-lnb[hidden]{display:none}
+#lnb .hpc-sim-lnb aside{padding:14px 12px;border:1px solid #c9d3df;border-radius:6px;background:#fff}
+#lnb .hpc-sim-lnb h2{margin:0 0 4px;padding:0;border:0;font-size:18px;color:#14263a}
+#lnb .hpc-sim-lnb #hpc-sim-progress{margin:0 0 6px;font-size:14px;color:#4a5968}
+#lnb .hpc-sim-lnb .hpc-sim-mgroup{margin:0 0 10px}
+#lnb .hpc-sim-lnb h3{margin:10px 0 4px;font-size:15px;color:#173a5b}
+#lnb .hpc-sim-lnb button[data-hpc-mission]{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:34px;margin:4px 0;padding:5px 9px;border:1px solid #c9d3df;border-left:4px solid #c9d3df;border-radius:4px;background:#fff;color:#173a5b;font-size:14px;font-weight:600;line-height:1.35;text-align:left;white-space:normal;cursor:pointer}
+#lnb .hpc-sim-lnb button[data-hpc-mission]:hover{background:#eef4fa}
+#lnb .hpc-sim-lnb button[data-hpc-mission][aria-current=step]{border-left-color:#173a5b;background:#eef4fa;font-weight:700}
+#lnb .hpc-sim-lnb .hpc-sim-records{margin-top:14px;padding-top:8px;border-top:2px dashed #cbd5e1}
+#lnb .hpc-sim-lnb .hpc-sim-records button{display:block;width:100%;margin:4px 0;padding:5px 9px;border:1px solid #d8dee6;border-radius:4px;background:#f6f8fa;color:#4a5968;font-size:14px;text-align:left;cursor:pointer}
+#lnb .hpc-sim-lnb button:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+#hpc-sim-root .hpc-sim-layout.is-lnb{display:block}
+#lnb .hpc-sim-lnb .hpc-sim-rail>p{margin:4px 0;font-size:14px;color:#4a5968}
+#lnb .hpc-sim-lnb button[data-hpc-mission]:not(:focus-visible){outline:0;box-shadow:none}
+/* 0.16.0(D043) 코스 B: 동료 연구원 메시지·시스템 경고 배너, 잠긴 단계 */
+#hpc-sim-root .hpc-story-msg{margin:0 0 12px;padding:10px 14px;border-left:4px solid #174e80;background:#eef4fa;border-radius:4px}
+#hpc-sim-root .hpc-story-msg p{margin:0}
+#hpc-sim-root .hpc-story-from{font-size:13px;font-weight:700;color:#174e80}
+#hpc-sim-root .hpc-story-banner{margin:0 0 12px;padding:10px 14px;border:2px solid #b42318;background:#fef3f2;color:#7a271a;font-weight:700;border-radius:4px}
+#lnb .hpc-sim-lnb button[data-hpc-mission]:disabled,#hpc-sim-root .hpc-sim-rail button[data-hpc-mission]:disabled{background:#f3f5f7;color:#5d6b78;border-left-color:#e4e9ef;font-weight:400;cursor:not-allowed}
+
+/* 0.16.1 크기 조절 손잡이(전체 화면 창 경계·SFTP 칸). 끄는 동안 글자 선택 막음. */
+#hpc-sim-root .hpc-split{flex:0 0 8px;align-self:stretch;position:relative;background:transparent;touch-action:none;outline:none}
+#hpc-sim-root .hpc-split--x{cursor:col-resize;margin:0 -2px}
+#hpc-sim-root .hpc-split--y{cursor:row-resize;flex-basis:8px;margin:-2px 0}
+#hpc-sim-root .hpc-split::after{content:"";position:absolute;border-radius:2px;background:#9fb0c2;opacity:.55}
+#hpc-sim-root .hpc-split--x::after{left:3px;top:calc(50% - 20px);width:2px;height:40px}
+#hpc-sim-root .hpc-split--y::after{top:3px;left:calc(50% - 20px);height:2px;width:40px}
+#hpc-sim-root .hpc-split:hover::after,#hpc-sim-root .hpc-split.is-drag::after{opacity:1;background:#174e80}
+#hpc-sim-root .hpc-split:focus-visible{box-shadow:inset 0 0 0 3px #b45309;border-radius:3px}
+html.hpc-split-dragging,html.hpc-split-dragging *{user-select:none!important}
+#hpc-sim-root #hpc-sim-app .hpc-desk .hpc-desk-work{gap:2px}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=wide] .hpc-desk-area{gap:2px}
+#hpc-sim-root #hpc-sim-app .hpc-desk[data-layout=wide] .hpc-desk-side{gap:2px}
+#hpc-sim-root #hpc-sim-app .hpc-desk-win[data-hpc-desk-win=jobs] .hpc-desk-body{overflow:auto}
+#hpc-sim-root #hpc-sim-app .hpc-desk-win[data-hpc-desk-win=jobs] .hpc-job-panel{margin:0;border:0}
+#hpc-sim-root #hpc-sim-app .hpc-app-shell .hpc-shell-body > .hpc-split{margin:0}
+/* 0.16.4: 테마의 .conBody h2{color:… !important}가 SSH 창 제목 흰 글자를 덮어 대비 1.08:1이 되던 것을 바로잡음(QA 리포트 11/24 「제목 대비」). */
+#hpc-sim-root #hpc-sim-app .hpc-app-shell>h2{color:#fff!important}

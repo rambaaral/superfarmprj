@@ -1,0 +1,10 @@
+.env
+**/.env
+hpc-portal.env
+.git
+**/__pycache__
+**/*.pyc
+app/media
+app/private
+staticfiles
+dist

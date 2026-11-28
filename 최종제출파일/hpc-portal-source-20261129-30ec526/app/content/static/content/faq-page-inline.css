@@ -1,0 +1,59 @@
+/* 운영 FAQ 페이지 머리의 인라인 스타일(hpc-naas-adapter-inline-css). 운영 2026-11-24. 고친 곳 없음. */
+.hpc-support-ui{--support-navy:#003c78;--support-blue:#087da5;--support-pale:#edf4f8;color:#263747;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+#contents .hpc-support-ui h2,#contents .hpc-support-ui h3,.hpc-support-ui h2,.hpc-support-ui h3{background:none;border:0;box-shadow:none;padding:0;margin:0;color:#16324c;letter-spacing:-.035em;line-height:1.4}
+.hpc-support-ui h2:before,.hpc-support-ui h2:after,.hpc-support-ui h3:before,.hpc-support-ui h3:after{display:none!important;content:none!important}
+.hpc-support-ui p{margin:0;padding:0;color:#536574;font-size:16px;line-height:1.8;word-break:keep-all}
+.hpc-support-ui .support-hero{background:var(--support-pale);border-left:5px solid var(--support-navy);border-radius:14px;padding:34px 36px;margin-bottom:36px}
+.hpc-support-ui .support-eyebrow{display:block;font-size:12px;line-height:1.5;letter-spacing:.13em;font-weight:800;color:var(--support-navy);margin-bottom:14px}
+#contents .hpc-support-ui .support-hero h2,.hpc-support-ui .support-hero h2{font-size:29px;font-weight:800;color:var(--support-navy);margin:0 0 16px}
+.hpc-support-ui .support-route{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid #d5e2eb;color:#415d72;font-size:14px}
+.hpc-support-ui .support-route b{color:var(--support-blue);margin-right:6px;font-size:12px}
+.hpc-support-ui .support-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.hpc-support-ui .support-pills span{background:#fff;border:1px solid #d9e5ee;border-radius:30px;color:var(--support-navy);font-size:13px;font-weight:600;padding:6px 13px}
+.hpc-support-ui .support-section-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+#contents .hpc-support-ui .support-section-label h2,.hpc-support-ui .support-section-label h2{font-size:21px;font-weight:750}
+.hpc-support-ui .support-section-label>span{font-size:13px;color:#718292}
+.hpc-support-ui .support-faq-list{display:grid;gap:12px}
+.hpc-support-ui details.support-faq-item{margin:0;padding:0;border:1px solid #dbe4ec;border-radius:12px;background:#fff;overflow:hidden;transition:border-color .15s}
+.hpc-support-ui details.support-faq-item:hover{border-color:#93b6d0}
+.hpc-support-ui details.support-faq-item[open]{border-color:#7faac7;background:#f6f9fc}
+.hpc-support-ui .support-faq-item summary{display:flex;align-items:center;gap:16px;list-style:none;padding:21px 24px;cursor:pointer;margin:0;font-weight:700;line-height:1.5;color:#1b354c;background:transparent}
+.hpc-support-ui .support-faq-item summary::-webkit-details-marker{display:none}
+.hpc-support-ui .support-faq-item summary::marker{content:''}
+.hpc-support-ui .support-q{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#eaf3f8;color:var(--support-navy);font-size:20px;font-weight:800}
+.hpc-support-ui .support-question{display:grid;gap:3px;flex:1;font-size:17px;word-break:keep-all}
+.hpc-support-ui .support-category{font-size:11px;letter-spacing:.03em;color:#6e8394;font-weight:600}
+.hpc-support-ui .support-toggle{position:relative;flex:0 0 24px;width:24px;height:24px;margin-left:4px}
+.hpc-support-ui .support-toggle:before,.hpc-support-ui .support-toggle:after{content:'';position:absolute;background:#426680;border-radius:1px;left:5px;top:11px;width:14px;height:2px}
+.hpc-support-ui .support-toggle:after{transform:rotate(90deg);transition:transform .15s}
+.hpc-support-ui details[open] .support-toggle:after{transform:rotate(0)}
+.hpc-support-ui details[open] .support-q{color:#fff;background:var(--support-navy)}
+.hpc-support-ui .support-answer{display:flex;gap:16px;padding:22px 24px 26px;border-top:1px solid #dce7ef}
+.hpc-support-ui .support-a{display:grid;place-items:center;flex:0 0 38px;height:30px;font-size:18px;font-weight:800;color:var(--support-blue)}
+.hpc-support-ui .support-answer p{flex:1;font-size:15px}
+.hpc-support-ui .support-rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hpc-support-ui article.support-rule{display:flex;align-items:flex-start;gap:18px;border:1px solid #dbe4ec;border-radius:12px;background:#fff;margin:0;padding:26px}
+.hpc-support-ui .support-rule-number{flex:0 0 36px;font-size:21px;line-height:1.5;font-weight:800;color:#1684a7;letter-spacing:-.04em}
+#contents .hpc-support-ui .support-rule h3,.hpc-support-ui .support-rule h3{font-size:19px;font-weight:750;margin:1px 0 12px}
+.hpc-support-ui .support-rule p{font-size:15px;line-height:1.85}
+.hpc-support-ui article.support-rule-consent{grid-column:1/-1;border-color:#c6dae9;background:#f1f6fa}
+.hpc-support-ui .support-contact{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--support-pale);border-left:4px solid var(--support-navy);border-radius:12px;padding:28px 30px;margin-top:32px}
+.hpc-support-ui .support-contact .support-eyebrow{margin-bottom:8px}
+#contents .hpc-support-ui .support-contact h2,.hpc-support-ui .support-contact h2{font-size:21px;font-weight:750;margin-bottom:10px}
+.hpc-support-ui .support-contact p{font-size:14px}
+.hpc-support-ui .support-contact-actions{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.hpc-support-ui a.support-cta{display:inline-flex;align-items:center;justify-content:center;gap:20px;white-space:nowrap;text-decoration:none;background:var(--support-navy);color:white;border:1px solid var(--support-navy);border-radius:8px;padding:12px 20px;font-size:14px;font-weight:700;line-height:1.5;flex-shrink:0}
+.hpc-support-ui a.support-cta:hover{background:#002b58}
+.hpc-support-ui a.support-cta-outline{background:white;color:var(--support-navy)}
+.hpc-support-ui a.support-cta-outline:hover{background:#e1edf5}
+.hpc-support-ui summary:focus-visible,.hpc-support-ui a:focus-visible{outline:3px solid #0a89b4;outline-offset:3px}
+@media(max-width:760px){.hpc-support-ui .support-hero{padding:26px 24px}.hpc-support-ui .support-rule-grid{grid-template-columns:1fr}.hpc-support-ui .support-contact{flex-direction:column;align-items:flex-start}.hpc-support-ui .support-section-label>span{font-size:12px}}
+@media(max-width:480px){.hpc-support-ui .support-hero{padding:24px 20px}#contents .hpc-support-ui .support-hero h2,.hpc-support-ui .support-hero h2{font-size:24px}.hpc-support-ui .support-hero p{font-size:14px}.hpc-support-ui .support-route{gap:8px;font-size:12px}.hpc-support-ui .support-faq-item summary{padding:18px 16px;gap:10px}.hpc-support-ui .support-question{font-size:15px}.hpc-support-ui .support-q{flex-basis:30px;width:30px;height:34px;font-size:18px}.hpc-support-ui .support-answer{padding:18px 16px;gap:10px}.hpc-support-ui .support-a{flex-basis:30px}.hpc-support-ui article.support-rule{padding:22px 18px;gap:12px}.hpc-support-ui .support-contact{padding:24px 20px}}
+.hpc-support-ui h2,.hpc-support-ui h3{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important;line-height:1.4!important;letter-spacing:-.035em!important;color:#16324c!important}
+.hpc-support-ui .support-hero h2{font-size:29px!important;font-weight:800!important;color:#003c78!important;margin-bottom:16px!important}
+.hpc-support-ui .support-section-label h2{font-size:21px!important;font-weight:750!important}
+.hpc-support-ui .support-rule h3{font-size:19px!important;font-weight:750!important;margin:1px 0 12px!important}
+.hpc-support-ui .support-contact h2{font-size:21px!important;font-weight:750!important;margin-bottom:10px!important}
+@media(max-width:480px){.hpc-support-ui .support-hero h2{font-size:24px!important}}
+
+/*# sourceURL=hpc-naas-adapter-inline-css */

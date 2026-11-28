@@ -1,0 +1,5 @@
+{% extends "page.html" %}{% load portal %}
+{# Django 기본 403(관리 화면의 PermissionDenied 등) 화면. 404(pages/not_found.html)와 같은 공통 틀. 예외 글은 내지 않는다. 화면이 직접 그리는 403 안내(포럼·신청의 denied, CSRF 만료)는 여기를 쓰지 않는다. #}
+{% block title %}접근 권한이 없습니다 - {% t "t26bd551efdba9b898efe" %}{% endblock %}
+{% block body_class %}error403 {% endblock %}
+{% block page_main %}<h1>접근 권한이 없습니다</h1><p>이 페이지를 볼 수 있는 권한이 없습니다.</p><p><a href="/">{% t "t8f04fd685b9a3d521f40" %}</a></p>{% endblock %}
