@@ -1,0 +1,233 @@
+/* 관리 화면(/manage/) 테마 — 결정 P021. Django 기본 관리자 CSS 위에 얹는다(admin/base_site.html이 싣는다).
+   방향: 회색 중립 바탕 + 포털의 네이비(#003675) 하나만 강조색. 간격은 4px 격자, 글꼴은 포털과 같은 Pretendard GOV.
+   상태 배지(.hpc-badge)는 색만이 아니라 글자로도 상태를 알린다. 모든 색 조합은 글자 대비 4.5:1 이상이다. */
+:root{
+  --hpc-navy:#003675;--hpc-navy-dark:#002a5c;--hpc-ink:#171717;--hpc-text:#3f3f46;--hpc-muted:#636b74;
+  --hpc-bg:#fafafa;--hpc-card:#fff;--hpc-raised:#f4f4f5;--hpc-line:#e4e4e7;--hpc-line-strong:#d4d4d8;
+  --hpc-ok:#17663c;--hpc-ok-bg:#e8f4ec;--hpc-warn:#8a4b00;--hpc-warn-bg:#fdf3e1;--hpc-bad:#a32222;--hpc-bad-bg:#fdecec;--hpc-info:#1d4f91;--hpc-info-bg:#e9f0fa;
+  /* Django 관리자의 변수 덮어쓰기 */
+  --primary:var(--hpc-navy);--secondary:var(--hpc-navy);--accent:var(--hpc-navy);--primary-fg:#fff;
+  --body-fg:var(--hpc-ink);--body-bg:var(--hpc-card);--body-quiet-color:var(--hpc-muted);--body-medium-color:var(--hpc-text);--body-loud-color:#000;
+  --header-color:var(--hpc-text);--header-branding-color:var(--hpc-ink);--header-bg:var(--hpc-card);--header-link-color:var(--hpc-navy);
+  --breadcrumbs-fg:var(--hpc-muted);--breadcrumbs-link-fg:var(--hpc-navy);--breadcrumbs-bg:var(--hpc-bg);
+  --link-fg:var(--hpc-navy);--link-hover-color:var(--hpc-navy-dark);--link-selected-fg:var(--hpc-navy);
+  --hairline-color:var(--hpc-line);--border-color:var(--hpc-line-strong);--error-fg:var(--hpc-bad);
+  --message-info-bg:var(--hpc-info-bg);--message-success-bg:var(--hpc-ok-bg);--message-warning-bg:var(--hpc-warn-bg);--message-error-bg:var(--hpc-bad-bg);
+  --darkened-bg:var(--hpc-bg);--selected-bg:var(--hpc-raised);--selected-row:#eef3fa;
+  --button-fg:#fff;--button-bg:var(--hpc-navy);--button-hover-bg:var(--hpc-navy-dark);--default-button-bg:var(--hpc-navy);--default-button-hover-bg:var(--hpc-navy-dark);
+  --close-button-bg:#52525b;--close-button-hover-bg:#27272a;--delete-button-bg:#a32222;--delete-button-hover-bg:#861b1b;
+  --object-tools-fg:#fff;--object-tools-bg:var(--hpc-navy);--object-tools-hover-bg:var(--hpc-navy-dark);
+  --font-family-primary:"Pretendard GOV","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  color-scheme:light;
+}
+html,body{background:var(--hpc-bg)}
+body{font-size:15px;line-height:1.55;letter-spacing:0;color:var(--hpc-ink);font-variant-numeric:tabular-nums}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c26a00;outline-offset:2px}
+
+/* 머리 */
+#header{min-height:56px;padding:8px 32px;background:var(--hpc-card);border-bottom:1px solid var(--hpc-line);color:var(--hpc-text);box-sizing:border-box;align-items:center}
+#branding{display:flex;align-items:center;flex:0 0 auto}
+#site-name{margin:0;font-size:18px;font-weight:600;letter-spacing:0;white-space:nowrap}
+.theme-toggle{display:none}  /* 밝은 화면 하나만 쓴다 */
+#site-name a,#site-name a:link,#site-name a:visited{display:inline-flex;align-items:center;gap:12px;color:var(--hpc-ink);text-decoration:none}
+.hpc-brand-sub{font-weight:400;color:var(--hpc-muted)}
+.hpc-brand-mark{display:inline-grid;grid-template-columns:repeat(2,8px);gap:2px;transform:rotate(-8deg)}
+.hpc-brand-mark i{height:8px;border-radius:2px;background:var(--hpc-navy)}
+.hpc-brand-mark i:nth-child(2){background:#2875dc}.hpc-brand-mark i:nth-child(3){background:#53b3c4}
+#user-tools{flex:1 1 auto;min-width:0;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--hpc-muted)}
+#user-tools strong{font-weight:600;color:var(--hpc-ink);margin-right:8px}
+#user-tools a,#logout-form button{color:var(--hpc-navy);border-bottom:0;text-decoration:none}
+#user-tools a:hover,#user-tools a:focus,#logout-form button:hover,#logout-form button:focus{color:var(--hpc-navy-dark);text-decoration:underline;border-bottom:0;margin-bottom:0}
+div.breadcrumbs{padding:12px 32px;background:var(--hpc-bg);border-bottom:1px solid var(--hpc-line);color:var(--hpc-muted);font-size:13px}
+div.breadcrumbs a{color:var(--hpc-navy)}
+
+/* 본문 */
+#content{padding:24px 32px 48px}
+#content h1{margin:0 0 20px;font-size:24px;font-weight:600;color:var(--hpc-ink)}
+#content h2{font-size:17px;font-weight:600}
+.module{background:var(--hpc-card);border:1px solid var(--hpc-line);border-radius:8px;overflow:hidden}
+.module h2,.module caption,.inline-group h2{padding:12px 16px;background:var(--hpc-raised);color:var(--hpc-ink);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;border-bottom:1px solid var(--hpc-line)}
+.module caption a.section:link,.module caption a.section:visited{color:var(--hpc-ink)}
+td,th{padding:10px 12px;font-size:14px;line-height:1.5;border-bottom:1px solid var(--hpc-line)}
+thead th{padding:8px 12px;background:var(--hpc-bg);color:var(--hpc-text);font-size:13px;font-weight:600;border-top:0;border-bottom:1px solid var(--hpc-line-strong);letter-spacing:0;text-transform:none}
+thead th a:link,thead th a:visited{color:var(--hpc-text)}
+tbody tr:nth-child(even),.row2,.row-form-errors{background:var(--hpc-card)}
+tbody tr:hover{background:var(--hpc-bg)}
+#result_list{width:100%}
+.results{overflow-x:auto;border:1px solid var(--hpc-line);border-radius:8px;background:var(--hpc-card)}
+.paginator{border-top:0;padding:12px 4px;color:var(--hpc-muted)}
+
+/* 폼·단추 */
+input[type=text],input[type=search],input[type=password],input[type=email],input[type=url],input[type=number],input[type=tel],input[type=date],input[type=time],textarea,select,.vTextField{
+  padding:8px 10px;border:1px solid var(--hpc-line-strong);border-radius:6px;font-size:14px;font-family:inherit;color:var(--hpc-ink);background:#fff;box-sizing:border-box}
+input:focus,textarea:focus,select:focus{border-color:var(--hpc-navy)}
+.button,input[type=submit],input[type=button],.submit-row input,a.button,button.button{padding:8px 16px;border-radius:6px;font-size:14px;font-weight:500;font-family:inherit;line-height:20px;height:auto}
+.submit-row{padding:16px;margin:24px 0 0;background:var(--hpc-card);border:1px solid var(--hpc-line);border-radius:8px;gap:8px}
+.form-row{padding:12px 16px;border-bottom:1px solid var(--hpc-line)}
+fieldset.module{border-radius:8px}
+label,.aligned label{color:var(--hpc-text);font-size:14px}
+.required label,label.required{font-weight:600}
+.help,p.help,div.help,form .help{color:var(--hpc-muted);font-size:13px}
+ul.object-tools a.addlink,ul.object-tools a{padding:8px 14px;border-radius:6px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
+ul.object-tools a.addlink,ul.object-tools a.viewsitelink{padding-right:32px;background-position:right 10px center}
+
+/* 알림 */
+ul.messagelist{margin:0 0 16px;padding:0}
+ul.messagelist li{margin:0 0 8px;padding:12px 16px 12px 44px;background-position:16px 14px;border:1px solid var(--hpc-line);border-left-width:4px;border-radius:6px;font-size:14px;color:var(--hpc-ink)}
+ul.messagelist li.success{border-color:#b9dcc6;border-left-color:var(--hpc-ok)}
+ul.messagelist li.warning{border-color:#f0d9a8;border-left-color:#b26b00}
+ul.messagelist li.error{border-color:#f1c0c0;border-left-color:var(--hpc-bad)}
+.errornote{border-radius:6px;border-color:#f1c0c0;background-color:var(--hpc-bad-bg);color:var(--hpc-bad)}
+
+/* 왼쪽 메뉴 */
+#nav-sidebar{background:var(--hpc-card);border-right:1px solid var(--hpc-line)}
+#nav-sidebar .module{border:0;border-radius:0;margin:0 0 8px}
+#nav-sidebar .module caption{padding:16px 16px 8px;background:none;border:0;color:var(--hpc-muted);font-size:12px;font-weight:600}
+#nav-sidebar .module caption a.section:link,#nav-sidebar .module caption a.section:visited{color:var(--hpc-muted)}
+#nav-sidebar .module th,#nav-sidebar .module td{padding:6px 16px;border:0;font-size:14px}
+#nav-sidebar .current-model{background:var(--selected-row)}
+#nav-filter{margin:12px 16px 4px;width:calc(100% - 32px);padding:6px 10px;border:1px solid var(--hpc-line-strong);border-radius:6px;background:#fff;color:var(--hpc-ink)}
+.toggle-nav-sidebar{background:var(--hpc-card);border-right:1px solid var(--hpc-line);color:var(--hpc-navy)}
+/* 긴 화면(운영 점검 등): Django는 왼쪽 메뉴를 화면 높이로 묶어(sticky, max-height:100vh) 따라오게 한다 — 화면 전체를 찍거나 인쇄하면 메뉴 목록이 중간에서 잘리고
+   그 아래 바탕이 끊겨 보였다. 넓은 화면에서는 묶음을 풀어 메뉴가 본문 끝까지 늘어나게 한다(flex stretch). 접기 단추 칸은 그대로 따라오고, 그 아래 바탕만 같은 색 띠로 잇는다(2026-11-29) */
+@media (min-width:1025px){
+  .main.shifted>#nav-sidebar.sticky{position:static;max-height:none;overflow:visible;align-self:stretch}
+  .main:has(>.toggle-nav-sidebar){background:linear-gradient(to right,var(--hpc-card) 0 22px,var(--hpc-line) 22px 23px,transparent 23px)}
+}
+
+/* 목록의 검색·거름 */
+#changelist #toolbar{padding:12px;margin-bottom:12px;background:var(--hpc-card);border:1px solid var(--hpc-line);border-radius:8px}
+#changelist .actions{padding:8px 0 12px;color:var(--hpc-muted)}
+#changelist-filter{border:1px solid var(--hpc-line);border-radius:8px;background:var(--hpc-card);overflow:hidden}
+#changelist-filter h2{padding:12px 16px;background:var(--hpc-raised);color:var(--hpc-ink);font-size:14px;font-weight:600;text-transform:none;letter-spacing:0}
+#changelist-filter li.selected a{color:var(--hpc-navy);font-weight:600}
+
+/* 상태 배지: 색 + 글자 */
+.hpc-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:4px;background:var(--hpc-raised);color:var(--hpc-text);font-size:12px;font-weight:500;line-height:20px;white-space:nowrap}
+.hpc-badge b{font-weight:600}
+.hpc-state-draft,.hpc-state-amending,.hpc-state-withdrawn,.hpc-state-purged{background:var(--hpc-raised);color:var(--hpc-text)}
+.hpc-state-submitted,.hpc-state-received,.hpc-state-review,.hpc-state-committee{background:var(--hpc-info-bg);color:var(--hpc-info)}
+.hpc-state-selected{background:var(--hpc-ok-bg);color:var(--hpc-ok)}
+.hpc-state-rejected{background:var(--hpc-bad-bg);color:var(--hpc-bad)}
+.hpc-state-needs_revision,.hpc-state-withdraw_requested{background:var(--hpc-warn-bg);color:var(--hpc-warn)}
+
+/* 첫 화면(운영 대시보드) */
+.dashboard #content{width:auto;max-width:1440px;margin:0 auto}
+.hpc-dash-warnings{list-style:none;margin:0 0 24px;padding:0}
+.hpc-dash-warnings li{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin:0 0 8px;padding:12px 16px;border:1px solid #f0d9a8;border-left:4px solid #b26b00;border-radius:6px;background:var(--hpc-warn-bg);color:#5c3200;font-size:14px}
+.hpc-dash-warnings a{font-weight:600;white-space:nowrap;text-decoration:none}
+.hpc-dash-warnings a:hover{text-decoration:underline}
+.hpc-dash-section{margin:0 0 32px}
+.hpc-dash-section>h2{margin:0 0 12px;padding:0;background:none;color:var(--hpc-muted);font-size:13px;font-weight:600}
+.hpc-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.hpc-kpis>li{display:flex;margin:0;padding:0;list-style:none}
+.hpc-kpis>li>.hpc-kpi{flex:1}
+.hpc-kpi{display:flex;flex-direction:column;min-height:112px;padding:16px 20px;border:1px solid var(--hpc-line);border-radius:10px;background:var(--hpc-card);box-sizing:border-box}
+a.hpc-kpi,a.hpc-kpi:link,a.hpc-kpi:visited,a.hpc-kpi:hover,a.hpc-kpi *{color:inherit;text-decoration:none}
+.hpc-kpi .hpc-kpi-label{color:var(--hpc-text)}.hpc-kpi .hpc-kpi-note,.hpc-kpi .hpc-kpi-value small{color:var(--hpc-muted)}
+a.hpc-kpi:hover{border-color:#9db4d1;background:#fcfdff}
+.hpc-kpi-label{font-size:14px;color:var(--hpc-text)}
+a.hpc-kpi .hpc-kpi-value{margin:4px 0 8px;font-size:32px;line-height:40px;font-weight:600;color:var(--hpc-ink)}
+.hpc-kpi-value small{font-size:15px;font-weight:400;color:var(--hpc-muted)}
+a.hpc-kpi[data-tone=attention] .hpc-kpi-value{color:var(--hpc-navy)}
+a.hpc-kpi[data-tone=bad] .hpc-kpi-value{color:var(--hpc-bad)}
+a.hpc-kpi[data-tone=ok] .hpc-kpi-value{color:var(--hpc-ok)}
+.hpc-kpi-parts{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+a.hpc-kpi .hpc-badge.hpc-state-submitted,a.hpc-kpi .hpc-badge.hpc-state-received,a.hpc-kpi .hpc-badge.hpc-state-review,a.hpc-kpi .hpc-badge.hpc-state-committee{color:var(--hpc-info)}
+a.hpc-kpi .hpc-badge.hpc-state-needs_revision,a.hpc-kpi .hpc-badge.hpc-state-withdraw_requested{color:var(--hpc-warn)}
+.hpc-kpi-note{margin-top:auto;font-size:13px;color:var(--hpc-muted)}
+.hpc-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start}
+.hpc-group{border:1px solid var(--hpc-line);border-radius:10px;background:var(--hpc-card);overflow:hidden}
+.hpc-group h3{margin:0;padding:12px 20px;background:var(--hpc-raised);border-bottom:1px solid var(--hpc-line);font-size:14px;font-weight:600;color:var(--hpc-ink)}
+.hpc-group ul{margin:0;padding:4px 0;list-style:none}
+.hpc-group li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:0 12px 0 20px;list-style:none}
+.hpc-group li a.hpc-link,.hpc-group li a.hpc-link:link,.hpc-group li a.hpc-link:visited{flex:1;padding:8px 0;font-size:14px;color:var(--hpc-ink);text-decoration:none}
+.hpc-group li a.hpc-link:hover{color:var(--hpc-navy);text-decoration:underline}
+.hpc-group li a.hpc-add,.hpc-group li a.hpc-add:link{padding:4px 8px;border-radius:4px;font-size:12px;color:var(--hpc-navy);text-decoration:none;white-space:nowrap}
+.hpc-group li a.hpc-add:hover{background:var(--selected-row)}
+.hpc-dash-empty{color:var(--hpc-muted)}
+
+/* 이용신청 운영 화면(/manage/hpc/…) — applications/manage/page.html에 있던 규칙을 옮기고 같은 톤으로 맞췄다 */
+.hpc-manage{max-width:1100px}
+.hpc-manage>ul{margin:0;padding:8px 0;border:1px solid var(--hpc-line);border-radius:10px;background:var(--hpc-card);list-style:none}
+.hpc-manage>ul>li{padding:8px 20px;list-style:none}
+.hpc-manage .form-table{width:100%;margin:0 0 16px;border:1px solid var(--hpc-line);border-radius:8px;background:var(--hpc-card);border-collapse:separate;border-spacing:0}
+.hpc-manage .form-table th{width:16em;text-align:left;vertical-align:top;padding:12px 16px;font-weight:600;color:var(--hpc-text);background:var(--hpc-bg)}
+.hpc-manage .form-table td{padding:12px 16px;vertical-align:top}
+.hpc-manage .form-table tr:last-child>th,.hpc-manage .form-table tr:last-child>td{border-bottom:0}
+.hpc-manage .description{color:var(--hpc-muted);margin:4px 0 0;font-size:13px}
+.hpc-manage .large-text{width:100%;max-width:48em}.hpc-manage .regular-text{width:25em;max-width:100%}
+.hpc-manage .widefat{width:100%;margin:16px 0;border:1px solid var(--hpc-line);border-radius:8px;background:var(--hpc-card);border-collapse:separate;border-spacing:0}
+.hpc-manage .widefat th,.hpc-manage .widefat td{padding:8px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.hpc-manage .widefat tr:last-child>td{border-bottom:0}
+.hpc-manage .nav-tab-wrapper{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--hpc-line-strong);margin:0 0 16px}
+.hpc-manage .nav-tab{padding:8px 16px;border:1px solid var(--hpc-line);border-bottom:0;border-radius:6px 6px 0 0;background:var(--hpc-bg);color:var(--hpc-text);text-decoration:none}
+.hpc-manage .nav-tab-active{font-weight:600;background:var(--hpc-card);color:var(--hpc-navy)}
+.hpc-manage p.success,.hpc-manage p.warning,.hpc-manage p.info{padding:12px 16px;border:1px solid var(--hpc-line);border-left:4px solid var(--hpc-ok);border-radius:6px;background:var(--hpc-ok-bg)}
+.hpc-manage p.warning{border-left-color:#b26b00;background:var(--hpc-warn-bg)}.hpc-manage p.info{border-left-color:var(--hpc-info);background:var(--hpc-info-bg)}
+.hpc-manage .screen-reader-text{position:absolute;left:-9999px}
+.hpc-manage label{font-weight:400}
+.hpc-manage h2{margin:28px 0 12px;font-size:17px;font-weight:600}
+.hpc-manage table{max-width:100%}
+
+/* 좁은 화면(태블릿·작은 노트북): 왼쪽 메뉴를 접고(첫 화면에 모든 메뉴가 있다) 표는 가로로 민다, 거름 상자는 표 아래로 */
+@media (max-width:1024px){
+  #header{padding:8px 16px;flex-direction:row;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+  #user-tools{margin:0;text-align:right}
+  #container,.main,#main{min-width:0;max-width:100%}
+  div.breadcrumbs{padding:12px 16px}
+  #content{padding:20px 16px 40px}
+  #nav-sidebar,.toggle-nav-sidebar{display:none}
+  .main>#nav-sidebar+.content,.main.shifted>#nav-sidebar+.content{max-width:100%}
+  /* 목록 화면의 CSS(changelists.css)는 이 파일 뒤에 실리므로 body를 붙여 우선순위를 올린다 */
+  body #changelist .changelist-form-container{flex-wrap:wrap}
+  body #changelist .changelist-form-container:has(#changelist-filter)>div{flex:1 1 100%;max-width:100%}
+  body #changelist-filter{flex:1 1 100%;order:2;margin:16px 0 0}
+  #changelist table td,#changelist table th{white-space:nowrap}
+  #changelist table th.field-title,#changelist table td.field-title,#changelist table th.column-title{white-space:normal;min-width:14em}
+  .hpc-manage{overflow-x:auto}
+  .hpc-manage .form-table th{width:11em}
+  .aligned .form-row>div{flex-wrap:wrap}
+}
+/* 휴대폰 폭: Django responsive.css(이 파일 뒤에 실린다)의 #header{flex-direction:column}과 위의 flex-wrap:wrap이 겹치면
+   오른쪽 사용자 메뉴가 줄바꿈 없이 화면 밖으로 밀린다. body를 붙여 가로 줄로 되돌린다 — 한 줄에 다 못 들어가면 아래 줄로 넘어간다.
+   768px 이상(태블릿)은 지금 모양 그대로 둔다. */
+@media (max-width:767px){
+  body #header{flex-direction:row;justify-content:space-between}
+  body #user-tools{text-align:right}
+}
+@media (max-width:600px){
+  .hpc-manage .form-table th,.hpc-manage .form-table td{display:block;width:auto}
+  .hpc-kpi-value{font-size:28px}
+}
+
+/* Django 기본 CSS는 본문의 모든 링크에 밑줄을 긋는다(id가 든 선택자라 우선순위가 높다). 카드·메뉴·경고 띠의 링크는 밑줄 없이 두고 올렸을 때만 긋는다. */
+#content #content-main a.hpc-kpi,#content #content-main a.hpc-kpi:hover,#content #content-main a.hpc-kpi:focus,#content #content-main .hpc-group a,#content #content-main .hpc-dash-warnings a{text-decoration:none}
+#content #content-main .hpc-group a.hpc-link:hover,#content #content-main .hpc-group a.hpc-link:focus,#content #content-main .hpc-dash-warnings a:hover,#content #content-main .hpc-dash-warnings a:focus{text-decoration:underline}
+#logout-form button{font-size:14px;font-family:inherit;letter-spacing:0;text-transform:none}
+
+/* 담당자 메일함(/manage/hpc/mail/…, P022) */
+.hpc-mail .nav-tab .hpc-badge{margin-left:4px}
+.hpc-mail-search{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.hpc-mail-search input[type=search]{flex:1 1 240px;max-width:420px}
+.hpc-mail-list td,.hpc-mail-list th{white-space:nowrap}
+.hpc-mail-list td:nth-child(1){max-width:16em;overflow:hidden;text-overflow:ellipsis}
+.hpc-mail-list td:nth-child(2){white-space:normal;min-width:16em;overflow-wrap:anywhere}
+.hpc-mail-unread td{font-weight:600;background:#f7faff}
+.hpc-mail-pages a{display:inline-block;min-width:32px;padding:4px 8px;border:1px solid var(--hpc-line);border-radius:4px;text-align:center}
+.hpc-mail-pages a.hpc-mail-page-active{background:var(--hpc-navy);color:#fff;border-color:var(--hpc-navy)}
+.hpc-mail-head td{overflow-wrap:anywhere}
+.hpc-mail-body{margin:0 0 24px;padding:20px;border:1px solid var(--hpc-line);border-radius:8px;background:var(--hpc-card);font-size:15px;line-height:1.7;overflow-wrap:anywhere;white-space:normal}
+.hpc-mail-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.hpc-mail-actions form{margin:0}
+.hpc-mail textarea.large-text{font-family:inherit;line-height:1.6}
+/* 이용신청 운영 화면: 옛 인라인 style을 옮긴 것(값은 그대로) */
+.hpc-manage label.hpc-check-gap{margin-right:12px}
+.hpc-manage table[data-hpc-w="960"]{max-width:960px}
+.hpc-manage table[data-hpc-w="760"]{max-width:760px}
+.hpc-manage th.hpc-th-check{width:2em}
+.hpc-manage .hpc-bulk-preview{max-width:760px;background:#fff;border:1px solid #c3c4c7;padding:12px 16px}
+.hpc-manage #bulk-preview-body{white-space:pre-wrap;font-family:inherit;margin:0}
+.hpc-manage details.hpc-gap-top{margin-top:1em}
+.hpc-manage pre.hpc-bulk-raw{white-space:pre-wrap;max-width:760px;background:#fff;border:1px solid #c3c4c7;padding:12px}
+.hpc-manage form.hpc-form-gap{margin:1em 0}

@@ -1,6 +1,0 @@
-{% extends "admin/base_site.html" %}{% load static %}
-{% comment %}이용신청 운영 화면(/manage/hpc/…)의 공통 틀. 본문은 applications/manage_views.py가 지금 사이트 관리 화면과 같은 문구로 만든다.{% endcomment %}
-{% block title %}{{ title }} | {{ site_title }}{% endblock %}
-{# 스타일은 theme/admin.css의 「이용신청 운영 화면」 절에 있다(P021 — 여기 있던 인라인 <style>을 옮겼다). #}
-{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">홈</a> &rsaquo; <a href="/manage/hpc/">이용신청 운영</a> &rsaquo; {{ title }}</div>{% endblock %}
-{% block content %}<div id="content-main" class="hpc-manage wrap">{{ body }}</div><script src="{% static 'applications/manage.js' %}"></script>{% endblock %}

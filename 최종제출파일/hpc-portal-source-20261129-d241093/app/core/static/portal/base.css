@@ -1,0 +1,130 @@
+/* 사이트 공통 바탕(2026-11-29 CSS 정리 2단계). 모든 화면의 맨 처음에 싣는다.
+   1) 디자인 토큰: 여러 파일에 흩어져 있던 :root 변수를 여기 한 곳에 모았다(이름은 겹치지 않는다 — 옮겨도 값이 같다).
+   2) 워드프레스가 <head>에 넣던 인라인 스타일(옛 core-inline.css)과 블록 스타일(옛 block-details·paragraph·list-inline.css).
+      블록 스타일은 그 블록이 있는 페이지에만 싣던 것을 늘 싣는다(클래스로 한정된 규칙이라 다른 화면에는 걸리지 않는다). */
+
+/* ===== 1) 디자인 토큰 ===== */
+/* 옛 자리: theme/portal.css */
+:root{--navy:#003675;--blue:#1963ea;--ink:#1d1d1d;--muted:#596674;--line:#d8dfe6;--pale:#edf1f5;--radius:12px}
+/* 옛 자리: theme/naas/usr/_common/_css/common_2024.css */
+:root{
+	--white:#fff;
+	--black:#000;
+
+	--primary5:#eff5ff;
+	--primary10:#e9f0fd;
+	--primary20:#d3e1fb;
+	--primary30:#a7c4f7;
+	--primary40:#5089ef;
+	--primary50:#1963ea;
+	--primary60:#1d56bc;
+	--primary70:#16408d;
+	--primary80:#0e2b5e;
+	--primary90:#0b2047;
+
+	--secondary5:#edf1f5;
+	--secondary10:#cdd7e4;
+	--secondary20:#b4c4d6;
+	--secondary30:#99b0cb;
+	--secondary40:#2a5c96;
+	--secondary50:#003675;
+	--secondary60:#002b5e;
+	--secondary70:#002046;
+	--secondary80:#00162f;
+	--secondary90:#000b17;
+
+	--gray5:#f8f8f8;
+	--gray10:#f0f0f0;
+	--gray20:#e4e4e4;
+	--gray30:#d8d8d8;
+	--gray40:#c6c6c6;
+	--gray50:#757575;
+	--gray60:#717171;
+	--gray70:#555;
+	--gray80:#2d2d2d;
+	--gray90:#1d1d1d;
+}
+/* 옛 자리: qna/board-skin.css */
+:root {
+	/* Palette */
+	--hpc-board-primary: #2563eb;
+	/* Modern Blue */
+	--hpc-board-primary-hover: #1d4ed8;
+	--hpc-board-text: #1e293b;
+	/* Slate 800 */
+	--hpc-board-text-muted: #64748b;
+	/* Slate 500 */
+	--hpc-board-bg: #ffffff;
+	--hpc-board-bg-alt: #f8fafc;
+	/* Slate 50 */
+	--hpc-board-border: #e2e8f0;
+	/* Slate 200 */
+	--hpc-board-danger: #ef4444;
+
+	/* Typography */
+	--hpc-board-font-family: "Pretendard GOV", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+	--hpc-board-font-size: 15px;
+
+	/* Spacing & Radius */
+	--hpc-board-radius: 8px;
+	--hpc-board-spacing-sm: 8px;
+	--hpc-board-spacing-md: 16px;
+	--hpc-board-spacing-lg: 24px;
+
+	/* Shadows */
+	--hpc-board-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	--hpc-board-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== 2) 워드프레스 인라인 스타일(옛 portal/core-inline.css) ===== */
+/* 워드프레스가 <head>에 인라인으로 넣던 스타일을 운영 홈 HTML(2026-11-23)에서 그대로 옮겼다. 고치지 않는다. */
+
+/* === hpc-img-auto-sizes-contain-inline-css === */
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=hpc-img-auto-sizes-contain-inline-css */
+
+/* === hpc-emoji-styles-inline-css === */
+img.hpc-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=hpc-emoji-styles-inline-css */
+
+/* === hpc-block-library-inline-css === */
+:root{--hpc-block-synced-color:#7a00df;--hpc-block-synced-color--rgb:122,0,223;--hpc-bound-block-color:var(--hpc-block-synced-color);--hpc-editor-canvas-background:#ddd;--hpc-admin-theme-color:#007cba;--hpc-admin-theme-color--rgb:0,124,186;--hpc-admin-theme-color-darker-10:#006ba1;--hpc-admin-theme-color-darker-10--rgb:0,107,160.5;--hpc-admin-theme-color-darker-20:#005a87;--hpc-admin-theme-color-darker-20--rgb:0,90,135;--hpc-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--hpc-admin-border-width-focus:1.5px}}.hpc-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--hpc--preset--font-size--normal:16px;--hpc--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--hpc--preset--font-size--normal)}.has-huge-font-size{font-size:var(--hpc--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=hpc-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--hpc-admin--admin-bar--position-offset:var(--hpc-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--hpc-admin--admin-bar--position-offset:0px}}
+
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+
+/* === hpc-block-heading-inline-css === */
+h1:where(.hpc-block-heading).has-background,h2:where(.hpc-block-heading).has-background,h3:where(.hpc-block-heading).has-background,h4:where(.hpc-block-heading).has-background,h5:where(.hpc-block-heading).has-background,h6:where(.hpc-block-heading).has-background{padding:1.25em 2.375em}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://su-pa-fa-mu.com/wp-includes/blocks/heading/style.min.css */
+
+/* === hpc-block-group-inline-css === */
+.hpc-block-group{box-sizing:border-box}:where(.hpc-block-group.hpc-block-group-is-layout-constrained){position:relative}
+/*# sourceURL=https://su-pa-fa-mu.com/wp-includes/blocks/group/style.min.css */
+
+/* === global-styles-inline-css === */
+:root{--hpc--preset--aspect-ratio--square: 1;--hpc--preset--aspect-ratio--4-3: 4/3;--hpc--preset--aspect-ratio--3-4: 3/4;--hpc--preset--aspect-ratio--3-2: 3/2;--hpc--preset--aspect-ratio--2-3: 2/3;--hpc--preset--aspect-ratio--16-9: 16/9;--hpc--preset--aspect-ratio--9-16: 9/16;--hpc--preset--color--black: #000000;--hpc--preset--color--cyan-bluish-gray: #abb8c3;--hpc--preset--color--white: #ffffff;--hpc--preset--color--pale-pink: #f78da7;--hpc--preset--color--vivid-red: #cf2e2e;--hpc--preset--color--luminous-vivid-orange: #ff6900;--hpc--preset--color--luminous-vivid-amber: #fcb900;--hpc--preset--color--light-green-cyan: #7bdcb5;--hpc--preset--color--vivid-green-cyan: #00d084;--hpc--preset--color--pale-cyan-blue: #8ed1fc;--hpc--preset--color--vivid-cyan-blue: #0693e3;--hpc--preset--color--vivid-purple: #9b51e0;--hpc--preset--color--navy: #003675;--hpc--preset--color--blue: #1963ea;--hpc--preset--color--light: #edf1f5;--hpc--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--hpc--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--hpc--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--hpc--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--hpc--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--hpc--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--hpc--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--hpc--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--hpc--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--hpc--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--hpc--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--hpc--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--hpc--preset--font-size--small: 13px;--hpc--preset--font-size--medium: 20px;--hpc--preset--font-size--large: 36px;--hpc--preset--font-size--x-large: 42px;--hpc--preset--spacing--20: 0.44rem;--hpc--preset--spacing--30: 0.67rem;--hpc--preset--spacing--40: 1rem;--hpc--preset--spacing--50: 1.5rem;--hpc--preset--spacing--60: 2.25rem;--hpc--preset--spacing--70: 3.38rem;--hpc--preset--spacing--80: 5.06rem;--hpc--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--hpc--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--hpc--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--hpc--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--hpc--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.hpc-block-button{--hpc--preset--dimension--25: 25%;--hpc--preset--dimension--50: 50%;--hpc--preset--dimension--75: 75%;--hpc--preset--dimension--100: 100%;}:root { --hpc--style--global--content-size: 1000px;--hpc--style--global--wide-size: 1280px; }:where(body) { margin: 0; }.hpc-site-blocks > .alignleft { float: left; margin-right: 2em; }.hpc-site-blocks > .alignright { float: right; margin-left: 2em; }.hpc-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--hpc--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--hpc--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.hpc-element-button, .hpc-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--hpc--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--hpc--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--hpc--preset--color--white) !important;}.has-pale-pink-color{color: var(--hpc--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--hpc--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--hpc--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--hpc--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--hpc--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--hpc--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--hpc--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--hpc--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--hpc--preset--color--vivid-purple) !important;}.has-navy-color{color: var(--hpc--preset--color--navy) !important;}.has-blue-color{color: var(--hpc--preset--color--blue) !important;}.has-light-color{color: var(--hpc--preset--color--light) !important;}.has-black-background-color{background-color: var(--hpc--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--hpc--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--hpc--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--hpc--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--hpc--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--hpc--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--hpc--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--hpc--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--hpc--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--hpc--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--hpc--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--hpc--preset--color--vivid-purple) !important;}.has-navy-background-color{background-color: var(--hpc--preset--color--navy) !important;}.has-blue-background-color{background-color: var(--hpc--preset--color--blue) !important;}.has-light-background-color{background-color: var(--hpc--preset--color--light) !important;}.has-black-border-color{border-color: var(--hpc--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--hpc--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--hpc--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--hpc--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--hpc--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--hpc--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--hpc--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--hpc--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--hpc--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--hpc--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--hpc--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--hpc--preset--color--vivid-purple) !important;}.has-navy-border-color{border-color: var(--hpc--preset--color--navy) !important;}.has-blue-border-color{border-color: var(--hpc--preset--color--blue) !important;}.has-light-border-color{border-color: var(--hpc--preset--color--light) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--hpc--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--hpc--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--hpc--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--hpc--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--hpc--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--hpc--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--hpc--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--hpc--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--hpc--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--hpc--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--hpc--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--hpc--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--hpc--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--hpc--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--hpc--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--hpc--preset--font-size--x-large) !important;}
+/*# sourceURL=global-styles-inline-css */
+
+/* ===== 옛 portal/block-details-inline.css ===== */
+/* 워드프레스가 이 블록이 있는 페이지 머리에 넣던 인라인 스타일(hpc-block-details-inline-css). 운영 2026-11-24. 고친 곳 없음. */
+.hpc-block-details{box-sizing:border-box}.hpc-block-details summary{cursor:pointer}
+/*# sourceURL=https://su-pa-fa-mu.com/wp-includes/blocks/details/style.min.css */
+
+/* ===== 옛 portal/block-paragraph-inline.css ===== */
+/* 워드프레스가 문단 블록이 있는 페이지 머리에 넣던 인라인 스타일(hpc-block-paragraph-inline-css). 운영 2026-11-24. 고친 곳 없음. */
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://su-pa-fa-mu.com/wp-includes/blocks/paragraph/style.min.css */
+
+/* ===== 옛 portal/block-list-inline.css ===== */
+/* 워드프레스가 이 블록이 있는 페이지 머리에 넣던 인라인 스타일(hpc-block-list-inline-css). 운영 2026-11-24. 고친 곳 없음. */
+ol,ul{box-sizing:border-box}:root :where(.hpc-block-list.has-background){padding:1.25em 2.375em}
+/*# sourceURL=https://su-pa-fa-mu.com/wp-includes/blocks/list/style.min.css */

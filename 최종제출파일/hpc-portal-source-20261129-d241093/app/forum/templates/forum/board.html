@@ -1,0 +1,145 @@
+{% extends "page.html" %}{% load static portal %}
+{# 이용자 포럼(결정 P019). 화면 틀과 스타일은 Q&A 게시판과 같다(kboard 기본 스킨). 본문·댓글은 글자 그대로 낸다(자동 이스케이프 + 줄바꿈만). #}
+{% block title %}{{ title }}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex, nofollow">
+{% endblock %}
+{% block page_css %}<link rel="stylesheet" id="hpc-board-skin-default-css" href="{% asset 'qna/board-skin.css' %}" media="all">
+<link rel="stylesheet" href="{% asset 'forum/forum.css' %}" media="all">
+{% endblock %}
+{% block body_class %}page-template-default page page-id-{{ page.id }} {% endblock %}
+{% block page_title %}{{ heading }}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{{ heading }}</h1></div><div class="conBody page-body hpc-forum">{% if mode == "denied" %}<p class="notice-box" role="alert">{{ denied }}</p>{% else %}<p class="notice-box" role="note">선정된 이용자들이 분석 경험과 작업 요령을 나누는 공간입니다. 글에 비밀번호·인증코드·원자료(연구 데이터)·개인정보를 쓰지 마세요.{% if chat_uses_forum %} 포럼을 이용할 수 있는 회원이 AI 챗봇에 질문하면 포럼의 글과 댓글(글쓴이 이름 제외)이 답변 근거로 쓰일 수 있으며, 이때 그 글자가 외부 AI 서비스(Google)로 전송됩니다.{% endif %}</p>{% for message in messages %}<p role="status" class="notice-box">{{ message }}</p>{% endfor %}{% if mode == "error" %}<p class="notice-box" role="alert">{{ error }}</p><div id="hpc-board-default-document"><div class="hpc-board-control"><div class="left"><a href="{{ back }}" class="hpc-board-default-button-small">돌아가기</a></div></div></div>{% elif mode == "list" %}<div id="hpc-board-default-list">
+	<div class="hpc-board-list-header"><div class="hpc-board-total-count">전체 {{ total }}</div></div>
+	<div class="hpc-board-list">
+		<table>
+			<thead>
+				<tr>
+					<th scope="col" class="hpc-board-list-uid">번호</th>
+					<th scope="col" class="hpc-board-list-title">제목</th>
+					<th scope="col" class="hpc-board-list-user">작성자</th>
+					<th scope="col" class="hpc-board-list-date">작성일</th>
+					<th scope="col" class="hpc-board-list-view">댓글</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for item in items %}<tr>
+					<td class="hpc-board-list-uid">{{ item.number }}</td>
+					<td class="hpc-board-list-title">
+						<a href="{{ item.url }}"><div class="hpc-board-default-cut-strings">{% if item.hidden %}<span class="hpc-forum-flag">[숨김]</span> {% endif %}{{ item.title }}</div></a>
+						<div class="hpc-board-mobile-contents">
+							<span class="contents-item hpc-board-user">{{ item.author }}</span>
+							<span class="contents-separator hpc-board-date">|</span>
+							<span class="contents-item hpc-board-date">{{ item.date }}</span>
+							<span class="contents-separator hpc-board-view">|</span>
+							<span class="contents-item hpc-board-view">댓글 {{ item.replies }}</span>
+						</div>
+					</td>
+					<td class="hpc-board-list-user">{{ item.author }}</td>
+					<td class="hpc-board-list-date">{{ item.date }}</td>
+					<td class="hpc-board-list-view">{{ item.replies }}</td>
+				</tr>
+				{% empty %}<tr><td colspan="5" class="hpc-forum-empty">{% if keyword %}검색 결과가 없습니다.{% else %}아직 글이 없습니다.{% endif %}</td></tr>
+				{% endfor %}</tbody>
+		</table>
+	</div>
+	<div class="hpc-board-pagination">
+		<ul class="hpc-board-pagination-pages">
+			{% for number in numbers %}<li{% if number.active %} class="active"{% endif %}><a href="{{ number.href }}"{% if number.active %} aria-current="page"{% endif %}>{{ number.n }}</a></li>{% endfor %}		</ul>
+	</div>
+	<div class="hpc-board-search">
+		<form method="get" action="/forum/">
+			<select aria-label="검색 대상" name="target">
+				{% for key, label in targets %}<option value="{{ key }}"{% if key == target %} selected{% endif %}>{{ label }}</option>
+				{% endfor %}</select>
+			<input aria-label="검색어" type="text" name="keyword" value="{{ keyword }}" maxlength="100">
+			<button type="submit" class="hpc-board-default-button-small">검색</button>
+		</form>
+	</div>
+	<div class="hpc-board-control">
+		<a href="/forum/write/" class="hpc-board-default-button-small">글쓰기</a>
+	</div>
+</div>{% elif mode == "document" %}<div id="hpc-board-document">
+	<div id="hpc-board-default-document">
+		<div class="hpc-board-document-wrap">
+			<div class="hpc-board-title">
+				<h1>{% if hidden %}<span class="hpc-forum-flag">[숨김]</span> {% endif %}{{ post.title }}</h1>
+			</div>
+			<div class="hpc-board-detail">
+				<div class="detail-attr detail-writer">
+					<div class="detail-name">작성자</div>
+					<div class="detail-value">{{ author }}</div>
+				</div>
+				<div class="detail-attr detail-date">
+					<div class="detail-name">작성일</div>
+					<div class="detail-value">{{ date }}{% if edited %} (수정 {{ edited }}){% endif %}</div>
+				</div>
+			</div>
+			<div class="hpc-board-content">
+				<div class="content-view">{{ post.body|linebreaksbr }}</div>
+			</div>
+		</div>
+		<div class="hpc-board-control">
+			<div class="left">
+				<a href="/forum/" class="hpc-board-default-button-small">목록보기</a>
+			</div>
+			{% if can_edit or can_delete or can_hide %}<div class="right hpc-forum-actions">
+				{% if can_edit %}<a href="/forum/{{ post.pk }}/edit/" class="hpc-board-default-button-small">글수정</a>{% endif %}
+				{% if can_hide %}<form method="post" action="/forum/{{ post.pk }}/hide/">{% csrf_token %}<button type="submit" class="hpc-board-default-button-small">{% if hidden %}다시 보이기{% else %}숨김{% endif %}</button></form>{% endif %}
+				{% if can_delete %}<form method="post" action="/forum/{{ post.pk }}/delete/" data-forum-confirm="이 글을 삭제하시겠습니까?">{% csrf_token %}<button type="submit" class="hpc-board-default-button-small">글삭제</button></form>{% endif %}
+			</div>
+			{% endif %}</div>
+		<section class="hpc-forum-comments" id="comments" aria-label="댓글">
+			<h2>댓글 {{ comments|length }}</h2>
+			{% if comments %}<ol class="hpc-forum-comment-list">
+				{% for comment in comments %}<li id="comment-{{ comment.pk }}">
+					<p class="hpc-forum-comment-meta"><strong>{{ comment.author }}</strong> <span>{{ comment.date }}{% if comment.edited %} (수정됨){% endif %}</span>{% if comment.hidden %} <span class="hpc-forum-flag">[숨김]</span>{% endif %}</p>
+					<p class="hpc-forum-comment-body">{{ comment.body|linebreaksbr }}</p>
+					{% if comment.can_edit or comment.can_delete or comment.can_hide %}<div class="hpc-forum-actions">
+						{% if comment.can_edit %}<a href="/forum/comment/{{ comment.pk }}/edit/" class="hpc-board-default-button-small">수정</a>{% endif %}
+						{% if comment.can_hide %}<form method="post" action="/forum/comment/{{ comment.pk }}/hide/">{% csrf_token %}<button type="submit" class="hpc-board-default-button-small">{% if comment.hidden %}다시 보이기{% else %}숨김{% endif %}</button></form>{% endif %}
+						{% if comment.can_delete %}<form method="post" action="/forum/comment/{{ comment.pk }}/delete/" data-forum-confirm="이 댓글을 삭제하시겠습니까?">{% csrf_token %}<button type="submit" class="hpc-board-default-button-small">삭제</button></form>{% endif %}
+					</div>{% endif %}
+				</li>
+				{% endfor %}</ol>{% else %}<p>아직 댓글이 없습니다.</p>{% endif %}
+			<form class="hpc-forum-comment-form" method="post" action="/forum/{{ post.pk }}/comment/">{% csrf_token %}
+				{% if comment_error %}<p class="notice-box" role="alert">{{ comment_error }}</p>{% endif %}
+				<label for="hpc-forum-comment">댓글 쓰기</label>
+				<textarea id="hpc-forum-comment" name="body" rows="4" maxlength="{{ comment_max }}" required>{{ comment_text }}</textarea>
+				<button type="submit" class="hpc-board-default-button-small">댓글 등록</button>
+			</form>
+		</section>
+	</div>
+</div>{% elif mode == "editor" %}<div id="hpc-board-default-editor">
+	<form class="hpc-board-form" method="post" action="{% if post %}/forum/{{ post.pk }}/edit/{% else %}/forum/write/{% endif %}">{% csrf_token %}
+		{% if error %}<p class="notice-box" role="alert">{{ error }}</p>{% endif %}
+		<div class="hpc-board-attr-row hpc-board-attr-title required">
+			<label class="attr-name" for="hpc-board-title"><span class="field-name">제목</span> <span class="attr-required-text">필수</span></label>
+			<div class="attr-value"><input type="text" id="hpc-board-title" name="title" class="required" value="{{ values.title }}" maxlength="{{ title_max }}" required></div>
+		</div>
+		<div class="hpc-board-attr-row hpc-board-attr-content required">
+			<label class="attr-name" for="hpc-board-content"><span class="field-name">내용</span> <span class="attr-required-text">필수</span></label>
+			<div class="attr-value"><textarea id="hpc-board-content" name="body" rows="12" maxlength="{{ body_max }}" required>{{ values.body }}</textarea></div>
+		</div>
+		<div class="hpc-board-control">
+			<div class="left">
+				<a href="{% if post %}{{ post.url }}{% else %}/forum/{% endif %}" class="hpc-board-default-button-small">돌아가기</a>
+			</div>
+			<div class="right">
+				<button type="submit" class="hpc-board-default-button-small">저장하기</button>
+			</div>
+		</div>
+	</form>
+</div>{% elif mode == "comment" %}<div id="hpc-board-default-editor">
+	<form class="hpc-board-form hpc-forum-comment-form" method="post" action="/forum/comment/{{ comment.pk }}/edit/">{% csrf_token %}
+		{% if error %}<p class="notice-box" role="alert">{{ error }}</p>{% endif %}
+		<label for="hpc-forum-comment">댓글 수정</label>
+		<textarea id="hpc-forum-comment" name="body" rows="5" maxlength="{{ comment_max }}" required>{{ text }}</textarea>
+		<div class="hpc-board-control">
+			<div class="left"><a href="{{ post.url }}#comments" class="hpc-board-default-button-small">돌아가기</a></div>
+			<div class="right"><button type="submit" class="hpc-board-default-button-small">저장하기</button></div>
+		</div>
+	</form>
+</div>{% endif %}{% endif %}
+</div>{% endblock %}
+{% block scripts %}<script src="{% asset 'forum/forum.js' %}"></script>
+{% endblock %}

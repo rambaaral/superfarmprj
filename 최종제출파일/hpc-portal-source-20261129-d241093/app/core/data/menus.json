@@ -1,0 +1,49 @@
+{
+ "_설명": "메뉴의 원본. 운영 워드프레스 메뉴(2026-11-23)에서 옮겼고, 2026-11-25 글 내용 점검(docs/content-review-progress.md 1번)에서 「사용 안내」의 첫 항목 이름·「이용자 지원」 순서를 바꿨다(2026-11-26 UI 다듬기 3번에서 다시: 마이페이지 → 자주 묻는 질문 → Q&A → 포럼 → 이용 수칙). also: 메뉴에 없는 화면 중 이 항목 아래로 보이는 주소의 앞부분(회원가입·비밀번호 찾기 등 — 왼쪽 메뉴·경로가 이 항목을 「지금 위치의 상위」로 쓴다). 바닥 빠른 메뉴는 primary를 그대로 쓴다. members_only: 회원 전용 페이지 표시(사용 교육·사용 모의, P010·P011). 메뉴에는 누구에게나 그리고, 볼 수 없는 사람이 누르면 로그인 화면으로 간다(2026-11-26 사이트 보완 7번). feature: 기능 표시 — forum은 설정 HPC_FORUM_ENABLED가 켜져 있을 때만 그린다(D038, 기본 꺼짐). id: 운영 메뉴 항목 번호(위 메뉴 묶음의 nav-group-번호에 쓴다). url이 \"#\"이면 묶음 제목이다. anchors: 그 페이지를 볼 때 왼쪽 메뉴의 그 항목 아래에 펼치는 본문 목차(글 내용 점검 3·4·7번, 2026-11-25 — 본문의 목차 상자를 옮김).",
+ "primary": [
+  {"id": 240, "title": "센터 소개", "url": "#", "children": [
+   {"title": "센터 소개", "url": "/center/", "anchors": [
+    {"title": "센터 개요", "url": "#center-overview"},
+    {"title": "센터 연혁", "url": "#center-history"},
+    {"title": "주요 장비", "url": "#center-equipment"}
+   ]},
+   {"title": "연구 및 활용", "url": "/research-use/", "anchors": [
+    {"title": "제공 서비스", "url": "#center-services"},
+    {"title": "주요 활용 분야", "url": "#center-fields"},
+    {"title": "주요 연구 성과", "url": "#journey-results"},
+    {"title": "교육 실적", "url": "#center-training"}
+   ]},
+   {"title": "이용 안내", "url": "/guide/", "anchors": [
+    {"title": "이용 대상", "url": "#guide-target"},
+    {"title": "신청·배정", "url": "#guide-apply"},
+    {"title": "기술지원", "url": "#guide-support"},
+    {"title": "교육 안내", "url": "#journey-education"},
+    {"title": "정비·장애", "url": "#guide-maintenance"},
+    {"title": "근거·출처", "url": "#center-operation"}
+   ]},
+   {"title": "공지사항", "url": "/notices/"}
+  ]},
+  {"id": 245, "title": "사용 안내", "url": "#", "children": [
+   {"title": "사용 안내", "url": "/application-training/"},
+   {"title": "사용 교육", "url": "/usage-training/", "members_only": true},
+   {"title": "사용 모의", "url": "/usage-simulation/", "members_only": true}
+  ]},
+  {"id": 249, "title": "이용신청", "url": "#", "children": [
+   {"title": "이용신청", "url": "/application/"},
+   {"title": "신청현황", "url": "/application-status/"}
+  ]},
+  {"id": 252, "title": "이용자 지원", "url": "#", "children": [
+   {"title": "마이페이지", "url": "/my-page/", "also": ["/join/", "/login/", "/logout/", "/password-reset/"]},
+   {"title": "자주 묻는 질문", "url": "/faq/"},
+   {"title": "Q&A 게시판", "url": "/qna/"},
+   {"title": "이용자 포럼", "url": "/forum/", "also": ["/forum/"], "feature": "forum"},
+   {"title": "이용 수칙", "url": "/usage-rules/"}
+  ]},
+  {"id": 258, "title": "AI 챗봇", "url": "#", "children": [
+   {"title": "AI 챗봇", "url": "/ai-chatbot/"}
+  ]}
+ ],
+ "footer_links": [
+  {"title": "맨 위로", "url": "#header"}
+ ]
+}

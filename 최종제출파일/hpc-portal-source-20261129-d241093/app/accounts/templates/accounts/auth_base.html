@@ -1,0 +1,20 @@
+{% extends "page.html" %}{% load static portal %}
+{# 회원 화면 틀(회원가입, 비밀번호 찾기·재설정, 로그아웃 확인, 화면 만료). 2026-11-26 UI 다듬기(P026): 따로 쓰던 로그인 디자인 틀
+   (theme/auth.css — 워드프레스 로그인 화면 모양)을 버리고 사이트 하위 페이지 틀(page.html — 맨 위·맨 아래 고지, 메뉴, 왼쪽 메뉴
+   「이용자 지원」)에 마이페이지 로그인 칸과 같은 카드(member-login.css)로 그린다. 왼쪽 메뉴·경로는 menus.json 마이페이지 항목의 also.
+   자식 화면이 채우는 것: title(창 제목 앞부분), heading(제목 — 경로와 h1), lead, body(양식), nav(아래 링크). #}
+{% block title %}{% block auth_title %}{% endblock %} - {% t "t26bd551efdba9b898efe" %}{% endblock %}
+{% block body_class %}page-template-default page hpc-member-auth-page {% endblock %}
+{% block plugin_css %}<link rel="stylesheet" id="hpc-member-login-css" href="{% asset 'accounts/member-login.css' %}" media="all">
+<link rel="stylesheet" id="hpc-member-auth-css" href="{% asset 'accounts/member-auth.css' %}" media="all">
+{% endblock %}
+{% block page_title %}{% block crumb %}{% endblock %}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{% block heading %}{% endblock %}</h1></div><div class="conBody page-body">
+<section class="hpc-member-login hpc-member-auth" aria-labelledby="title">
+<div class="hpc-member-fields">{% block lead_box %}<p class="hpc-member-lead">{% block lead %}{% endblock %}</p>{% endblock %}
+{% block body %}{% endblock %}
+<div class="hpc-member-links">{% block nav %}<a href="/my-page/">{% t "t6d253673db906e71d346" %}</a><a href="/join/">{% t "te71b5804966df3065763" %}</a>{% endblock %}</div>
+{% block after_nav %}{% endblock %}</div>
+<div class="hpc-member-welcome"><span class="eyebrow">MEMBER ACCESS</span><h2>{% t "td22a1ce1cb722417e505" %} <br>{% t "t43ded6c3a81a32bee3e2" %}</h2><p>{% t "t253be3a10775106a33e6" %}<br>{% t "tde20e63d0837943418a8" %}</p><ul><li><strong>{% t "t070cb31e2b43447d3f75" %}</strong> {% t "t6c2c7b2bbb8c756afdb1" %}</li><li><strong>{% t "te86b093fc5a11364757e" %}</strong> {% t "t3e990dcd1958ca0e8413" %}</li><li><strong>{% t "tb0bc198e3bd96f7d866a" %}</strong> {% t "t9e714d913cc696f2cbf9" %}</li></ul></div>
+</section>
+</div>{% endblock %}

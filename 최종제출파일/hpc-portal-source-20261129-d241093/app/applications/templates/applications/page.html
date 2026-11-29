@@ -1,0 +1,23 @@
+{% extends "page.html" %}{% load static portal %}
+{# 이용신청(페이지 13)·신청현황(페이지 14). 본문 앞부분은 운영 페이지 본문 그대로이고, 그 아래가 단축코드 자리다. #}
+{% block title %}{{ title }} - {% t "t26bd551efdba9b898efe" %}{% endblock %}
+{% block body_class %}page-template-default page page-id-{% if key == "application" %}13{% else %}14{% endif %} {% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% asset 'applications/portal-flow.css' %}" media="all">
+{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block page_main %}<div class="page-heading"><h1 id="title">{{ title }}</h1></div><div class="conBody page-body">{% if key == "application" %}
+<ol class="hpc-block-list steps">
+<li><span>01</span><strong>작성·저장</strong><small>아래 신청 항목 입력</small></li>
+
+<li><span>02</span><strong>파일 확인</strong><small>문서 다운로드·서명</small></li>
+
+<li><span>03</span><strong>최종 제출</strong><small>서명 파일 첨부</small></li>
+
+<li><span>04</span><strong>처리 확인</strong><small>신청현황에서 확인</small></li>
+</ol>
+{% else %}<p class="hpc-block-paragraph">신청 제목을 선택하면 작성 내용, 내려받을 문서, 제출 파일과 처리 이력을 확인할 수 있습니다.</p>
+{% endif %}
+{{ body }}
+</div>{% endblock %}
+{% block scripts %}<script src="{% asset 'applications/portal-flow.js' %}"></script>
+{% endblock %}

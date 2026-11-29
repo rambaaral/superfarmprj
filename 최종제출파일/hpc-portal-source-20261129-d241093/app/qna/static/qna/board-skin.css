@@ -1,0 +1,879 @@
+@charset "utf-8";
+/**
+ * KBoard Default Skin - Modern 2026 Redesign
+ * professionally crafted for global enterprise standards.
+ */
+
+/* Global Reset within KBoard Container */
+#hpc-board-default-list, #hpc-board-default-document, #hpc-board-default-editor {
+	font-family: var(--hpc-board-font-family);
+	font-size: var(--hpc-board-font-size);
+	color: var(--hpc-board-text);
+	box-sizing: border-box;
+	line-height: 1.6;
+	margin: 20px 0;
+}
+
+#hpc-board-default-list *, #hpc-board-default-document *, #hpc-board-default-editor *, #hpc-board-default-list *::before, #hpc-board-default-document *::before, #hpc-board-default-editor *::before, #hpc-board-default-list *::after, #hpc-board-default-document *::after, #hpc-board-default-editor *::after {
+	box-sizing: inherit;
+}
+
+#hpc-board-default-list a, #hpc-board-default-document a, #hpc-board-default-editor a {
+	text-decoration: none;
+	color: inherit;
+	transition: color 0.2s;
+}
+
+#hpc-board-default-list img, #hpc-board-default-document img, #hpc-board-default-editor img {
+	max-width: 100%;
+	height: auto;
+	vertical-align: middle;
+}
+
+/* Buttons */
+a.hpc-board-default-button-small,
+input.hpc-board-default-button-small,
+button.hpc-board-default-button-small {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	padding: 0 16px;
+	font-size: 14px;
+	font-weight: 500;
+	color: #fff !important;
+	background-color: var(--hpc-board-text) !important;
+	border: 1px solid transparent;
+	border-radius: var(--hpc-board-radius);
+	cursor: pointer;
+	transition: all 0.2s ease;
+	line-height: 1;
+	box-shadow: var(--hpc-board-shadow-sm);
+	text-shadow: none;
+}
+
+a.hpc-board-default-button-small:hover,
+button.hpc-board-default-button-small:hover {
+	background-color: var(--hpc-board-primary) !important;
+	transform: translateY(-1px);
+	box-shadow: var(--hpc-board-shadow-md);
+	opacity: 1 !important;
+}
+
+/* Lock Icon */
+
+/* Reply Icon */
+
+/* Form Elements Reset & Style */
+#hpc-board-default-list input[type=text], #hpc-board-default-document input[type=text], #hpc-board-default-editor input[type=text], #hpc-board-default-list input[type=email], #hpc-board-default-document input[type=email], #hpc-board-default-editor input[type=email], #hpc-board-default-list input[type=password], #hpc-board-default-document input[type=password], #hpc-board-default-editor input[type=password], #hpc-board-default-list input[type=number], #hpc-board-default-document input[type=number], #hpc-board-default-editor input[type=number], #hpc-board-default-list input[type=date], #hpc-board-default-document input[type=date], #hpc-board-default-editor input[type=date], #hpc-board-default-list select, #hpc-board-default-document select, #hpc-board-default-editor select, #hpc-board-default-list textarea, #hpc-board-default-document textarea, #hpc-board-default-editor textarea {
+	appearance: none;
+	-webkit-appearance: none;
+	background-color: #fff;
+	border: 1px solid var(--hpc-board-border);
+	border-radius: var(--hpc-board-radius);
+	padding: 8px 12px;
+	font-size: 14px;
+	color: var(--hpc-board-text);
+	outline: none;
+	transition: border-color 0.2s, box-shadow 0.2s;
+	min-height: 40px;
+	box-shadow: none;
+	margin: 0;
+}
+
+#hpc-board-default-list input:focus, #hpc-board-default-document input:focus, #hpc-board-default-editor input:focus, #hpc-board-default-list select:focus, #hpc-board-default-document select:focus, #hpc-board-default-editor select:focus, #hpc-board-default-list textarea:focus, #hpc-board-default-document textarea:focus, #hpc-board-default-editor textarea:focus {
+	border-color: var(--hpc-board-primary);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+	border-bottom: 1px solid var(--hpc-board-primary) !important;
+}
+
+/* Select Custom Arrow (Restore Dropdown Icon) */
+#hpc-board-default-list select, #hpc-board-default-document select, #hpc-board-default-editor select {
+	background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 10px center;
+	background-size: 16px;
+	padding-right: 32px !important;
+	cursor: pointer;
+}
+
+/* --- List View --- */
+#hpc-board-default-list {
+	width: 100%;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+/* Header (Total & Sort) */
+#hpc-board-default-list .hpc-board-list-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-bottom: var(--hpc-board-spacing-md);
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+#hpc-board-default-list .hpc-board-total-count {
+	float: none;
+	font-weight: 600;
+	color: var(--hpc-board-text-muted);
+}
+
+#hpc-board-default-list .hpc-board-sort {
+	float: none;
+}
+
+#hpc-board-default-list .hpc-board-sort select {
+	height: 36px;
+	padding-right: 32px;
+}
+
+/* Categories */
+
+/* Table Listing */
+#hpc-board-default-list .hpc-board-list {
+	background: #fff;
+	border-radius: var(--hpc-board-radius);
+	overflow: hidden;
+	border: 1px solid var(--hpc-board-border);
+	box-shadow: var(--hpc-board-shadow-sm);
+}
+
+#hpc-board-default-list .hpc-board-list table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+	border: 0;
+	margin: 0;
+}
+
+#hpc-board-default-list .hpc-board-list thead {
+	background-color: var(--hpc-board-bg-alt);
+	border-bottom: 1px solid var(--hpc-board-border);
+}
+
+#hpc-board-default-list .hpc-board-list thead td,
+#hpc-board-default-list .hpc-board-list thead th {
+	padding: 12px 16px;
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	font-weight: 600;
+	color: var(--hpc-board-text-muted);
+	text-align: center;
+	border: 0;
+	border-bottom: 1px solid var(--hpc-board-border);
+}
+
+#hpc-board-default-list .hpc-board-list tbody tr {
+	background: #fff;
+	border: 0;
+	border-bottom: 1px solid var(--hpc-board-border);
+	transition: background-color 0.1s;
+}
+
+#hpc-board-default-list .hpc-board-list tbody tr:last-child {
+	border-bottom: none;
+}
+
+#hpc-board-default-list .hpc-board-list tbody tr:hover {
+	background-color: var(--hpc-board-bg-alt);
+}
+
+#hpc-board-default-list .hpc-board-list td {
+	padding: 16px;
+	vertical-align: middle;
+	text-align: center;
+	border: 0;
+	font-size: 15px;
+}
+
+#hpc-board-default-list .hpc-board-list td.hpc-board-list-title {
+	text-align: left;
+	width: auto;
+}
+
+/* Notice & Popular Rows */
+
+/* Selected Row (Current Post) */
+
+/* Icons & Labels */
+
+.hpc-board-default-cut-strings {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 500;
+}
+
+#hpc-board-default-list .hpc-board-list-title a {
+	color: var(--hpc-board-text);
+	text-decoration: none;
+	transition: color 0.15s;
+}
+
+#hpc-board-default-list .hpc-board-list-title a:hover {
+	color: var(--hpc-board-primary);
+}
+
+.hpc-board-comments-count {
+	font-size: 12px;
+	color: var(--hpc-board-primary);
+	font-weight: 600;
+	margin-left: 4px;
+	background: rgba(37, 99, 235, 0.1);
+	padding: 2px 6px;
+	border-radius: 12px;
+}
+
+.hpc-board-comments-count:empty {
+	display: none;
+}
+
+/* Mobile Contents hidden on Desktop */
+#hpc-board-default-list .hpc-board-mobile-contents {
+	display: none;
+	margin-top: 6px;
+	font-size: 13px;
+	color: var(--hpc-board-text-muted);
+}
+
+/* Column Widths (Desktop) */
+#hpc-board-default-list .hpc-board-list-uid {
+	width: 90px;
+	/* Slightly wider */
+	color: var(--hpc-board-text-muted);
+	font-size: 13px;
+	word-break: keep-all;
+	/* Prevent Notice from breaking */
+}
+
+/* Specific style for notice text in UID column */
+
+#hpc-board-default-list .hpc-board-list-user {
+	width: 120px;
+}
+
+#hpc-board-default-list .hpc-board-list-date {
+	width: 110px;
+	color: var(--hpc-board-text-muted);
+	font-size: 13px;
+}
+
+#hpc-board-default-list .hpc-board-list-view {
+	width: 70px;
+	color: var(--hpc-board-text-muted);
+	font-size: 13px;
+}
+
+/* Pagination */
+#hpc-board-default-list .hpc-board-pagination {
+	padding: 30px 0;
+	text-align: center;
+	float: none;
+}
+
+#hpc-board-default-list .hpc-board-pagination ul {
+	display: inline-flex;
+	padding: 0;
+	list-style: none;
+	gap: 4px;
+}
+
+#hpc-board-default-list .hpc-board-pagination li {
+	display: block;
+	margin: 0;
+}
+
+#hpc-board-default-list .hpc-board-pagination li a {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	padding: 0 8px;
+	border-radius: var(--hpc-board-radius);
+	background: #fff;
+	border: 1px solid var(--hpc-board-border);
+	font-size: 14px;
+	color: var(--hpc-board-text);
+	box-shadow: none;
+}
+
+#hpc-board-default-list .hpc-board-pagination li.active a,
+#hpc-board-default-list .hpc-board-pagination li a:hover {
+	background: var(--hpc-board-primary);
+	color: #fff;
+	border-color: var(--hpc-board-primary);
+}
+
+/* Search Bar */
+#hpc-board-default-list .hpc-board-search {
+	margin-bottom: 20px;
+	text-align: center;
+	padding: 20px;
+	background: var(--hpc-board-bg-alt);
+	border-radius: var(--hpc-board-radius);
+	float: none;
+}
+
+#hpc-board-default-list .hpc-board-search form {
+	display: inline-flex;
+	gap: 8px;
+	max-width: 100%;
+}
+
+#hpc-board-default-list .hpc-board-search select {
+	width: 100px;
+	margin: 0;
+}
+
+#hpc-board-default-list .hpc-board-search input {
+	width: 200px;
+	margin: 0;
+}
+
+/* Bottom Control */
+#hpc-board-default-list .hpc-board-control {
+	display: flex;
+	justify-content: flex-end;
+	padding: 10px 0;
+	float: none;
+}
+
+/* Powered By - Subtle */
+
+/* --- Document View --- */
+#hpc-board-default-document .hpc-board-document-wrap {
+	background: #fff;
+	border: 1px solid var(--hpc-board-border);
+	border-radius: var(--hpc-board-radius);
+	overflow: hidden;
+	float: none;
+}
+
+#hpc-board-default-document .hpc-board-title {
+	float: none;
+}
+
+#hpc-board-default-document .hpc-board-title h1 {
+	margin: 0;
+	padding: 24px;
+	text-align: left;
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--hpc-board-text);
+	border-bottom: 1px solid var(--hpc-board-border);
+}
+
+#hpc-board-default-document .hpc-board-detail {
+	display: flex;
+	flex-wrap: wrap;
+	padding: 12px 24px;
+	background: var(--hpc-board-bg-alt);
+	font-size: 14px;
+	gap: 20px;
+	align-items: center;
+	float: none;
+	border: 0;
+	border-bottom: 1px solid var(--hpc-board-border);
+}
+
+#hpc-board-default-document .hpc-board-detail .detail-attr {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	float: none;
+}
+
+#hpc-board-default-document .hpc-board-detail .detail-name {
+	font-weight: 600;
+	color: var(--hpc-board-text-muted);
+	float: none;
+	text-align: left;
+}
+
+#hpc-board-default-document .hpc-board-detail .detail-value {
+	color: var(--hpc-board-text);
+	float: none;
+	padding: 0;
+}
+
+/* Content */
+#hpc-board-default-document .hpc-board-content {
+	padding: 30px 24px;
+	min-height: 200px;
+	float: none;
+}
+
+#hpc-board-default-document .content-view {
+	font-size: 16px;
+	line-height: 1.8;
+	color: #334155;
+	/* Slate 700 */
+	padding: 0;
+}
+
+/* Document Actions (Like/Unlike/Print) */
+#hpc-board-default-document .hpc-board-document-action {
+	padding: 10px 24px 20px;
+	display: flex;
+	justify-content: space-between;
+}
+
+.hpc-board-button-action {
+	border: 1px solid var(--hpc-board-border);
+	background: #fff;
+	padding: 6px 12px;
+	border-radius: 4px;
+	font-size: 13px;
+	cursor: pointer;
+	margin-right: 5px;
+	font-weight: 500;
+}
+
+.hpc-board-button-action:hover {
+	background: var(--hpc-board-bg-alt);
+}
+
+/* Document Control Buttons (List, Reply, Edit, Delete) */
+#hpc-board-default-document .hpc-board-control {
+	display: flex;
+	justify-content: space-between;
+	padding: 20px 0;
+	float: none;
+	gap: 10px;
+}
+
+#hpc-board-default-document .hpc-board-control .left,
+#hpc-board-default-document .hpc-board-control .right {
+	display: flex;
+	flex-wrap: nowrap;
+	/* Prevent wrapping */
+	gap: 8px;
+	white-space: nowrap;
+	/* Keep text on one line */
+}
+
+/* Attachments */
+
+/* Comments & Navi */
+
+.hpc-board-document-navi {
+	display: flex;
+	gap: 10px;
+	margin-top: 20px;
+	float: none;
+	padding: 0;
+}
+
+/* 관리자 답변(Q&A 글 보기, 2026-11-29): 질문 본문 아래 연한 상자. 제목은 테마의 #contents h2 상자 모양(테두리·여백)을 쓰지 않는다 — 글자 크기·색은 본문 h2 공통(custom-subpage.css) */
+#hpc-board-default-document .hkb-answer {
+	margin: 28px 0 0;
+	padding: 20px 24px;
+	border: 1px solid var(--hpc-board-border);
+	border-left: 4px solid var(--navy);
+	border-radius: var(--hpc-board-radius);
+	background: var(--hpc-board-bg-alt);
+}
+
+#container #contents #hpc-board-default-document .hkb-answer h2 {
+	margin: 0 0 8px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+#hpc-board-default-document .hkb-answer > :last-child {
+	margin-bottom: 0;
+}
+
+#hpc-board-default-document .hpc-board-document-navi a {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	/* space between arrow and text */
+	padding: 16px;
+	border: 1px solid var(--hpc-board-border);
+	background: #fff;
+	border-radius: var(--hpc-board-radius);
+	margin-bottom: 0;
+	font-weight: 500;
+	height: 100%;
+}
+
+#hpc-board-default-document .hpc-board-document-navi a:hover {
+	border-color: var(--hpc-board-primary);
+	color: var(--hpc-board-primary);
+	box-shadow: var(--hpc-board-shadow-sm);
+}
+
+#hpc-board-default-document .hpc-board-document-navi .hpc-board-prev-document,
+#hpc-board-default-document .hpc-board-document-navi .hpc-board-next-document {
+	float: none;
+	width: 50%;
+}
+
+#hpc-board-default-document .hpc-board-document-navi .hpc-board-prev-document a {
+	justify-content: flex-start;
+	text-align: left;
+}
+
+#hpc-board-default-document .hpc-board-document-navi .hpc-board-next-document a {
+	justify-content: flex-end;
+	text-align: right;
+}
+
+#hpc-board-default-document .hpc-board-document-navi .navi-arrow {
+	position: static;
+}
+
+#hpc-board-default-document .hpc-board-control {
+	float: none;
+	display: flex;
+	justify-content: space-between;
+	padding: 20px 0;
+}
+
+#hpc-board-default-document .hpc-board-control .left,
+#hpc-board-default-document .hpc-board-control .right {
+	float: none;
+	position: static;
+}
+
+/* --- Editor --- */
+#hpc-board-default-editor .hpc-board-attr-row {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 16px;
+	padding: 0;
+	background: transparent;
+	border-bottom: none;
+	float: none;
+}
+
+#hpc-board-default-editor .attr-name {
+	font-weight: 600;
+	margin-bottom: 8px;
+	font-size: 14px;
+	width: 100% !important;
+	float: none !important;
+	text-align: left;
+	padding: 0 !important;
+}
+
+#hpc-board-default-editor input[type=file] {
+	margin: 0;
+	padding: 8px 0;
+	width: 100%;
+}
+
+#hpc-board-default-editor .attr-value {
+	margin: 0 !important;
+	width: 100%;
+	padding: 0;
+}
+
+#hpc-board-default-editor input[type=text],
+#hpc-board-default-editor input[type=email],
+#hpc-board-default-editor input[type=password],
+#hpc-board-default-editor select {
+	width: 100% !important;
+}
+
+#hpc-board-default-editor .hpc-board-content {
+	border: none;
+	padding: 0;
+	margin: 0;
+	background: transparent;
+	float: none;
+}
+
+#hpc-board-default-editor textarea {
+	width: 100% !important;
+	min-height: 400px;
+	border: 1px solid var(--hpc-board-border);
+	box-sizing: border-box;
+}
+
+#hpc-board-default-editor .hpc-board-control {
+	float: none;
+	display: flex;
+	justify-content: space-between;
+}
+
+#hpc-board-default-editor .hpc-board-control .left,
+#hpc-board-default-editor .hpc-board-control .right {
+	float: none;
+	width: auto;
+}
+
+/* --- Confirm (Password) Page --- */
+#hpc-board-default-editor.confirm {
+	max-width: 400px;
+	margin: 60px auto;
+	padding: 30px;
+	border: 1px solid var(--hpc-board-border);
+	border-radius: var(--hpc-board-radius);
+	background: #fff;
+	box-shadow: var(--hpc-board-shadow-md);
+}
+
+#hpc-board-default-editor.confirm .attr-name {
+	margin-bottom: 10px;
+}
+
+#hpc-board-default-editor.confirm .description {
+	color: var(--hpc-board-danger);
+	font-size: 13px;
+	margin-top: 8px;
+	font-weight: 500;
+}
+
+#hpc-board-default-editor.confirm input[type=password] {
+	width: 100%;
+}
+
+#hpc-board-default-editor.confirm .hpc-board-control {
+	justify-content: center;
+	flex-direction: column-reverse;
+	gap: 10px;
+}
+
+#hpc-board-default-editor.confirm .hpc-board-control .left,
+#hpc-board-default-editor.confirm .hpc-board-control .right {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	margin: 0;
+}
+
+#hpc-board-default-editor.confirm .hpc-board-control button {
+	width: 100%;
+	height: 40px;
+	font-size: 15px;
+}
+
+#hpc-board-default-editor.confirm .hpc-board-control a {
+	width: 100%;
+	height: 40px;
+	background: #fff !important;
+	color: var(--hpc-board-text-muted) !important;
+	border: 1px solid var(--hpc-board-border);
+	box-shadow: none;
+}
+
+#hpc-board-default-editor.confirm .hpc-board-control a:hover {
+	background: var(--hpc-board-bg-alt) !important;
+	color: var(--hpc-board-text) !important;
+	border-color: var(--hpc-board-text-muted);
+}
+
+/* --- Address Field (Postcode) --- */
+
+/* --- Latest View (Widget) --- */
+
+/* Tree Category in Editor (Global) */
+
+/* --- Responsive Media Query --- */
+@media screen and (max-width: 768px) {
+
+	/* Hide complex table headers */
+	#hpc-board-default-list .hpc-board-list thead {
+		display: none;
+	}
+
+	/* Make rows into cards */
+	#hpc-board-default-list .hpc-board-list tbody tr {
+		display: block;
+		padding: 16px;
+		border-bottom: 1px solid var(--hpc-board-border);
+	}
+
+	/* Hide unneeded columns */
+	#hpc-board-default-list .hpc-board-list-uid, #hpc-board-default-list .hpc-board-list-date, #hpc-board-default-list .hpc-board-list-view, #hpc-board-default-list .hpc-board-list-user {
+		display: none;
+	}
+
+	/* Title takes full width */
+	#hpc-board-default-list .hpc-board-list td.hpc-board-list-title {
+		display: block;
+		padding: 0;
+		width: 100%;
+		text-align: left;
+	}
+
+	#hpc-board-default-list .hpc-board-list-title .hpc-board-default-cut-strings {
+		white-space: normal;
+		font-size: 16px;
+		line-height: 1.4;
+		margin-bottom: 8px;
+	}
+
+	/* Show Mobile Contents */
+	#hpc-board-default-list .hpc-board-mobile-contents {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		align-items: center;
+		font-size: 12px;
+	}
+
+	#hpc-board-default-list .hpc-board-mobile-contents .contents-separator {
+		color: #e2e8f0;
+	}
+
+	/* Search Stack */
+	#hpc-board-default-list .hpc-board-search form {
+		flex-direction: column;
+		width: 100%;
+	}
+
+	#hpc-board-default-list .hpc-board-search select,
+	#hpc-board-default-list .hpc-board-search input,
+	#hpc-board-default-list .hpc-board-search button {
+		width: 100% !important;
+		margin: 0 !important;
+	}
+
+	/* Document Control Mobile */
+	#hpc-board-default-document .hpc-board-control {
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	#hpc-board-default-document .hpc-board-control .left,
+	#hpc-board-default-document .hpc-board-control .right {
+		width: 100%;
+		justify-content: center;
+		flex-wrap: wrap;
+		/* Allow wrapping on mobile */
+		white-space: normal;
+	}
+
+	#hpc-board-default-document .hpc-board-control a,
+	#hpc-board-default-document .hpc-board-control button {
+		flex: 1;
+		text-align: center;
+		min-width: 0;
+		/* Fix flex overflow */
+	}
+
+	/* Editor */
+	#hpc-board-default-editor .hpc-board-control {
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	#hpc-board-default-editor .hpc-board-control .left,
+	#hpc-board-default-editor .hpc-board-control .right {
+		width: 100%;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	/* Pagination Mobile */
+	#hpc-board-default-list .hpc-board-pagination ul {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	/* Latest Mobile */
+	
+
+	
+
+	
+
+	
+
+	/* Document Navi Mobile */
+	.hpc-board-document-navi {
+		flex-direction: column;
+	}
+
+	#hpc-board-default-document .hpc-board-document-navi .hpc-board-prev-document,
+	#hpc-board-default-document .hpc-board-document-navi .hpc-board-next-document {
+		width: 100%;
+	}
+}
+
+/* ============================================
+   Tree Category Search (Default)
+   ============================================ */
+
+/* Individual Select Wrapper */
+
+/* Select Box Style */
+
+/* =========================================================
+   Category Styles (PC vs Mobile) - Default Skin
+   ========================================================= */
+
+/* Default: Show PC, Hide Mobile */
+
+/* PC Category List Style */
+
+/* Selected Category */
+
+/* Mobile Category Style Base */
+
+/* --- Mobile Media Query for Category --- */
+
+/* ============================================
+   Editor.js Visibility & Usability Patch
+   ============================================ */
+
+.hpc-board-content hr {
+	margin: 18px 0;
+	border: 0;
+	height: 0;
+	border-top: 1px solid var(--hpc-board-border);
+}
+
+.hpc-board-content pre {
+	margin: 16px 0;
+	padding: 12px;
+	overflow: auto;
+	background-color: var(--hpc-board-bg-alt);
+	border: 1px solid var(--hpc-board-border);
+	border-radius: var(--hpc-board-radius);
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.hpc-board-content table {
+	width: 100%;
+	margin: 16px 0;
+	border-collapse: collapse;
+	border: 1px solid var(--hpc-board-border);
+	font-size: 14px;
+}
+
+.hpc-board-content table th, .hpc-board-content table td {
+	padding: 10px;
+	border: 1px solid var(--hpc-board-border);
+	vertical-align: top;
+}
+
+/* 2026-11-26 QA: 글 보기의 「인쇄」 단추가 테마의 단추 규칙(남색 바탕)에 덮여 글자(짙은 남색)가 보이지 않았다. 보조 단추 모양으로 고정한다. */
+#hpc-board-default-document button.hpc-board-button-action {
+	background: #fff;
+	color: #16324c;
+	border: 1px solid #a6b7ca;
+}
+
+#hpc-board-default-document button.hpc-board-button-action:hover {
+	background: #f1f5f9;
+	filter: none;
+}
+
+/* 글 삭제 단추를 감싼 폼(2026-11-29 style 속성에서 옮겼다) */
+form.hpc-board-inline-form{display:inline}

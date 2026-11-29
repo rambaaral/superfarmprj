@@ -1,0 +1,25 @@
+/* 회원 화면(회원가입, 비밀번호 찾기·재설정, 로그아웃 확인, 화면 만료)의 카드. 2026-11-26 UI 다듬기(P026).
+   틀은 마이페이지 로그인 칸(member-login.css의 .hpc-member-login)을 그대로 쓰고, 여기서는 양식 칸과 넓은 화면의 칸 순서만 더한다.
+   글 순서는 양식 → 안내(좁은 화면과 화면 낭독기에서 양식이 먼저), 넓은 화면에서는 마이페이지처럼 안내를 왼쪽에 둔다. */
+@media(min-width:1101px){.hpc-member-auth .hpc-member-welcome{grid-column:1;grid-row:1}.hpc-member-auth .hpc-member-fields{grid-column:2;grid-row:1}}
+.hpc-member-auth .hpc-member-lead,.hpc-member-auth .hpc-member-steps{margin:0 0 24px;font-size:15px;line-height:1.75;color:#546c80}
+.hpc-member-auth .hpc-member-steps{font-size:13px;font-weight:700;color:#08787c;padding-bottom:16px;border-bottom:1px solid #e2e9ef}
+.hpc-member-auth .hpc-member-welcome li strong{margin-right:8px;color:#17384f}
+.hpc-member-auth form{margin:0 0 24px}
+.hpc-member-auth form p{margin:0 0 18px}
+.hpc-member-auth label{display:block;margin:0 0 8px;font-size:14px;font-weight:600;color:#18394e}
+.hpc-member-auth input[type=email],.hpc-member-auth input[type=password],.hpc-member-auth input[type=text],.hpc-member-auth input:not([type]){box-sizing:border-box;display:block;width:100%;min-width:0;height:48px;margin:0 0 18px;padding:10px 12px;border:1px solid #b5c6d3;border-radius:7px;background:#fcfdff;color:#19354c;font:inherit}
+.hpc-member-auth input[readonly]{background:#f1f4f7;color:#4a5d6e}
+.hpc-member-auth form p input{margin-bottom:0}
+.hpc-member-auth .hint,.hpc-member-auth .small{margin:-10px 0 18px;font-size:13px;line-height:1.7;color:#647789}
+.hpc-member-auth .hpc-member-foot{margin:16px 0 0}
+.hpc-member-auth details{margin:6px 0 18px;padding:14px 16px;border:1px solid #e2e9ef;border-radius:8px;background:#f6f9fb;font-size:13px;line-height:1.75;color:#526479}
+.hpc-member-auth details summary{font-weight:700;color:#18394e;cursor:pointer}
+.hpc-member-auth details p{margin:8px 0 0}
+.hpc-member-auth label.check{display:flex;align-items:flex-start;gap:8px;font-weight:400;color:#33495c}
+.hpc-member-auth label.check input{flex:0 0 auto;width:18px;height:18px;margin:3px 0 0;accent-color:#08787c}
+.hpc-member-auth .button.button-primary,.hpc-member-auth input[type=submit]{box-sizing:border-box;display:block;width:100%;min-height:48px;margin:6px 0 0;padding:12px 16px;text-align:center;text-decoration:none;cursor:pointer}
+.hpc-member-auth .error,.hpc-member-auth #login_error{margin:0 0 18px;padding:14px;border-left:3px solid #af3434;border-radius:6px;background:#fff4f2;color:#94312c;font-size:14px;line-height:1.7}
+.hpc-member-auth .notice,.hpc-member-auth .message{margin:0 0 18px;padding:14px;border-left:3px solid #08787c;border-radius:6px;background:#edf7f6;color:#19354c;font-size:14px;line-height:1.7}
+.hpc-member-auth .hpc-member-links:empty{display:none}
+.hpc-member-auth input:focus-visible,.hpc-member-auth button:focus-visible,.hpc-member-auth summary:focus-visible{outline:3px solid #08787c55;outline-offset:3px}

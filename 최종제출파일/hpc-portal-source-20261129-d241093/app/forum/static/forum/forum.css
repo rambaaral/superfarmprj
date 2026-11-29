@@ -1,0 +1,17 @@
+/* 이용자 포럼(결정 P019). 게시판 틀은 Q&A의 kboard 기본 스킨을 그대로 쓰고, 여기에는 댓글과 단추 줄만 둔다. */
+.hpc-forum .hpc-forum-flag{color:#b3261e;font-weight:700}
+.hpc-forum .hpc-forum-empty{padding:28px 8px;text-align:center;color:#5a6b7b}
+.hpc-forum .hpc-forum-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hpc-forum .hpc-board-control .right.hpc-forum-actions{justify-content:flex-end}
+.hpc-forum .hpc-forum-actions form{display:inline;margin:0}
+.hpc-forum .hpc-forum-comments{margin:28px 0 0;padding-top:18px;border-top:2px solid #2f3a48}
+/* 「댓글 N」: 테마의 #contents h2 상자(테두리·안쪽 여백)를 쓰지 않는다. 글자 크기는 본문 h2 공통 */
+#container #contents .hpc-forum .hpc-forum-comments h2{margin:0 0 12px;padding:0;border:0;border-radius:0;background:none}
+.hpc-forum .hpc-forum-comment-list{list-style:none;margin:0 0 20px;padding:0}
+.hpc-forum .hpc-forum-comment-list li{padding:14px 4px;border-bottom:1px solid #dbe4ec}
+.hpc-forum .hpc-forum-comment-meta{margin:0 0 6px;font-size:14px}
+.hpc-forum .hpc-forum-comment-meta span{color:#5a6b7b}
+.hpc-forum .hpc-forum-comment-body{margin:0 0 8px;overflow-wrap:anywhere}
+.hpc-forum .hpc-board-content .content-view{overflow-wrap:anywhere}
+.hpc-forum .hpc-forum-comment-form label{display:block;margin:0 0 6px;font-weight:700}
+.hpc-forum .hpc-forum-comment-form textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px;border:1px solid #b8c5d3;border-radius:4px;font:inherit}
