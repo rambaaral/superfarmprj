@@ -1,9 +1,0 @@
-/*
-Theme Name: HPC Portal Pages
-Description: 슈퍼컴퓨팅센터 안내·교육·이용신청 포털. 첨부 NAAS 원본 CSS·글꼴·배치를 이식한 테마.
-Version: 0.8.5
-Text Domain: hpc-portal
-*/
-/* 변경 기록
-   0.8.4 (2026-11-23, D032): 자기 메뉴 항목이 없는 페이지는 메뉴에 있는 가장 가까운 상위 페이지의 묶음을 왼쪽 메뉴로 쓰고, 그 상위 페이지를 「on」으로 표시하며 경로(사용 안내 › 사용 교육 › 1장…)에 넣는다(navigation.php, index.php). 자기 항목이 있는 페이지는 바뀌지 않는다.
-*/

@@ -1,0 +1,153 @@
+@charset "utf-8";
+
+/* form Common */
+input[type="text"],input[type="password"]{border:1px solid #ddd;padding:0 10px;height:20px;line-height:20px;}
+input[type="text"]:focus,input[type="password"]:focus{border:1px solid #063761;}
+select{border:1px solid #ddd;padding:0;height:22px;line-height:22px;}
+select:focus{border:1px solid #063761;}
+textarea{border:1px solid #ddd;padding:3%;width:94%;min-height:200px;}
+textarea:focus{border:1px solid #063761;}
+
+/* BTN SET */
+
+/* BTN SET : BBS */
+
+/* Select */
+.select { width:150px;font-family:"돋움", dotum;position:relative;line-height:normal;display:inline-block;display:inline;vertical-align:middle;background:#fff;float:left;z-index:10;}
+.select * { margin:0;padding:0;cursor:pointer;font-size:11px;}
+
+.select .arrow { position:absolute;width:0;height:0;top:9px;right:6px;line-height:0;font-size:0;border-top:3px solid #999;border-left:3px solid #fff;border-right:3px solid #fff }
+.select ul { top:-55px;left:0;width:100%;list-style:none;border:0;border-top:1px solid #bababa;border-bottom:1px solid #bababa;background:#fff;overflow:hidden }
+
+.select li { position:relative;overflow:hidden;white-space:nowrap;height:18px;border-left:1px solid #bababa;border-right:1px solid #bababa }
+.select li input.option { position:absolute;width:100%;height:20px;line-height:20px }
+.select li label { position:absolute;left:0;top:0;width:100%;text-indent:8px;/*text-indent:6px;*/ height:18px;line-height:18px;color:#585858;background:#fff }
+.select li a { display:block;text-indent:8px;text-indent:6px;height:18px;line-height:18px;color:#585858;background:#fff;text-decoration:none }
+.select li.hover * { background:#999;color:#fff }
+
+/* Select2 */
+
+/* Select2 :option */
+
+/* paginate */
+.paginate{overflow:hidden;height:30px;margin:0 auto;padding-bottom:40px;text-align:center;clear:both}
+
+.paginate strong{display:-moz-inline-box;display:inline-block;background:#063761;color:#fff;font-size:12px;font-weight:500;line-height:30px;text-decoration:none;vertical-align:top;}
+
+.paginate strong span{display:inline-block;position:relative;width:30px;height:30px;line-height:30px;color:#fff;background:#063761;vertical-align:top;}
+.paginate a{display:inline-block;}
+
+.paginate a.pre {background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat;background-size:100%;margin-left:-7px;width:30px;height:30px;text-indent:-9999em;vertical-align:top;}
+.paginate a.next {background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat;background-size:100%;width:30px;height:30px;text-indent:-9999em;vertical-align:top;}
+.paginate a.end {background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat;background-size:100%;margin-left:-7px;width:30px;height:30px;text-indent:-9999em;vertical-align:top;}
+
+/* Reply paging */
+.paging{overflow:hidden;background:#f9f9f9;width:100%;height:11px;margin:0 auto 20px auto;padding:22px 0;font-family:'돋움',Dotum;text-align:center;clear:both}
+
+.paging a.last{border-right:0;}
+
+.paging strong{display:-moz-inline-box;display:inline-block;margin:0;padding:0;padding-right:8px;border-right:1px solid #9e9e9e;color:#d20202;font-size:12px;font-weight:700;text-decoration:none}
+
+.paging strong span{display:inline-block;position:relative;top:0;padding:0;color:#d20202;}
+.paging a.pre{width:5px;height:11px;}
+.paging a.pre img{padding:2px 0}
+.paging a.next{margin-left:-5px;width:5px;height:11px;}
+.paging a.next img{padding:2px 0}
+
+/* Reply paging2 */
+
+/* vedio player */
+
+/* Bullet_Style */
+
+/* table : width */
+
+/* table : align */
+
+table th.tac{text-align:center;}
+table th.tar{text-align:right;padding-right:5px;}
+
+table td.tac{text-align:center;padding:5px 10px;}
+table td.tar{text-align:right;padding-right:5px;}
+/* table : common */
+table input[type="text"]{border:1px solid #ddd;}
+table input[type="text"]:focus{border:1px solid #2d759a;}
+table input[type="password"]{border:1px solid #ddd;font-size:14px;}
+table input[type="password"]:focus{border:1px solid #2d759a;}
+table input[type='file']{font-size:14px;}
+table textarea{font-size:14px;}
+table textarea:focus{border:1px solid #2d759a;}
+table th{position:relative;text-align:center;font-weight:700;}
+table td{word-wrap:break-word;word-break:break-all;}
+
+/* table : style : bbsList */
+
+/* table : style : bbsList2 */
+
+/* table : style : tableList */
+
+/* table : style : bbsView */
+
+/*전문연구실 추가 20230831 */
+
+/* table : style : bbsView2 */
+
+/* table : style : tableView */
+
+/* galleryList */
+
+/* table : style : galleryView */
+
+/* galleryview : gvArea */
+
+/* table : style : videoList */
+
+/* table : style : videoView */
+
+/* table : style : calendar */
+
+/* e-book */
+
+/* awards */
+
+/* Layer : popup */
+.mw{position:fixed;top:0;left:0;width:100%;height:100%;z-index:100;}
+.mw .bg{position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") left top repeat;top:0;left:0;width:100%;height:100%;}
+.mw .fg{border:10px solid #063761;background:#fff;position:absolute;top:35%;left:40%;width:540px;height:250px;margin:0;padding-left:0;}
+
+/* Layer : popup : style2 */
+
+.mw table{font-size:14px;}
+.mw table td img{padding-top:4px;}
+/* BBS Category Layer : popup */
+
+/* BBS Category Layer : popup : form*/
+
+/* BBS Category Layer : BTN */
+
+/* Window : Popup */
+#popup{position:relative;border:5px solid #496396;background:#fff;margin:0;padding:0;width:590px;min-height:700px;clear:both;}
+
+/* Window : Popup : Table */
+
+/* Window : Popup : Table align */
+
+/* Window : Popup : Table form */
+
+/* Window : Popup : Table form - file */
+
+/* Window : Popup : Table form - slect */
+
+/* Window : Popup : MainBanner */
+
+/* Window : Popup : Email */
+
+/* Window : Popup : Main Graph */
+
+/* Tree Navigation */
+
+/* 직원검색 */
+
+/* 웹접근성 조치로 개발자 추가 2026.01.09 */
+
+.sr-only {position: absolute; width: 1px; height:1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space:nowrap; border: 0;}

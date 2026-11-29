@@ -1,0 +1,470 @@
+@charset "utf-8";
+
+/* 반응형 */
+
+@media all and (max-width:767px) {
+	#container #contents h2 { font-size:14px; padding:8px 0 8px 35px}
+	
+	.pageInfo { margin-bottom:15px}
+	
+	
+	
+	/* 2026.04.28 모바일에서 메뉴별 담당부서 표시 되도록 모바일용 css 추가 */
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	#container #contents .mobile h2 { margin-bottom:10px}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+
+	/* 조직도 */
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+
+	/* 찾아오시는길 */
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	/* 조직도 */
+	/* .orgArea .org { display:none} */
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+
+	/* 탭메뉴 */
+	
+	
+	
+	
+	
+
+	ul.tabs li { text-align:left; font-size:14px; }
+	ul.tabs li a { padding-left:15px}
+
+	
+	
+	
+	
+
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+
+	
+	
+
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	
+	
+
+	
+
+	
+	
+	
+
+	
+	
+
+	
+	
+
+	
+	
+	
+
+	/* 직원검색 */
+	
+	
+	
+	
+	
+	
+
+	
+	
+	
+	
+	
+	#container #contents .privacy h3 span { display:block}
+
+	/* 2023-11-22 수정 */
+	
+	
+	
+	
+}
+
+/* 2024-09-24 수정 */
+
+@media all and (max-width:1024px) {
+	html { font-size: 9px;}
+	.gov_top,
+	#topMenu li a { font-size:15px}
+	#header .wrap { padding-top:40px}
+	
+	
+	
+	
+	
+	/* 25.08.06 웹편의성 조치로 인한 개발자 추가*/
+	
+	
+	
+	#gnb { display: none;}
+	.search-open { position: absolute; bottom:18px; right:81px; margin:0; padding:0; height:40px; flex-direction: column; justify-content: space-between; font-size: 15px; font-weight: 400;}
+	.search-open::before { display: block; width:18px; height:18px; margin:0; background-size: 18px;}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	  
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	/* 2025-08-12 모바일에서 마지막 메뉴명이 보이지않아 padding bottom 값 수정(개발자) */
+	
+	#footer { font-size: 15px;}
+	#footer .ftWrap { padding:36px 0} 
+	#footer .ftLogo,
+	#footer .ftInfo { margin-bottom: 36px;}
+	#footer .ftInfo .linkArea { width:28%;}
+	
+	#footer .linkList a { padding:8px 10px}
+	#footer .ftBottom { margin:0 -16px; padding:8px 16px 0} 
+	#footer .ftBottom li a { height:36px}
+	 
+    #footer .quick_detail { padding:0}
+    #footer .quick_detail .inner { justify-content: flex-start;}
+	
+	
+	
+	
+	
+	
+	
+	
+	#container #lnb { display: none;}
+
+}
+@media (max-width: 840px) {
+	#mContainer .section h2.tit { margin-bottom: 1.2rem;}
+	
+	
+	
+	
+	
+	
+	
+}
+@media (max-width: 768px) {
+    #footer .footer_quick > .inner { width: 100%;}
+    #footer .footer_quick .group { flex:0 0 50%}
+    #footer .footer_quick .group:first-child { border-left:0}
+    #footer .footer_quick .group:nth-child(2n) { border-right:0}
+    #footer .footer_quick .group:nth-child(n+3) { border-top: 1px solid var(--gray30);}
+    #footer .quick_detail .list li { flex:0 0 calc(100% / 3 - (32px / 3) )}
+    
+}
+@media all and (max-width:600px) {
+	html { font-size: 8px;}
+	.gov_top { font-size: 13px; min-height: 28px;}
+	.gov_top:after { top:28px;}
+	.gov_top .inner { line-height: 14px;}
+    .gov_top .gov_desc{margin-right:0;font-size:13px}
+	.gov_top .gov_desc img { top:-1px} 
+	#header .wrap { padding:10px 0;}
+	#logo img { width:120px; }
+	#topMenu { display: none;}
+	
+	
+	
+	
+	/* 25.08.06 웹편의성 조치로 인한 개발자 추가*/
+	
+	
+	.search-open { bottom:18px; right:75px; height:35px; font-size:13px;}
+	
+	#footer .ftWrap { padding:32px 0}
+	#footer .ftLogo img { width:120px}
+	#footer .ftLogo, #footer .ftInfo { margin-bottom:32px}
+	#footer .ftInfo .addr address { margin-bottom:19px}
+	#footer .ftInfo .addr p:last-child { margin-bottom:10px}
+	#footer .ftInfo { flex-direction: column;}
+	#footer .ftInfo .addr { padding:0 0 0 8px;}
+	#footer .ftInfo .linkArea { width:100%; margin-top:25px}
+	#footer .linkList a { padding:6px 10px}
+	
+	
+	#footer .ftBottom li a { height:32px;}
+	#footer .ftBottom ul { margin-bottom: 19px;}
+	#footer .quick_detail .title { margin-bottom: 28px;}
+    #footer .quick_detail .list li { flex:0 0 calc(50% - 8px )}
+	#mContainer .section { margin-top:3rem}
+	#mContainer .section:last-child { margin-bottom: 3rem;}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+}
+@media (max-width: 500px) {
+    #footer .footer_quick .group { flex:0 0 100%; border-right:0; border-top:1px solid var(--gray30);}
+    #footer .footer_quick .group:first-child { border-top:0}
+}
+
+/* 메인 팝업 */
+
+/* 2025-6-19 메인팝업 수정 */
+
+/* 2026-4-2 개발자 수정 */

@@ -1,0 +1,7 @@
+/* 탈퇴 화면(단독 화면, 사이트 틀 없음). 2026-11-29 템플릿의 <style>에서 옮겼다(CSP style-src에서 'unsafe-inline'을 뺄 수 있게). */
+body{font:17px/1.8 system-ui,sans-serif;background:#f4f6f8;color:#182b43;margin:0}
+main{max-width:680px;margin:40px auto;padding:28px;background:white;border-radius:12px}
+input[type=password]{display:block;width:95%;padding:12px;margin:10px 0}
+button{padding:12px 24px;background:#a21d2a;color:white;border:0;border-radius:6px;font:inherit}
+a{color:#155fa0}
+.error{color:#a21d2a}

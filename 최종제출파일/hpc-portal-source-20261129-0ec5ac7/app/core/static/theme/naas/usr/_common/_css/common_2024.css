@@ -1,0 +1,87 @@
+@charset "utf-8";
+
+/* layout_2024.css·style_2024.css·content.css는 예전에 여기서 @import로 불렀다. 직렬로 받지 않게 base.html이 이 파일 바로 앞에 같은 순서로 직접 싣는다(2026-11-29). */
+
+/* *********************************************************************************
+ *	fonts setting
+ * *********************************************************************************/
+/* PretendardGOV @font-face 는 테마 assets/fonts/pretendard-gov-dynamic-subset.css (동적 분할)로 옮겼다. 2026-11-22 QA Q6 */
+
+/* *********************************************************************************
+ *	Reset
+ * *********************************************************************************/
+ 
+html{overflow:hidden;overflow-y:auto;margin:0;padding:0;/*-webkit-box-sizing:border-box;box-sizing:border-box;*/}
+body{overflow:hidden;position:relative;left:0;top:0;margin:0;padding:0;font-family:"Pretendard GOV", '맑은 고딕', 'Malgun Gothic', sans-serif;font-size:17px;color:var(--gray90);line-height:1.5;letter-spacing:0}
+header, footer, main, section, article, nav, aside{display:block}
+ul, ol, li, dl, dt, dd{margin:0;padding:0;list-style:none}
+h1, h2, h3, h4, h5, h6, p, form, figure, figcaption{margin:0;padding:0}
+fieldset, hr{display:block;margin:0;padding:0;border:0 none}
+input, select {max-width:100%;vertical-align:middle}
+input, select, button, textarea, optgroup{margin:0;padding:0;font-family:inherit;font-size:inherit;color:inherit}
+address, em, i{font-style:normal}
+a{color:inherit;text-decoration:none}
+label {cursor: pointer}
+button {padding:0;border:0 none;background:none;cursor:pointer}
+input[type=submit]{-webkit-appearance:none;-moz-appearance:none;appearance:none}
+img{max-width:100%;border:0 none;font-size:0;vertical-align:middle}
+table{width:100%;border-collapse:collapse}
+caption, legend, .hidden, .IR, .hide, .hidden {overflow: hidden;position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0 none;clip:rect(0, 0, 0, 0)}
+
+/* *********************************************************************************
+ *	건너뛰기 메뉴 정의
+ * *********************************************************************************/
+
+/* *********************************************************************************
+ *	링크 포커스(접근성)
+ * *********************************************************************************/
+a:focus, button:focus{ outline-offset: -2px; outline:2px dashed var(--secondary30)}
+input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:focus{outline:2px dashed var(--secondary30)}
+
+/* *********************************************************************************
+ *	Root
+ * *********************************************************************************/
+
+/* *********************************************************************************
+*	정렬
+* *********************************************************************************/
+
+.tac {text-align:center}
+.tar {text-align: right}
+.top {vertical-align:top}
+.middle {vertical-align:middle}
+.bottom {vertical-align:bottom}
+
+/* *********************************************************************************
+*	Float
+* *********************************************************************************/
+.fl {float:left}
+.fr {float:right}
+
+.clear:after{clear:both;display:block;content:""}
+
+/* *********************************************************************************
+*	Margin
+* *********************************************************************************/
+.m0{margin:0}
+
+/* *********************************************************************************
+*	Padding
+* *********************************************************************************/
+.p0{padding:0}
+
+/* width(rem) */
+/* .w50{width:50px} */
+
+/* .w60{width:60px} */
+
+/* width(%) */
+
+/* height */
+
+/* openType */
+
+/* Font_Style */
+.bold {font-weight:700}
+
+.underline { text-decoration:underline}

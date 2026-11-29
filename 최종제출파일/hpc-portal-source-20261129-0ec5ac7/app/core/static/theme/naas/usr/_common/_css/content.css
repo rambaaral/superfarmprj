@@ -1,0 +1,216 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* Sub : greeting */
+
+/* 2025-08-14 개발자 원장인사말의 원장사진 삭제로인하여 주석 사진전달받으면 아래 주석 풀고 윗부분 삭제 */
+/* .conBody .greeting .greetingTxt{margin-bottom:15px;font-size:16px;text-align:justify;color:#585858;line-height:1.6em; letter-spacing:-0.075em} */
+
+/* Sub : g​radeMark */
+
+/* Sub : 탐방신청 */
+.visit{position:relative;width:100%;clear:both;}
+/* 개발자 2026.04.28 견학신청 소개 scroll 삭제로 수정*/
+
+/* 개발자 2026.04.28 견학신청 소개 scroll 삭제로 수정*/
+
+/* 2025.07.07 탐방신청 탭 체크유지 개발자 */
+
+/* .visit .visiTab h4.active a{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat 13px 10px #f8f8f8;padding:10px 0 10px 42px;height:18px;line-height:18px;} */
+
+/* Sub : visit : calendar UI */
+
+/* Sub : visit : calendar */
+#container #contents .visit .calendar{margin-bottom:80px;width:100%;height:475px;clear:both;}
+#container #contents .visit .calendar ul{border-top:1px solid #dbdbdb;}
+#container #contents .visit .calendar ul li{cursor:pointer;border-left:1px solid #dbdbdb;border-bottom:1px solid #dbdbdb;}
+#container #contents .visit .calendar .week{display:inline;width:131px;height:25px;line-height:25px;font-weight:700;text-align:center;float:left;}
+#container #contents .visit .calendar .day{position:relative;display:inline;padding:0;width:131px;height:76px;float:left;}
+#container #contents .visit .calendar .today{background:#e9eff5;}
+
+#container #contents .visit .calendar .day .num{position:absolute;top:7px;left:7px;display:inline;padding:0;width:10px;height:10px;font-size:11px;}
+
+/* Sub : visit : calendar :event */
+#container #contents .visit .calendar .day .event{position:absolute;top:7px;left:25px;border:0;font-size:11px;}
+#container #contents .visit .calendar .day .event li{border:0;}
+/* Sub : visit : calendar :schedule */
+
+/* Sub : visit : calendar :schedule : detail */
+
+/* Sub : 조직도 */
+
+/* Sub 01 : openApi */
+
+/* Sub 01 : video */
+
+/* Sub 01 : 20230830 국민소통 전문연구실 추가*/
+
+/* Sub 06 : siteMap */
+
+/* Sub 06 : mobile service */
+#container #contents .mobile{position:relative;width:100%;clear:both;}
+
+/* Sub 06 : use data */
+
+/* Sub 06 : email */
+
+#container #contents .num li{list-style-type:decimal;margin:0 0 10px 20px;padding-left:10px;}
+
+/* Sub 06 : movie */
+
+/* Sub 06 : veiwer */
+
+/* Sub 06 : privacy */
+
+#container #contents .privacy p.depth2{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat 30px 10px;margin-bottom:10px;padding-left:40px;}
+
+#container #contents .privacy .num{margin:0 0 20px 0;padding:0;}
+#container #contents .privacy .num li{list-style-type:decimal;margin:0 0 5px 35px;padding-left:5px;}
+
+#container #contents .privacy h2 { margin-bottom:10px; border:0; padding:0; text-align:center; font-size:20px; background:none;}
+#container #contents .privacy h3 { padding-left:0; background:none;}
+#container #contents .privacy h3 span { display:inline-block; margin-right:5px; vertical-align:middle}
+#container #contents .privacy h3 span i { display:inline-block; width:40px; height:42px; margin-right:5px; background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat}
+#container #contents .privacy h3 i.label1 { background-position:0 0}
+#container #contents .privacy h3 i.label2 { background-position:-45px 0}
+
+/* Sub : bannerList */
+
+/* Sub : linkSite */
+
+/* 약력 */
+
+/* 역대기관장 */
+
+ul.tabs{margin:0 0 20px 0;padding:0;list-style:none;height:40px;border-left:1px solid #d9d9d9;}
+ul.tabs li{float:left;text-align:center;box-sizing:border-box;width:calc(50% - 1px);height:40px;line-height:40px;border:1px solid #d9d9d9;border-left:none;background:#fff;overflow:hidden;font-size:16px;position:relative;}
+ul.tabs li a{display:block;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat 95% center;background-size:20px;}
+ul.tabs li.active a{font-weight:700;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat 95% center #f8f8f8;background-size:20px;}
+
+/*�ӹ�����*/
+
+/* 우리원변천사 */
+.change{overflow:hidden;}
+
+/*2025.08.19 개발자*/
+
+/* ul.tabs_change li{float:left; margin-top:-1px; margin-left:-1px; text-align:center;width:calc(25% - 1px);border:1px solid #d9d9d9;background:#fff;font-size:16px;position:relative;} */
+
+.change p{line-height:1.6em;margin-bottom:20px}
+.change p.last{margin:20px 0 0 0}
+
+/* 작물성분 DB 소개*/
+ /* 2024.04.05 왼쪽 정렬 추가. */
+
+/*������*/
+
+/* 부서안내 */
+.department{margin:20px 0 50px}
+
+/*���갳�� tb02*/
+
+td.tit{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat 15px center;padding-left:37px;background-size:15px;}
+/* ã�ƿ��ô±� */
+
+/* 텝메뉴 */
+/* tab-8 */
+
+/* tab-3 */
+
+/* tab-3-1 */
+
+/* tab-2 */
+
+/* tab-4 */
+
+/* sub-tab*/
+
+/* 리스트 스타일 */
+
+/* ul.list_st05, ul.list_st06은 조직도에서 사용 */
+
+/* infOpen */
+
+/*추가*/
+
+/* 시험/분석/검정민원신청 */
+.test { padding:1px 0 0 1px}
+
+/*calendar*/
+
+/* 원장님 일정 */
+
+/*org*/
+.org h3.tit{background:none; padding-left:0; color: #fff; font-size: 20px; font-weight:700; height: 84px; line-height: 1.4em; margin-left: 237px; padding-top: 47px; text-align: center; width: 124px;}
+
+/* 부서안내 팝업 */
+
+/* LMO위해성심사시스템 */
+
+ /* 2024.04.05 LMO위해성심사시스템 소개 - 심사지침 탭의 본문 내용 왼쪽 정렬 스타일 추가(LMO연구관리시스템 소개에서도 사용중임). */
+
+/* LMO연구관리시스템 */
+
+/* 찾아오시는길 */
+
+/* 2023-10-16 LMO소개 */
+
+/*25 01 24 조직도 수정*/
+
+.org h3:before { content:''; display: block; width:1px; height:100%; position: absolute; top:50%; left:calc(50% - 1px); background: #d8d8d8; z-index: -1;;}
+.org > ul{box-sizing: border-box;width:100%; display: flex;justify-content:space-evenly;flex-wrap: wrap; padding-top: 60px;position: relative;}
+.org > ul:before { content:''; display: block; width: 100%; height: 1px; position: absolute; top:30px; left:0; background-color: #d8d8d8;}
+.org > ul > li{position: relative;}
+.org > ul > li::after{content: '';display: block;width: 1px; height: 100px; background: #d8d8d8; position: absolute;top: -30px; left: calc(50% - 1px);z-index: -1;}
+
+.org > ul a.tit{display:block;text-align: center; background: #0072bc;color: white; font-size: 16px;border-radius: 8px; padding: 13px 0;}
+.org > ul ul { width:100%;writing-mode: vertical-lr; display: flex;flex-direction: column;justify-content: space-between;gap: 20px;font-size: 16px;padding-top: 50px;position: relative;}
+.org > ul ul li{height: 220px;  border-radius: 8px; border: 2px solid #d8d8d8;position: relative;background: #eff1f5;}
+.org > ul ul li a{display:block; padding: 12px 8px 8px 8px;}
+
+.org > ul ul:before{content: ''; display: block; width: calc(100% - 43px); height: 1px; background: #d8d8d8;position: absolute;top: 20px; left: 21px;}
+.org > ul ul li:before{content: '';display: block;width: 1px; height: 40px; background: #d8d8d8;position: absolute;top: -31px;left: calc(50% - 1px);z-index: -1;}
+
+@media (max-width: 1199px){
+	.org > ul ul { gap:12px}
+}
+
+@media (max-width: 1024px){
+	.org > ul ul { gap:16px}
+}
+
+/* 25 05 19 비전/전략 추가 */
+
+/* 2025.06.18 웹호환성 조치 개발자 */
+
+/* 공공데이터 콘텐츠 추가 */
+
+/* 2026 01 14 소명/핵심가치 추가 */
+.mission * { font-family: Pretendard GOV;}
+.mission { padding:52px 25px; border-radius: 10px; text-align: center; background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E") no-repeat top center; background-size: cover;}
+
+.mission .values ul { display: flex; flex-direction: column; gap:12px; margin-top:28px}
+.mission .values li { display: flex; gap:36px; align-items: center; padding:24px 40px; border:1px solid #fff; border-radius: 10px; text-align: left; font-size: 17px; color:#555; background-color: rgba(255,255,255,.6);}
+.mission .values li span { display: block; margin-bottom: 4px; font-size: 19px; color:#1d1d1d;}
+.mission .values li i { flex-shrink: 0; width:72px; height: 72px; border-radius: 100%; background-color: #fff;}
+
+@media (max-width: 768px){
+	.mission { padding:48px 20px}
+	
+	
+	
+	
+	.mission .values li { gap:24px; padding:24px}
+	
+	.mission .values li { font-size: 15px;}
+	.mission .values li span { font-size: 17px;}
+}
+@media (max-width: 500px){
+	.mission .values li { flex-direction: column;}
+	
+}
+
+/* 2026 04 16 견학신청 */
+body { font-family: "Pretendard GOV";}
+
+/* 개발자 2026.04.28 견학신청 소개 scroll 삭제로 수정*/
